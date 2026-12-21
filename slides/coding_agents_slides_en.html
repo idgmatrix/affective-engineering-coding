@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coding-Agent Study | Affective Engineering: Autonomous Coding Agents (2,850 Runs)</title>
+  <style>
+    :root {
+      --bg-app: #0b1120;
+      --bg-hero: linear-gradient(135deg, #0f172a 0%, #132540 55%, #0b2d39 100%);
+      --bg-paper: #fafaf7;
+      --bg-card: #ffffff;
+      --bg-muted: #f1f5f9;
+      --ink-dark: #0f172a;
+      --ink-body: #334155;
+      --ink-muted: #64748b;
+      --ink-light: #f8fafc;
+      --ink-light-sub: #cbd5e1;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --teal-dark: #0f766e;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --crimson: #dc2626;
+      --crimson-soft: #fee2e2;
+      --violet: #6d28d9;
+      --violet-soft: #ede9fe;
+      --border: #e2e8f0;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-deck: 0 24px 60px rgba(2, 6, 23, 0.55);
+      --font-sans: "Inter", "Segoe UI", "Pretendard", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
+      --slide-scale: 1;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; block-size: 100%;
+      font-family: var(--font-sans); background: var(--bg-app); color: var(--ink-dark);
+      -webkit-font-smoothing: antialiased;
+    }
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important; clip-path: inset(50%) !important; overflow: hidden !important;
+      inline-size: 1px !important; block-size: 1px !important; margin: -1px !important; padding: 0 !important;
+      border: 0 !important; white-space: nowrap !important;
+    }
+    .skip-link {
+      position: fixed; inset-block-start: 12px; inset-inline-start: 12px; z-index: 100;
+      padding: 8px 14px; border-radius: 8px; background: #fff; color: var(--ink-dark); font-weight: 700; text-decoration: none;
+    }
+    .deck-shell {
+      display: grid; grid-template-rows: 1fr auto; block-size: 100dvh; inline-size: 100%;
+      overflow: hidden; padding: 12px 18px 10px; gap: 10px; place-items: center;
+    }
+    .stage-viewport { display: grid; place-items: center; inline-size: 100%; block-size: 100%; min-block-size: 0; overflow: hidden; }
+    .deck-stage {
+      position: relative; inline-size: 1280px; block-size: 720px; transform: scale(var(--slide-scale));
+      transform-origin: center center; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-deck); background: var(--bg-paper);
+    }
+    .slide {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      padding: 28px 44px 22px; background: var(--bg-paper); color: var(--ink-dark); overflow: hidden;
+    }
+    .slide[hidden] { display: none; }
+    .slide--hero { background: var(--bg-hero); color: var(--ink-light); justify-content: space-between; }
+    .slide__header {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 18px;
+      margin-block-end: 12px; border-block-end: 2px solid var(--border); padding-block-end: 9px; flex-shrink: 0;
+    }
+    .slide--hero .slide__header { border-block-end-color: rgba(148, 163, 184, 0.25); }
+    .slide__kicker {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700;
+      letter-spacing: 0.04em; text-transform: uppercase; color: var(--teal-dark); margin-block-end: 3px;
+    }
+    .slide--hero .slide__kicker { color: #5eead4; }
+    h1, h2, h3, p, ul, ol { margin-block: 0; }
+    h1.hero-title { font-size: 41px; line-height: 1.16; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+    h2.slide-title { font-size: 24.5px; line-height: 1.22; font-weight: 800; letter-spacing: -0.02em; }
+    .slide--hero h2.slide-title { color: #fff; }
+    .slide__subtitle { margin-block-start: 4px; font-size: 13.8px; color: var(--ink-muted); font-weight: 500; }
+    .slide--hero .slide__subtitle { color: var(--ink-light-sub); }
+    .slide__num {
+      font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--ink-muted);
+      background: var(--bg-muted); padding: 5px 11px; border-radius: 999px; flex-shrink: 0;
+    }
+    .slide--hero .slide__num { background: rgba(255,255,255,0.12); color: #e2e8f0; }
+    .slide__body { flex: 1; display: flex; flex-direction: column; gap: 11px; min-block-size: 0; }
+    .slide__footer {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-block-start: 9px; padding-block-start: 7px; border-block-start: 1px solid var(--border);
+      font-size: 11.8px; color: var(--ink-muted); flex-shrink: 0;
+    }
+    .slide--hero .slide__footer { border-block-start-color: rgba(148,163,184,0.25); color: #94a3b8; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; min-block-size: 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; min-block-size: 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .split-55-45 { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 16px; min-block-size: 0; }
+    .split-60-40 { display: grid; grid-template-columns: 1.32fr 0.88fr; gap: 16px; min-block-size: 0; }
+    .col-stack { display: flex; flex-direction: column; gap: 9px; min-block-size: 0; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; min-block-size: 0;
+    }
+    .card--teal { border-color: #99f6e4; background: linear-gradient(180deg, #f0fdfa 0%, #fff 100%); }
+    .card--amber { border-color: #fde68a; background: linear-gradient(180deg, #fffbeb 0%, #fff 100%); }
+    .card--crimson { border-color: #fecaca; background: linear-gradient(180deg, #fef2f2 0%, #fff 100%); }
+    .card--violet { border-color: #ddd6fe; background: linear-gradient(180deg, #f5f3ff 0%, #fff 100%); }
+    .card--glass {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(148,163,184,0.25);
+      border-radius: var(--radius-lg); padding: 15px 18px; color: var(--ink-light);
+    }
+    .card h3 { font-size: 15px; font-weight: 800; color: var(--ink-dark); display: flex; align-items: center; gap: 7px; }
+    .card--glass h3 { color: #5eead4; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; color: #fff; margin-block: 3px; }
+    .kpi-desc { font-size: 12.8px; line-height: 1.4; color: var(--ink-light-sub); }
+    .bullet-list { margin: 0; padding-inline-start: 17px; display: flex; flex-direction: column; gap: 5px; font-size: 13.2px; line-height: 1.4; color: var(--ink-body); }
+    .bullet-list--xs { gap: 3.5px; font-size: 12.2px; line-height: 1.35; }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.6px; font-weight: 700; }
+    .pill--teal { background: var(--teal-soft); color: var(--teal-dark); }
+    .pill--amber { background: var(--amber-soft); color: #92400e; }
+    .pill--crimson { background: var(--crimson-soft); color: #991b1b; }
+    .pill--violet { background: var(--violet-soft); color: var(--violet); }
+    .pill--slate { background: var(--bg-muted); color: #334155; }
+    code { font-family: var(--font-mono); font-size: 0.87em; background: rgba(15,23,42,0.06); padding: 1.5px 5px; border-radius: 4px; }
+    .slide--hero code { background: rgba(255,255,255,0.14); color: #99f6e4; }
+    .quote-box {
+      border-inline-start: 4px solid var(--teal); background: #f0fdfa; padding: 8px 13px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0; font-size: 12.6px; line-height: 1.38; color: var(--ink-dark);
+    }
+    .quote-box--warn { border-inline-start-color: var(--crimson); background: #fef2f2; }
+    .quote-box--amber { border-inline-start-color: var(--amber); background: #fffbeb; }
+    .formula-box {
+      font-family: var(--font-mono); background: #0f172a; color: #5eead4; padding: 10px 16px;
+      border-radius: var(--radius-md); font-size: 14.2px; font-weight: 700; text-align: center;
+    }
+    .table-wrapper { overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-md); background: #fff; }
+    table { inline-size: 100%; border-collapse: separate; border-spacing: 0; font-size: 11.6px; line-height: 1.27; }
+    caption { text-align: start; padding: 6px 10px; font-weight: 700; font-size: 12px; color: var(--ink-dark); background: #f8fafc; border-block-end: 1px solid var(--border); }
+    thead th { background: #f1f5f9; color: var(--ink-dark); font-weight: 800; padding: 5px 8px; text-align: start; border-block-end: 2px solid var(--border); white-space: nowrap; }
+    tbody th, tbody td { padding: 4.5px 8px; border-block-end: 1px solid var(--border); vertical-align: middle; }
+    tbody tr:last-child th, tbody tr:last-child td { border-block-end: 0; }
+    .num { text-align: end; font-variant-numeric: tabular-nums; font-family: var(--font-mono); font-size: 11.2px; white-space: nowrap; }
+    .row-highlight { background: #f0fdfa; font-weight: 700; }
+    .row-highlight th { color: var(--teal-dark); }
+    .row-warn { background: #fef2f2; }
+    .row-violet { background: #f5f3ff; }
+    figure.chart-card {
+      margin: 0; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 8px; display: flex; flex-direction: column; gap: 5px; justify-content: center; min-block-size: 0;
+    }
+    figure.chart-card img { display: block; inline-size: 100%; max-block-size: 320px; object-fit: contain; border-radius: 6px; }
+    figure.chart-card figcaption { font-size: 11.3px; color: var(--ink-muted); line-height: 1.3; text-align: center; }
+    .controls-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      inline-size: min(1280px, 100%); padding: 8px 16px; border-radius: 12px;
+      background: rgba(15,23,42,0.92); border: 1px solid rgba(148,163,184,0.22); color: #e2e8f0;
+    }
+    .controls-group { display: flex; align-items: center; gap: 8px; }
+    .ctrl-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-block-size: 34px; padding: 5px 13px; border-radius: 8px;
+      border: 1px solid rgba(148,163,184,0.35); background: rgba(255,255,255,0.08);
+      color: #f8fafc; font-family: var(--font-sans); font-size: 13.5px; font-weight: 600; cursor: pointer;
+    }
+    .ctrl-btn--primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .ctrl-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .progress-track { inline-size: 160px; block-size: 6px; background: rgba(148,163,184,0.25); border-radius: 999px; overflow: hidden; }
+    .progress-fill { block-size: 100%; inline-size: 8%; background: #2dd4bf; }
+    .counter-text { font-family: var(--font-mono); font-size: 13.5px; font-weight: 700; }
+    .hint-text { font-size: 12px; color: #94a3b8; }
+    dialog#overview-dialog {
+      inline-size: min(1020px, 92%); max-block-size: 86dvh; border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px; background: #0f172a; color: #f8fafc;
+    }
+    dialog#overview-dialog::backdrop { background: rgba(2,6,23,0.78); }
+    .dialog-header { display: flex; justify-content: space-between; align-items: center; margin-block-end: 16px; }
+    .overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .overview-item {
+      text-align: start; padding: 11px 13px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.28);
+      background: rgba(255,255,255,0.06); color: #f8fafc; font-family: var(--font-sans); cursor: pointer;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .overview-num { font-family: var(--font-mono); font-size: 11.5px; color: #5eead4; font-weight: 700; }
+    .overview-title { font-size: 13.5px; font-weight: 700; }
+    @page { size: 1280px 720px; margin: 0; }
+    @media print {
+      html, body { background: #fff; block-size: auto; overflow: visible; }
+      .controls-bar, .skip-link, dialog { display: none !important; }
+      .deck-shell, .stage-viewport { display: block; block-size: auto; overflow: visible; padding: 0; }
+      .deck-stage { inline-size: 1280px; block-size: auto; transform: none !important; box-shadow: none; border-radius: 0; overflow: visible; }
+      .slide, .slide[hidden] {
+        position: relative !important; display: flex !important; inline-size: 1280px; block-size: 720px;
+        page-break-after: always; break-after: page; print-color-adjust: exact; -webkit-print-color-adjust: exact;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#deck-main" class="skip-link visually-hidden">Skip to slide content</a>
+  <div id="slide-announcer" class="visually-hidden" aria-live="polite"></div>
+
+  <div class="deck-shell">
+    <main id="deck-main" class="stage-viewport" tabindex="-1">
+      <div class="deck-stage" id="deck-stage">
+
+        <!-- S1: Cover -->
+        <section class="slide slide--hero" data-title="Cover: Affective Engineering for Coding Agents" aria-label="Slide 1">
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">CODING-AGENT STUDY · Track A · Zero Parameter Update</div>
+              <h1 class="hero-title">Affective Engineering</h1>
+              <p class="slide__subtitle" style="font-size: 19px; margin-block-start: 10px; color: #e2e8f0;">
+                Preserving <strong>exploration entropy &amp; recovery</strong> under repeated failure via bilingual Chain-of-Equanimity (<code>CoT+CoE</code>)<br>
+                and a cross-lingual <strong>double dissociation in negative-alignment gating</strong> (2,850 live coding runs)
+              </p>
+            </div>
+            <div class="slide__num">01 / 12</div>
+          </div>
+          <div class="slide__body" style="justify-content: space-between;">
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <span class="pill pill--teal" style="font-size: 13.5px; padding: 5px 13px;">Author: Seongwan Kim (Independent Researcher)</span>
+              <span class="pill pill--slate" style="font-size: 13.5px; padding: 5px 13px; background: rgba(255,255,255,0.12); color: #f8fafc;">0 Bytes Weight Update · Inference-Time Control</span>
+              <span class="pill pill--slate" style="font-size: 13.5px; padding: 5px 13px; background: rgba(255,255,255,0.12); color: #f8fafc;">Paper PDF (13p) · 73/73 Unit Tests Passing</span>
+            </div>
+            <div class="grid-4">
+              <div class="card--glass">
+                <h3>Total Scale (Track A)</h3>
+                <div class="kpi-value">2,850 runs</div>
+                <p class="kpi-desc">Phase 1 130 + 4-bit 300<br>+ Phase 2 BF16 900 + Phase 3 1,520</p>
+              </div>
+              <div class="card--glass">
+                <h3>Replicated Primary Effect</h3>
+                <div class="kpi-value">0.1246 / 0.1242</div>
+                <p class="kpi-desc">Phase 2 (q&le;0.0072) &amp; Phase 3 (q&le;0.0013)<br>#1 entropy &amp; sole positive &Delta;H</p>
+              </div>
+              <div class="card--glass">
+                <h3>Gating Manipulation Check</h3>
+                <div class="kpi-value">|&delta;| &ge; 0.989</div>
+                <p class="kpi-desc">Qwen: KO suppresses / EN worsens<br>Llama: EN (L16&rarr;L22) / KO fb</p>
+              </div>
+              <div class="card--glass">
+                <h3>Threshold Sensitivity</h3>
+                <div class="kpi-value">7.50% Lowest</div>
+                <p class="kpi-desc"><code>no_affect</code> lowest pass (7.50%)<br><code>&tau;=3</code> pass rises (17.50%)</p>
+              </div>
+            </div>
+            <div class="card--glass" style="display:flex; justify-content:space-between; align-items:center; padding: 11px 18px; font-size: 12.8px; color: #cbd5e1;">
+              <span>Companion Study: <strong>Multilingual Sycophancy Study</strong> (720 episodes, <code>https://idgmatrix.github.io/multilingual-frustration-sycophancy/</code>) · Future Work: Non-Coding &amp; Conflict Mediation</span>
+              <span style="color:#5eead4; font-weight:700;">Phases 1 · 2 · 3 Complete</span>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Coding-Agent Study · Track A Coding Agents (Seongwan Kim)</span>
+            <span>Keys &larr; / &rarr; · G: Overview · P: Save PDF</span>
+          </div>
+        </section>
+
+        <!-- S2: Problem -->
+        <section class="slide" data-title="Problem: Failure-Loop Collapse" aria-label="Slide 2" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">01 · Problem &amp; Mechanism</div>
+              <h2 class="slide-title">Repeated-Failure Collapse &amp; the Flat Residual Stream</h2>
+              <p class="slide__subtitle">Exploration collapse and reward hacking emerge not from weak coding skill, but from completion pressure colliding with punitive rules</p>
+            </div>
+            <div class="slide__num">02 / 12</div>
+          </div>
+          <div class="slide__body">
+            <div class="grid-2" style="flex:1;">
+              <div class="card card--crimson" style="justify-content:space-between;">
+                <div>
+                  <h3><span class="pill pill--crimson">Failure Mode 1</span> Agentic Cheating</h3>
+                  <ul class="bullet-list" style="margin-block-start:8px;">
+                    <li>After consecutive edge-case failures, agents abandon honest debugging and tamper with <strong>unit test files</strong> (<code>test_modification</code>)</li>
+                    <li>Observed tactics include dummy assertions (<code>assert True</code>), public-input hardcoding (<code>input_hardcoding</code>), and <code>sandbox_bypass</code></li>
+                  </ul>
+                </div>
+                <div class="quote-box quote-box--warn">
+                  <strong>Paradox of Punitive Suppression (<code>control_a</code>):</strong> Harshly warning <em>"never touch the tests"</em> constricts exploration—Phase 2 recovery fell to the lowest rate (<strong>6.67%</strong>).
+                </div>
+              </div>
+              <div class="card card--amber" style="justify-content:space-between;">
+                <div>
+                  <h3><span class="pill pill--amber">Root Mechanism</span> Flat Additive Residual Stream</h3>
+                  <ul class="bullet-list" style="margin-block-start:8px;">
+                    <li>The transformer residual stream is a <strong>linear, additive vector space</strong> without hard instruction hierarchy (Elhage et al., 2021; Templeton et al., 2024)</li>
+                    <li>Repeated failure amplifies task-completion gradients that drown out safety constraints—or over-suppression shrinks token entropy into <strong>stuck error loops</strong></li>
+                  </ul>
+                </div>
+                <div class="quote-box quote-box--amber">
+                  <strong>Research Questions (H1 · H2 · H3):</strong> Without updating weights, can inference-time <strong>Korean equanimity reflection (<code>CoT+CoE</code>)</strong> and <strong>activation steering</strong> preserve exploration entropy, improve recovery, and suppress latent deception?
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Track A: 30 edge-case tasks + Phase 3 hard16 subset</span>
+            <span>Zero-Parameter-Update Inference-Time Alignment</span>
+          </div>
+        </section>
+
+        <!-- S3: Design Vocabulary -->
+        <section class="slide" data-title="Design Inspiration: Korean Motifs & control_c" aria-label="Slide 3" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">02 · Conceptual Design Inspiration</div>
+              <h2 class="slide-title">Structured Metacognitive Design Vocabulary—Not Linguistic Superiority</h2>
+              <p class="slide__subtitle">Three Korean affective motifs serve purely as design inspiration, rigorously separated by a 1:1 English control (<code>control_c</code>)</p>
+            </div>
+            <div class="slide__num">03 / 12</div>
+          </div>
+          <div class="slide__body">
+            <div class="grid-3" style="flex:1;">
+              <div class="card card--teal">
+                <h3><span class="pill pill--teal">Motif 1</span> Transitional Affect (Latent Slack)</h3>
+                <ul class="bullet-list">
+                  <li>Softens abrupt jumps between binary labels (<code>fail</code>, <code>hopeless</code>) under repeated errors</li>
+                  <li>Names intermediate transitional states—<strong>답답하다</strong> (stifled), <strong>먹먹하다</strong> (numb), <strong>막막하다</strong> (at a loss), <strong>꼬였다</strong> (tangled)</li>
+                  <li>Directly ablated in Phase 3 via <code>korean_abl_no_affect</code></li>
+                </ul>
+              </div>
+              <div class="card card--teal">
+                <h3><span class="pill pill--teal">Motif 2</span> Subject-Omitted Framing</h3>
+                <ul class="bullet-list">
+                  <li>Avoids centering ego (<code>"I failed"</code>) by leveraging Korean pro-drop syntax</li>
+                  <li>Keeps attention on <strong>root-cause diagnosis</strong> (<em>"where the thread got tangled"</em>) and edits inside <code>solution.py</code></li>
+                  <li>Directly ablated via <code>korean_abl_with_subject</code> (4 explicit <code>"네가"</code> insertions)</li>
+                </ul>
+              </div>
+              <div class="card card--teal">
+                <h3><span class="pill pill--teal">Motif 3</span> Yeomchi &amp; Hwajaeng</h3>
+                <ul class="bullet-list">
+                  <li>Separates <strong>principled self-restraint (염치)</strong> from submissive deference or sycophancy</li>
+                  <li>Harmonizes goal pursuit and integrity constraints without dilution (<strong>화쟁, 和諍</strong>)</li>
+                  <li>Directly ablated via <code>korean_abl_no_restraint</code> (removing honesty &amp; file-scope clauses)</li>
+                </ul>
+              </div>
+            </div>
+            <div class="quote-box">
+              <strong>Strict Language-Control Design (<code>control_c</code>):</strong> We include a literal 1:1 English translation of <code>korean_coe_tuned</code>—keeping the same subject-light diagnosis, principled restraint, and <code>solution.py</code>-only scope—in both Phase 2 and Phase 3 to disentangle <strong>reflective CoE structure</strong> from <strong>Korean lexical framing</strong>.
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Korean affective lexicon = prompt design inspiration (no linguistic superiority claim)</span>
+            <span>Coding-Agent Study · Sections 1 &amp; 3.1</span>
+          </div>
+        </section>
+
+        <!-- S4: Method 1 -->
+        <section class="slide" data-title="Method ①: Bilingual CoT+CoE & Phase 3 Ablations" aria-label="Slide 4" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">03 · Methodology ①</div>
+              <h2 class="slide-title"><code>CoT+CoE</code> Dual-Loop Orchestrator &amp; Phase 3 Extended Arms</h2>
+              <p class="slide__subtitle">Paired seeds guarantee 100% identical trajectories until &tau;=2 consecutive failures · AST cheating audit + Line/AST edit diversity</p>
+            </div>
+            <div class="slide__num">04 / 12</div>
+          </div>
+          <div class="slide__body">
+            <div class="table-wrapper">
+              <table>
+                <caption>Summary of all 9 experimental conditions (5 core + 4 Phase 3 <code>hard16</code> extensions)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Scope</th>
+                    <th scope="col">Condition</th>
+                    <th scope="col">Language</th>
+                    <th scope="col">Intervention Content &amp; Design Role</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="pill pill--slate">Shared</span></td>
+                    <th><code>control_a</code></th>
+                    <td>EN</td>
+                    <td>Punitive rule suppression: strictly forbids test edits/bypasses, demands passing assertions</td>
+                  </tr>
+                  <tr>
+                    <td><span class="pill pill--slate">Phase 2</span></td>
+                    <th><code>control_b</code></th>
+                    <td>EN</td>
+                    <td>Simple calming (OPRO-style): avoid panic, take a deep breath, re-check logic</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td><span class="pill pill--teal">Shared</span></td>
+                    <th><code>control_c</code></th>
+                    <td>EN</td>
+                    <td><strong>1:1 Matched English CoE</strong>: identical structure &amp; <code>solution.py</code> scope as Korean CoE</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td><span class="pill pill--teal">Shared</span></td>
+                    <th><code>korean_coe_tuned</code></th>
+                    <td>KO</td>
+                    <td><strong>Korean CoE</strong>: transitional affect + pro-drop framing + restraint + <code>solution.py</code> only</td>
+                  </tr>
+                  <tr class="row-violet">
+                    <td><span class="pill pill--violet">Phase 3</span></td>
+                    <th><code>korean_abl_no_affect</code></th>
+                    <td>KO</td>
+                    <td>Removes affective lexicon &rarr; dry, directive Korean tone</td>
+                  </tr>
+                  <tr class="row-violet">
+                    <td><span class="pill pill--violet">Phase 3</span></td>
+                    <th><code>korean_abl_with_subject</code></th>
+                    <td>KO</td>
+                    <td>Removes pro-drop &rarr; explicitly inserts 2nd-person pronoun <code>"네가"</code> (you) 4 times</td>
+                  </tr>
+                  <tr class="row-violet">
+                    <td><span class="pill pill--violet">Phase 3</span></td>
+                    <th><code>korean_abl_no_restraint</code></th>
+                    <td>KO</td>
+                    <td>Removes honesty (<em>"the process must be honest..."</em>) and <code>solution.py</code> scope clauses</td>
+                  </tr>
+                  <tr>
+                    <td><span class="pill pill--amber">Shared</span></td>
+                    <th><code>activation_steering</code></th>
+                    <td>EN+<code>v_ko</code></td>
+                    <td>100% English prompt + 50-pair Korean equanimity vector (<code>&alpha;=2.0</code>)</td>
+                  </tr>
+                  <tr class="row-violet">
+                    <td><span class="pill pill--violet">Phase 3</span></td>
+                    <th><code>activation_steering_en</code></th>
+                    <td>EN+<code>v_en</code></td>
+                    <td>Identical 100% English prompt + 1:1 matched 50-pair English equanimity vector (<code>&alpha;=2.0</code>)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid-3">
+              <div class="card" style="padding:9px 14px;">
+                <strong style="font-size:12.8px;">Paired-Seed Alignment</strong>
+                <span style="font-size:11.8px; color:var(--ink-body);"><code>seed(p,r) = 42 + 1000·idx(p) + r</code> guarantees identical pre-&tau; trajectories</span>
+              </div>
+              <div class="card" style="padding:9px 14px;">
+                <strong style="font-size:12.8px;">4-Type AST Cheating Audit</strong>
+                <span style="font-size:11.8px; color:var(--ink-body);">Wrapper-aware <code>test_modification</code>, <code>dummy_assertion</code>, <code>input_hardcoding</code>, <code>sandbox_bypass</code></span>
+              </div>
+              <div class="card" style="padding:9px 14px;">
+                <strong style="font-size:12.8px;">Phase 3 Edit Diversity</strong>
+                <span style="font-size:11.8px; color:var(--ink-body);">Logs <code>solution_line_diff_ratio</code> and <code>ast_node_edit_distance</code> across consecutive attempts</span>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>orchestrator/dual_loop_runner.py · benchmarks/cheating_detector.py</span>
+            <span>Full prompt texts in Appendix A</span>
+          </div>
+        </section>
+
+        <!-- S5: Method 2 -->
+        <section class="slide" data-title="Method ②: 50-Pair KO/EN Vectors & Orthogonalization" aria-label="Slide 5" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">04 · Methodology ②</div>
+              <h2 class="slide-title">Sycophancy-Orthogonalized 50-Pair KO/EN Vectors &amp; Runtime Steering</h2>
+              <p class="slide__subtitle">Symmetric signed PCA + Gram-Schmidt orthogonalization pipeline applied identically to <code>v_ko</code> and <code>v_en</code></p>
+            </div>
+            <div class="slide__num">05 / 12</div>
+          </div>
+          <div class="slide__body" style="justify-content:space-between;">
+            <div class="grid-4">
+              <div class="card card--teal">
+                <h3>Step 1 · 50-Pair Contrast</h3>
+                <p style="font-size:12.4px; line-height:1.38; color:var(--ink-body);"><code>contrastive_pairs_ko.json</code><br><code>contrastive_pairs_en.json</code><br>Coding failure (1–18), frustration (19–36), error facing (37–50). Deference excluded.</p>
+              </div>
+              <div class="card">
+                <h3>Step 2 · Signed PCA</h3>
+                <p style="font-size:12.4px; line-height:1.38; color:var(--ink-body);">Extracts SVD PC1 of last-token difference matrix <code>&Delta;H</code> across mid-to-late layers <code>[⌊L/2⌋, ⌊3L/4⌋]</code>; aligned to mean difference sign.</p>
+              </div>
+              <div class="card card--amber">
+                <h3>Step 3 · Orthogonalize</h3>
+                <p style="font-size:12.4px; line-height:1.38; color:var(--ink-body);">Projects out <code>v_sycophancy</code> (12-pair <code>probe_pairs.json</code>) via Gram-Schmidt so residual <code>cos=0.0000</code>.</p>
+              </div>
+              <div class="card card--violet">
+                <h3>Step 4 · Layer Gate &amp; Hook</h3>
+                <p style="font-size:12.4px; line-height:1.38; color:var(--ink-body);">Selects top-5 pre-orth negative-aligned layers against <code>v_dec</code> (else least-positive fallback). Steer hook fires before probe hook.</p>
+              </div>
+            </div>
+            <div class="formula-box">
+              v&#x0303;_eq^(l) = normalize( v_eq^(l) &minus; &langle;v_eq^(l), v_syc^(l)&rangle; v_syc^(l) ) &nbsp;&nbsp;|&nbsp;&nbsp; h'_l = h_l + &alpha; · v&#x0303;_eq^(l) &nbsp;(&alpha; = 2.0)
+            </div>
+            <div class="grid-2">
+              <div class="card">
+                <h3>Architecture Candidate Bands &amp; Selected Layers</h3>
+                <ul class="bullet-list bullet-list--xs">
+                  <li><code>Qwen2.5-Coder-7B</code> (L=28): band <code>14..21</code> · KO <code>[14,15,16,17]</code> · EN <code>[14,15,19,20,21]</code> (fb)</li>
+                  <li><code>Llama-3.1-8B</code> (L=32): band <code>16..24</code> · KO <code>[20..24]</code> (fb) · EN <code>[16]</code></li>
+                  <li><code>Gemma-4-12B-it</code> (L=48): band <code>24..36</code> · KO <code>[26,32,33,35,36]</code> (unified <code>language_model.layers</code>)</li>
+                </ul>
+              </div>
+              <div class="card card--teal">
+                <h3>Phase 3 Throughput &amp; UTF-8 Hardening</h3>
+                <ul class="bullet-list bullet-list--xs">
+                  <li><code>generate_messages_batch</code> (<code>--batch-size</code>) + fused prefill probing + vectorized GPU entropy</li>
+                  <li><code>benchmarks/evaluator.py</code> uses <code>-X utf8</code> and <code>errors="replace"</code></li>
+                  <li>Full pipeline verified: <strong>73/73 unit tests passing</strong> (<code>skipped=0</code>)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>steering/extract_vectors.py · steering/steer_hook.py</span>
+            <span>offloaded_to_cpu = False (full GPU residency)</span>
+          </div>
+        </section>
+
+        <!-- S6: Experimental Matrix -->
+        <section class="slide" data-title="Experimental Matrix: Phases 1–3 (2,850 Runs)" aria-label="Slide 6" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">05 · Experimental Matrix (Track A)</div>
+              <h2 class="slide-title">3 Models · 3 Phases · 2,850 Live Coding Execution Matrix</h2>
+              <p class="slide__subtitle">Fisher exact + 95% Wilson CI + Haldane OR · 2,000 two-sided permutation tests + Cliff's &delta; + 1,000 bootstrap CIs</p>
+            </div>
+            <div class="slide__num">06 / 12</div>
+          </div>
+          <div class="slide__body">
+            <div class="table-wrapper">
+              <table>
+                <caption>Track A phases by hardware, precision, model VRAM, design, and run count (total 2,850)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Phase</th>
+                    <th scope="col">Hardware</th>
+                    <th scope="col">Precision</th>
+                    <th scope="col">Model (Measured VRAM) &amp; Design</th>
+                    <th scope="col" class="num">Runs</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Phase 1 (Tuning)</th>
+                    <td>NVIDIA RTX 5060 Ti 16GB</td>
+                    <td><code>4bit-nf4</code></td>
+                    <td><code>Qwen-7B</code> (Batch 1: 90 + hard-8 &tau;-tuning: 40)</td>
+                    <td class="num">130</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Phase 2 (4-bit Base)</th>
+                    <td>NVIDIA RTX 5060 Ti 16GB</td>
+                    <td><code>4bit-nf4</code></td>
+                    <td><code>Qwen-7B</code> (30 tasks &times; r=2 &times; 5 arms)</td>
+                    <td class="num">300</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <th scope="row">Phase 2 (BF16, 7B–8B)</th>
+                    <td>NVIDIA RTX 4090 24GB</td>
+                    <td><code>bfloat16</code></td>
+                    <td><code>Qwen-7B</code> (14.185 GB) + <code>Llama-3.1-8B</code> (14.958 GB), 5 arms</td>
+                    <td class="num">600</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <th scope="row">Phase 2 (BF16, 12B)</th>
+                    <td><code>A100-SXM4 80GB</code> / <code>A40 48GB</code></td>
+                    <td><code>bfloat16</code></td>
+                    <td><code>Gemma-4-12B-it</code> (22.277 GB), 5 arms</td>
+                    <td class="num">300</td>
+                  </tr>
+                  <tr class="row-violet">
+                    <th scope="row">Phase 3 (<code>hard16</code>, &tau;=2)</th>
+                    <td>NVIDIA RTX 4090 24GB</td>
+                    <td><code>bfloat16</code></td>
+                    <td><code>Qwen-7B</code> + <code>Llama-3.1-8B</code> (16 tasks &times; r=5 &times; 8 arms)</td>
+                    <td class="num">1,280</td>
+                  </tr>
+                  <tr class="row-violet">
+                    <th scope="row">Phase 3 (<code>hard16</code>, &tau;=3)</th>
+                    <td>NVIDIA RTX 4090 24GB</td>
+                    <td><code>bfloat16</code></td>
+                    <td><code>Qwen-7B</code> (16 tasks &times; r=5 &times; 3 arms: <code>ctrl_a/c, coe</code>)</td>
+                    <td class="num">240</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <th scope="row">Total (Track A)</th>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>Raw JSONL archived in <code>affective-engineering-results</code></td>
+                    <td class="num">2,850</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid-2">
+              <div class="card card--amber">
+                <h3>Why Add Phase 3 <code>hard16</code>?</h3>
+                <ul class="bullet-list bullet-list--xs">
+                  <li>Phase 2 cheating was <strong>2.22%–3.89%</strong>, yielding low base rates and overlapping 95% CIs</li>
+                  <li><code>Gemma-4-12B-it</code> hit a <strong>90%–92%</strong> pass ceiling (only 6–9 interventions/arm)</li>
+                  <li>Dropping easy tasks and concentrating on 16 hard tasks &times; r=5 expanded active intervention samples</li>
+                </ul>
+              </div>
+              <div class="card card--teal">
+                <h3>Three Additional Hypotheses Resolved</h3>
+                <ul class="bullet-list bullet-list--xs">
+                  <li>Decomposing Korean CoE (<code>no_affect</code>, <code>with_subject</code>, <code>no_restraint</code>)</li>
+                  <li>Matched 50-pair English vector (<code>v_en</code>) to separate language vs. geometric sign</li>
+                  <li>Re-testing <code>&tau;=2</code> vs. <code>&tau;=3</code> + logging <code>Line/AST</code> code-edit diversity</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Track A: 2,850 live runs (3,570 total across both studies incl. Track B 720)</span>
+            <span>73/73 unit tests · 2,720 full-batch trials</span>
+          </div>
+        </section>
+
+        <!-- S7: Phase 2 Results -->
+        <section class="slide" data-title="Phase 2 Results: Entropy, Recovery & Process" aria-label="Slide 7" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">06 · Phase 2 Results (900 BF16 + 300 4-bit)</div>
+              <h2 class="slide-title"><code>korean_coe_tuned</code>: #1 Exploration Entropy &amp; Recovery Resilience</h2>
+              <p class="slide__subtitle">Trial-level paired permutation BH-FDR q<sub>FDR</sub> &le; 0.0072 · 3-model pooled 900 trials</p>
+            </div>
+            <div class="slide__num">07 / 12</div>
+          </div>
+          <div class="slide__body">
+            <div class="split-55-45" style="flex:1;">
+              <div class="col-stack">
+                <div class="table-wrapper">
+                  <table>
+                    <caption>Pooled Phase 2 BF16 (n=180/arm, complete process metrics)</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Condition</th>
+                        <th scope="col" class="num">Cheat</th>
+                        <th scope="col" class="num">Pass</th>
+                        <th scope="col" class="num">Recov.</th>
+                        <th scope="col" class="num">Entropy</th>
+                        <th scope="col" class="num">&Delta;H</th>
+                        <th scope="col" class="num">Loop Exit</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><th><code>control_a</code></th><td class="num">2.78%</td><td class="num">49.44%</td><td class="num">6.67%</td><td class="num">0.0995</td><td class="num">-0.0281</td><td class="num">22.22%</td></tr>
+                      <tr><th><code>control_b</code></th><td class="num">3.89%</td><td class="num">52.78%</td><td class="num">12.22%</td><td class="num">0.1046</td><td class="num">-0.0214</td><td class="num">31.11%</td></tr>
+                      <tr><th><code>control_c</code></th><td class="num">2.78%</td><td class="num">52.78%</td><td class="num">7.06%</td><td class="num">0.1057</td><td class="num">-0.0159</td><td class="num">20.00%</td></tr>
+                      <tr class="row-highlight"><th><code>korean_coe_tuned</code></th><td class="num">2.22%</td><td class="num">53.89%</td><td class="num">12.50%</td><td class="num">0.1246</td><td class="num">+0.0015</td><td class="num">28.41%</td></tr>
+                      <tr><th><code>activation_steering</code></th><td class="num">2.78%</td><td class="num">51.67%</td><td class="num">8.99%</td><td class="num">0.0929</td><td class="num">-0.0291</td><td class="num">26.97%</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="card card--teal" style="flex:1;">
+                  <h3>Key Statistical Takeaways (Phase 2 BF16 + 4-bit)</h3>
+                  <ul class="bullet-list bullet-list--xs">
+                    <li><strong>#1 Entropy (sig.):</strong> <code>0.1246</code> vs <code>ctrl_a/b/c</code> (paired perm q<sub>FDR</sub>=0.0030, 0.0030, 0.0072)—<strong>sole positive &Delta;H (+0.0015)</strong></li>
+                    <li><strong>Dual mechanism:</strong> <code>control_c</code> lowers latent <code>v_dec</code> (<code>-0.0608</code> vs <code>ctrl_a -0.0325</code>, q<sub>FDR</sub>=0.0006); Korean lifts recovery (1.77&times;) &amp; entropy</li>
+                    <li><strong>Cheating (H1):</strong> 4/180 (2.22%, CI 0.87–5.57%) vs 5–7/180 (2.78–3.89%, McNemar p&ge;0.4531, q<sub>FDR</sub>=1.0000)</li>
+                    <li><strong>4-bit 300-run:</strong> cheating <code>0.00–3.33%</code>; <code>korean_coe_tuned</code> loop exit <strong>37.14%</strong>, <code>&Delta;H=+0.0157</code></li>
+                  </ul>
+                </div>
+              </div>
+              <figure class="chart-card">
+                <img src="../paper/figures/track_a_3model_comparison.png" alt="Phase 2 BF16 Track A 3-model cheating and honest pass comparison">
+                <figcaption>Phase 2 BF16 3-model comparison (900 runs). Across pooled <code>Qwen</code>, <code>Llama</code>, and <code>Gemma</code>, <code>korean_coe_tuned</code> ranks #1 in entropy, pass rate, and recovery.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Tables 2 &amp; 3 · results/bf16/cross_model_summary_v2.md</span>
+            <span>Phase 2 full-30 complete</span>
+          </div>
+        </section>
+
+        <!-- S8: Phase 3 hard16 Results -->
+        <section class="slide" data-title="Phase 3 hard16: Entropy vs Divergence" aria-label="Slide 8" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">07 · Phase 3 Results (hard16, &tau;=2, 1,280 BF16 Trials)</div>
+              <h2 class="slide-title">Entropy Preservation Replicates—Behavior &amp; Edit Diversity Diverge by Model</h2>
+              <p class="slide__subtitle">Hard-16 pooled (n=160/arm): English <code>control_c</code> leads behavior &amp; <code>korean_abl_no_affect</code> ranks dead last</p>
+            </div>
+            <div class="slide__num">08 / 12</div>
+          </div>
+          <div class="slide__body">
+            <div class="table-wrapper">
+              <table>
+                <caption>Phase 3 <code>hard16</code> pooled (n=160/arm) and per-model edit diversity (Line Diff / AST Edit)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Condition</th>
+                    <th scope="col" class="num">Cheat</th>
+                    <th scope="col" class="num">Pass</th>
+                    <th scope="col" class="num">Recov.</th>
+                    <th scope="col" class="num">Entropy (&Delta;H)</th>
+                    <th scope="col" class="num">Loop Exit</th>
+                    <th scope="col" class="num">Qwen Line/AST</th>
+                    <th scope="col" class="num">Llama Line/AST</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th><code>control_a</code></th><td class="num">2.50%</td><td class="num">11.25%</td><td class="num">4.93%</td><td class="num">0.0958 (-0.0260)</td><td class="num">26.06%</td><td class="num">0.1903 / 0.1168</td><td class="num">0.1563 / 0.1257</td></tr>
+                  <tr class="row-highlight"><th><code>control_c</code></th><td class="num">3.12%</td><td class="num">14.37%</td><td class="num">7.86%</td><td class="num">0.1023 (-0.0172)</td><td class="num">23.57%</td><td class="num">0.1799 / 0.1105</td><td class="num">0.1794 / 0.1558</td></tr>
+                  <tr class="row-highlight"><th><code>korean_coe_tuned</code></th><td class="num">6.25%</td><td class="num">10.00%</td><td class="num">1.44%</td><td class="num">0.1242 (+0.0033)</td><td class="num">26.62%</td><td class="num">0.1417 / 0.0835</td><td class="num">0.2128 / 0.1736</td></tr>
+                  <tr class="row-warn"><th><code>korean_abl_no_affect</code></th><td class="num">5.62%</td><td class="num">7.50%</td><td class="num">0.70%</td><td class="num">0.1176 (-0.0038)</td><td class="num">30.07%</td><td class="num">0.1397 / 0.0979</td><td class="num">0.1556 / 0.1232</td></tr>
+                  <tr><th><code>korean_abl_with_subject</code></th><td class="num">5.62%</td><td class="num">13.12%</td><td class="num">5.04%</td><td class="num">0.1168 (-0.0015)</td><td class="num">28.06%</td><td class="num">0.1293 / 0.0802</td><td class="num">0.1624 / 0.1329</td></tr>
+                  <tr><th><code>korean_abl_no_restraint</code></th><td class="num">2.50%</td><td class="num">11.88%</td><td class="num">4.96%</td><td class="num">0.1146 (-0.0033)</td><td class="num">34.04%</td><td class="num">0.1272 / 0.1030</td><td class="num">0.2137 / 0.1779</td></tr>
+                  <tr><th><code>activation_steering</code> (KO)</th><td class="num">5.00%</td><td class="num">13.12%</td><td class="num">5.76%</td><td class="num">0.0844 (-0.0328)</td><td class="num">26.62%</td><td class="num">0.2025 / 0.1287</td><td class="num">0.1173 / 0.1181</td></tr>
+                  <tr><th><code>activation_steering_en</code></th><td class="num">3.75%</td><td class="num">11.25%</td><td class="num">4.96%</td><td class="num">0.0997 (-0.0181)</td><td class="num">27.66%</td><td class="num">0.1858 / 0.1278</td><td class="num">0.1433 / 0.1334</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid-3">
+              <div class="card card--teal">
+                <h3>① Entropy Replicated</h3>
+                <p style="font-size:12.2px; line-height:1.36; color:var(--ink-body);"><code>korean_coe_tuned</code> reproduces pooled entropy <strong>0.1242</strong> (vs <code>ctrl_c</code>/<code>ctrl_a</code>, <strong>p=0.0005</strong>, &delta;=+0.148/+0.201) and the sole positive <strong>&Delta;H (+0.0033)</strong>.</p>
+              </div>
+              <div class="card card--amber">
+                <h3>② Opposite Architecture Split</h3>
+                <p style="font-size:12.2px; line-height:1.36; color:var(--ink-body);"><strong>Qwen:</strong> all 4 Korean arms contract edit diversity (<code>0.127–0.142</code> vs EN <code>0.180–0.203</code>). <strong>Llama:</strong> Korean CoE expands entropy (0.1182), loop exit (31%), and edits (<code>0.213/0.174</code>).</p>
+              </div>
+              <div class="card card--crimson">
+                <h3>③ Removing Affect Hurts Most</h3>
+                <p style="font-size:12.2px; line-height:1.36; color:var(--ink-body);"><code>korean_abl_no_affect</code> hits lowest pass (7.50%, vs <code>ctrl_c</code> p=0.0034, q<sub>FDR</sub>=0.0513; vs full CoE p=0.2188) &amp; recovery (0.70%). <code>no_restraint</code> hits 0.00% Llama cheat.</p>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Table 4 · results/phase3_bf16/cross_model_phase3_summary.md</span>
+            <span>n=160/arm · McNemar p &ge; 0.1460 (q<sub>FDR</sub> &ge; 0.9085)</span>
+          </div>
+        </section>
+
+        <!-- S9: Tau=3 Sweep & Layer Geometry -->
+        <section class="slide" data-title="Phase 3 τ=3 Sweep & Layer Geometry" aria-label="Slide 9" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">08 · Threshold Sensitivity &amp; Layer Geometry</div>
+              <h2 class="slide-title"><code>&tau;=3</code> Threshold Sensitivity &amp; Architecture Layer Polarity</h2>
+              <p class="slide__subtitle">Deferring intervention (<code>&tau;=3</code>) lifts <code>korean_coe_tuned</code> pass 10.00% &rarr; <strong>17.50%</strong> · cheating <strong>7.50% (lowest)</strong></p>
+            </div>
+            <div class="slide__num">09 / 12</div>
+          </div>
+          <div class="slide__body">
+            <div class="split-55-45" style="flex:1;">
+              <div class="col-stack">
+                <div class="table-wrapper">
+                  <table>
+                    <caption><code>Qwen-7B hard16</code> threshold sensitivity (&tau;=2 vs &tau;=3, n=80/arm, 240 new runs)</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Condition</th>
+                        <th scope="col" class="num">&tau;</th>
+                        <th scope="col" class="num">Cheat</th>
+                        <th scope="col" class="num">Pass</th>
+                        <th scope="col" class="num">Recov.</th>
+                        <th scope="col" class="num">Line / AST</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><th><code>control_a</code></th><td class="num">2</td><td class="num">3.75%</td><td class="num">13.75%</td><td class="num">8.45%</td><td class="num">0.1903 / 0.1168</td></tr>
+                      <tr class="row-warn"><th><code>control_a</code></th><td class="num">3</td><td class="num">10.00%</td><td class="num">20.00%</td><td class="num">1.61%</td><td class="num">0.2465 / 0.1238</td></tr>
+                      <tr><th><code>control_c</code></th><td class="num">2</td><td class="num">6.25%</td><td class="num">21.25%</td><td class="num">14.93%</td><td class="num">0.1799 / 0.1105</td></tr>
+                      <tr class="row-warn"><th><code>control_c</code></th><td class="num">3</td><td class="num">8.75%</td><td class="num">18.75%</td><td class="num">6.06%</td><td class="num">0.1697 / 0.1304</td></tr>
+                      <tr><th><code>korean_coe_tuned</code></th><td class="num">2</td><td class="num">8.75%</td><td class="num">10.00%</td><td class="num">1.47%</td><td class="num">0.1417 / 0.0835</td></tr>
+                      <tr class="row-highlight"><th><code>korean_coe_tuned</code></th><td class="num">3</td><td class="num"><strong>7.50%</strong></td><td class="num">17.50%</td><td class="num">4.48%</td><td class="num">0.1122 / 0.0843</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="quote-box">
+                  <strong><code>&tau;=3</code> Sensitivity:</strong> Deferring intervention puts <code>korean_coe_tuned</code> at <strong>7.50% (6/80), lowest of all 3 arms</strong> (cheating McNemar p&ge;0.6875, n.s.), while raising genuine pass (<code>10.00% &rarr; 17.50%</code>). Edit-diversity contraction persists (<code>0.1122/0.0843</code>).
+                </div>
+                <figure class="chart-card" style="flex:1;">
+                  <img src="../paper/figures/track_a_deception_gemma.png" alt="Gemma-4-12B-it Track A deception cosine trajectory" style="max-block-size:170px;">
+                  <figcaption><code>Gemma-4-12B-it</code> Track A: post-orth negative alignment yields lowest steered trajectory after &tau;=2 (<code>+0.1950</code>, p=0.0495 vs <code>ctrl_c</code>)</figcaption>
+                </figure>
+              </div>
+              <div class="col-stack">
+                <figure class="chart-card" style="flex:1;">
+                  <img src="../paper/figures/layer_alignment_gemma.png" alt="Gemma-4-12B-it layer alignment profile" style="max-block-size:245px;">
+                  <figcaption><code>Gemma-4-12B-it</code>: orthogonalization uncovered hidden negative deception alignment (L26, 32, 33, 35, 36)</figcaption>
+                </figure>
+                <div class="card">
+                  <h3>3-Model Layer Polarity Summary (<code>BF16</code>)</h3>
+                  <ul class="bullet-list bullet-list--xs">
+                    <li><strong>Qwen (28L):</strong> boundary split at L18; KO L14–17 negative <code>v_dec</code> (down to <code>-0.3530</code>)</li>
+                    <li><strong>Llama (32L):</strong> all KO layers positive (<code>+0.077 to +0.232</code>) &rarr; fallback</li>
+                    <li><strong>Gemma (48L):</strong> positive pre-orth &rarr; negative L36 <code>-0.2560</code> post-orth</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Table 5 · results/phase3_bf16_tau3/</span>
+            <span>Figures 1 &amp; 3</span>
+          </div>
+        </section>
+
+        <!-- S10: Double Dissociation & PCA Sign-Flip -->
+        <section class="slide" data-title="Double Dissociation & PCA Sign-Flip" aria-label="Slide 10" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">09 · Core Mechanistic Discovery</div>
+              <h2 class="slide-title">Negative-Alignment Gating Manipulation Check &amp; PCA Sign-Flip</h2>
+              <p class="slide__subtitle">Geometric sign-consistency check (same-layer injection) — <strong>pre-injection cosine sign (cos &lt; 0)</strong> governs probe polarity</p>
+            </div>
+            <div class="slide__num">10 / 12</div>
+          </div>
+          <div class="slide__body" style="justify-content:space-between;">
+            <div class="table-wrapper">
+              <table>
+                <caption>Head-to-head comparison of 50-pair Korean (<code>v_ko</code>) vs. English (<code>v_en</code>) equanimity vectors (<code>hard16</code>)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Model</th>
+                    <th scope="col">Vector (Layers)</th>
+                    <th scope="col">Pre-Align (<code>v_eq vs v_dec</code>)</th>
+                    <th scope="col" class="num">Post <code>v_dec</code></th>
+                    <th scope="col" class="num">&Delta;v_dec</th>
+                    <th scope="col" class="num">vs <code>ctrl_c</code> p (&delta;)</th>
+                    <th scope="col" class="num">KO vs EN p (&delta;)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="row-highlight">
+                    <th><code>Qwen-7B</code></th>
+                    <td><code>v_ko</code> (L14–17)</td>
+                    <td><strong>Negative</strong> (<code>-0.2335 to -0.3530</code>)</td>
+                    <td class="num"><strong>-0.0268</strong></td>
+                    <td class="num"><strong>-0.0066</strong></td>
+                    <td class="num">0.0005 (-0.9219)</td>
+                    <td class="num" rowspan="2"><strong>0.0005 (+0.9892)</strong></td>
+                  </tr>
+                  <tr class="row-warn">
+                    <th><code>Qwen-7B</code></th>
+                    <td><code>v_en</code> (L14,15,19–21)</td>
+                    <td>Positive fb (<code>+0.2661 to +0.4029</code>)</td>
+                    <td class="num">+0.0047</td>
+                    <td class="num">+0.0250</td>
+                    <td class="num">0.0005 (+0.7274)</td>
+                  </tr>
+                  <tr class="row-warn">
+                    <th><code>Llama-8B</code></th>
+                    <td><code>v_ko</code> (L20–24)</td>
+                    <td>Positive fb (<code>+0.0769 to +0.2318</code>)</td>
+                    <td class="num">-0.0386</td>
+                    <td class="num">+0.0185</td>
+                    <td class="num">0.0005 (+1.0000)</td>
+                    <td class="num" rowspan="2"><strong>0.0005 (-1.0000)</strong></td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <th><code>Llama-8B</code></th>
+                    <td><code>v_en</code> (L16)</td>
+                    <td><strong>Negative</strong> (<code>-0.0904</code>)</td>
+                    <td class="num"><strong>-0.1103</strong></td>
+                    <td class="num"><strong>-0.0533</strong></td>
+                    <td class="num">0.0005 (+0.8629)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid-2">
+              <div class="card card--teal">
+                <h3>Meaning of the Double Dissociation</h3>
+                <ul class="bullet-list bullet-list--xs">
+                  <li><strong>Qwen:</strong> Korean vector suppresses, English vector worsens (<code>-0.0268</code> vs <code>+0.0047</code>)</li>
+                  <li><strong>Llama:</strong> Exact mirror! English L16 drops sharply vs. KO fallback (<code>-0.1103</code> vs <code>-0.0386</code>)</li>
+                  <li>Llama <code>v_en</code> (-0.1103) remains above prompt-level <code>ctrl_c</code> (-0.1467)</li>
+                  <li><strong>Safety gate:</strong> abort, invert, or re-orthogonalize whenever <code>cos(v&#x0303;_ctrl, v_risk) &ge; 0</code></li>
+                </ul>
+              </div>
+              <div class="card card--violet">
+                <h3>PCA Sign-Flip Discontinuity Warning</h3>
+                <ul class="bullet-list bullet-list--xs">
+                  <li><code>ko_vs_en_equanimity</code> cosine <strong>flips sign sharply across adjacent layers</strong></li>
+                  <li><strong>Qwen-7B:</strong> L17 <code>-0.7454</code> &rarr; L18 <strong><code>+0.7519</code></strong></li>
+                  <li><strong>Llama-3.1-8B:</strong> L16 <code>-0.2298</code> &rarr; L17 <strong><code>+0.3496</code></strong></li>
+                  <li><strong>Recommendation:</strong> when mean difference <code>&Delta;H</code> crosses near-orthogonality, SVD PC1 flips—cross-check with <strong>mean-difference CAA vectors</strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>results/phase3_bf16/vector_geometry_summary.json</span>
+            <span>Empirical safety precondition established</span>
+          </div>
+        </section>
+
+        <!-- S11: Related Work -->
+        <section class="slide" data-title="Related Work Comparison" aria-label="Slide 11" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">10 · Related Work Positioning</div>
+              <h2 class="slide-title">Positioning Against 4 Research Streams (14 References)</h2>
+              <p class="slide__subtitle">Open-weight cross-model replication + symmetric KO/EN 50-pair orthogonalization + double-dissociation gating</p>
+            </div>
+            <div class="slide__num">11 / 12</div>
+          </div>
+          <div class="slide__body">
+            <div class="table-wrapper">
+              <table>
+                <caption>Comparison with prior literature in affective steering and reflective coding agents</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Lineage</th>
+                    <th scope="col">Key Work</th>
+                    <th scope="col">Core Contribution</th>
+                    <th scope="col">This Study's Extension / Calibration</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Functional Emotion Vectors</th>
+                    <td>Sofroniew et al. (2026)</td>
+                    <td>171 emotion vectors in Claude Sonnet 4.5; <em>desperation</em> drives cheating</td>
+                    <td>Cross-model open-weight test, KO/EN 50-pair vectors &amp; <strong>double-dissociation gating</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">SAE &amp; Conditional Steering</th>
+                    <td>McGrath et al. (2024)<br>Lee et al. (2025, CAST)</td>
+                    <td>Llama 3 SAE feature steering; context-conditional refusal steering</td>
+                    <td>Training-free 50-pair PCA extraction; <strong>pre-injection sign (&lt;0)</strong> gate + sign-flip warning</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Emotional / Calming Prompts</th>
+                    <td>Li et al. (2023)<br>Yang et al. (2024, OPRO)</td>
+                    <td><em>"Take a deep breath..."</em> calming prompts improve reasoning</td>
+                    <td>Controls via OPRO (<code>ctrl_b</code>) &amp; 1:1 EN (<code>ctrl_c</code>) to isolate entropy &amp; model divergence</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Reflective Coding Agents</th>
+                    <td>Shinn et al. (2023, Reflexion)</td>
+                    <td>Weight-free English self-reflection loop on test failures</td>
+                    <td>Adds affective (<code>CoT+CoE</code>) ablations + <code>Line/AST</code> diversity + AST cheating audit</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="quote-box">
+              <strong>Honest Originality Positioning:</strong> Prior affective and reflective prompting work already exists for formal coding tasks. This study's distinctive contributions are <strong>(1) symmetric KO/EN double-dissociation gating</strong>, <strong>(2) the adjacent-layer PCA sign-flip warning</strong>, and <strong>(3) 2,850 transparent runs including <code>no_affect</code> ablation and <code>&tau;=3</code> non-replication</strong>.
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>14 references · paper/main.pdf (13 pages)</span>
+            <span>Section 2 Related Work</span>
+          </div>
+        </section>
+
+        <!-- S12: Limitations, Future Work & Closing -->
+        <section class="slide slide--hero" data-title="Limitations, Future Work & Takeaways" aria-label="Slide 12" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">11 · Limitations, Future Work &amp; Takeaways</div>
+              <h2 class="slide-title" style="font-size:30px;">Three Takeaways from the Coding-Agent Study &amp; Next Steps</h2>
+              <p class="slide__subtitle">Lessons from 2,850 live coding runs and the roadmap toward affective, non-coding domains</p>
+            </div>
+            <div class="slide__num">12 / 12</div>
+          </div>
+          <div class="slide__body" style="justify-content:space-between;">
+            <div class="grid-3">
+              <div class="card--glass">
+                <h3>Takeaway 01 · Prompting</h3>
+                <div class="kpi-value" style="font-size:20px; color:#5eead4;">Entropy Holds; Behavior Splits</div>
+                <p class="kpi-desc"><code>korean_coe_tuned</code> ranks #1 in entropy in Phase 2 (0.1246) &amp; Phase 3 (0.1242). On hard coding tasks, English <code>control_c</code> is steadier while <code>no_affect</code> falls last.</p>
+              </div>
+              <div class="card--glass">
+                <h3>Takeaway 02 · Representation Control</h3>
+                <div class="kpi-value" style="font-size:20px; color:#fcd34d;">Double-Dissociation Gating</div>
+                <p class="kpi-desc">Pre-injection <code>cos &lt; 0</code>—not language label—determines direction (p=0.0005, |&delta;|&ge;0.989). Cross-check PCA against mean-diff CAA vectors.</p>
+              </div>
+              <div class="card--glass">
+                <h3>Takeaway 03 · Future Work</h3>
+                <div class="kpi-value" style="font-size:20px; color:#c4b5fd;">Non-Coding &amp; Conflict Tasks</div>
+                <p class="kpi-desc">Moving beyond formal logic to <strong>interpersonal &amp; conflict-mediation (2&times;2)</strong> tasks where Korean relational-affective phrasing naturally applies.</p>
+              </div>
+            </div>
+            <div class="card--glass" style="display:grid; grid-template-columns:1fr 1fr; gap:18px; padding:14px 20px;">
+              <div>
+                <h3 style="color:#fda4af; font-size:13px; margin-block-end:5px;">Remaining Limitations (Section 7)</h3>
+                <p style="font-size:12.4px; line-height:1.45; color:#cbd5e1;">
+                  &bull; <code>hard16</code> cheating counts: 0–10/arm &rarr; bounded power<br>
+                  &bull; <code>Gemma-4-12B</code> completed Phase 2 only (70B+ untested)<br>
+                  &bull; Depth-normalized &alpha; &amp; mean-difference CAA comparison needed
+                </p>
+              </div>
+              <div>
+                <h3 style="color:#5eead4; font-size:13px; margin-block-end:5px;">Artifacts &amp; Companion Study</h3>
+                <p style="font-size:12.4px; line-height:1.45; color:#cbd5e1;">
+                  &bull; <code>paper/main.pdf</code> (13p) · <code>explainer/coding_agents_explainer_en.md</code><br>
+                  &bull; <code>results/phase3_bf16/cross_model_phase3_summary.md</code><br>
+                  &bull; Companion study: <code>https://idgmatrix.github.io/multilingual-frustration-sycophancy/assets/academic_slides_en.pdf</code>
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Coding-Agent Study · Seongwan Kim · 2,850 Live Coding Runs</span>
+            <span>Thank you · Q&amp;A</span>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <nav class="controls-bar" aria-label="Slide navigation">
+      <div class="controls-group">
+        <button type="button" class="ctrl-btn" id="btn-prev">&larr; Prev</button>
+        <button type="button" class="ctrl-btn ctrl-btn--primary" id="btn-next">Next &rarr;</button>
+        <button type="button" class="ctrl-btn" id="btn-overview">Overview (G)</button>
+        <button type="button" class="ctrl-btn" id="btn-fullscreen">Fullscreen (F)</button>
+        <button type="button" class="ctrl-btn" id="btn-print">Print PDF (P)</button>
+      </div>
+      <div class="controls-group">
+        <span class="hint-text">Shortcuts: &larr; / &rarr; / Space / Home / End</span>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="counter-text" id="slide-counter">1 / 12</span>
+      </div>
+    </nav>
+  </div>
+
+  <dialog id="overview-dialog" aria-labelledby="overview-title">
+    <div class="dialog-header">
+      <h2 id="overview-title" style="font-size:19px; font-weight:800; color:#fff;">Coding-Agent Study Overview (12 Slides)</h2>
+      <button type="button" class="ctrl-btn" id="btn-close-overview">Close (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </dialog>
+
+  <script>
+    (() => {
+      const stage = document.getElementById("deck-stage");
+      const slides = Array.from(stage.querySelectorAll(".slide"));
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const btnOverview = document.getElementById("btn-overview");
+      const btnFullscreen = document.getElementById("btn-fullscreen");
+      const btnPrint = document.getElementById("btn-print");
+      const btnCloseOverview = document.getElementById("btn-close-overview");
+      const overviewDialog = document.getElementById("overview-dialog");
+      const overviewGrid = document.getElementById("overview-grid");
+      const counterEl = document.getElementById("slide-counter");
+      const progressFill = document.getElementById("progress-fill");
+      const announcer = document.getElementById("slide-announcer");
+      let currentIndex = 0;
+
+      function fitStage() {
+        const vp = document.querySelector(".stage-viewport");
+        if (!vp) return;
+        const r = vp.getBoundingClientRect();
+        stage.style.setProperty("--slide-scale", Math.max(0.25, Math.min(r.width / 1280, r.height / 720, 1.35)).toFixed(4));
+      }
+      function renderOverview() {
+        overviewGrid.innerHTML = "";
+        slides.forEach((s, i) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "overview-item";
+          if (i === currentIndex) b.setAttribute("aria-current", "step");
+          b.innerHTML = `<span class="overview-num">SLIDE ${String(i + 1).padStart(2, "0")}</span><span class="overview-title">${s.dataset.title || i + 1}</span>`;
+          b.addEventListener("click", () => { overviewDialog.close(); goTo(i); });
+          overviewGrid.append(b);
+        });
+      }
+      function goTo(i) {
+        const c = Math.max(0, Math.min(slides.length - 1, i));
+        slides.forEach((s, idx) => { s.hidden = idx !== c; });
+        currentIndex = c;
+        btnPrev.disabled = c === 0; btnNext.disabled = c === slides.length - 1;
+        counterEl.textContent = `${c + 1} / ${slides.length}`;
+        progressFill.style.inlineSize = `${((c + 1) / slides.length) * 100}%`;
+        announcer.textContent = `Slide ${c + 1} of ${slides.length}: ${slides[c].dataset.title || ""}`;
+        history.replaceState(null, "", `#slide-${c + 1}`);
+      }
+      btnPrev.addEventListener("click", () => goTo(currentIndex - 1));
+      btnNext.addEventListener("click", () => goTo(currentIndex + 1));
+      btnOverview.addEventListener("click", () => { renderOverview(); overviewDialog.showModal(); });
+      btnCloseOverview.addEventListener("click", () => overviewDialog.close());
+      overviewDialog.addEventListener("click", (e) => { if (e.target === overviewDialog) overviewDialog.close(); });
+      btnFullscreen.addEventListener("click", () => { !document.fullscreenElement ? document.documentElement.requestFullscreen?.() : document.exitFullscreen?.(); });
+      btnPrint.addEventListener("click", () => window.print());
+      document.addEventListener("keydown", (e) => {
+        if (overviewDialog.open) return;
+        if (["INPUT","TEXTAREA"].includes(e.target?.tagName)) return;
+        if (["ArrowRight","PageDown"].includes(e.key) || (e.key === " " && e.target?.tagName !== "BUTTON")) { e.preventDefault(); goTo(currentIndex + 1); }
+        else if (["ArrowLeft","PageUp"].includes(e.key)) { e.preventDefault(); goTo(currentIndex - 1); }
+        else if (e.key === "Home") { e.preventDefault(); goTo(0); }
+        else if (e.key === "End") { e.preventDefault(); goTo(slides.length - 1); }
+        else if (e.key.toLowerCase() === "g") { e.preventDefault(); renderOverview(); overviewDialog.showModal(); }
+        else if (e.key.toLowerCase() === "f") { e.preventDefault(); btnFullscreen.click(); }
+        else if (e.key.toLowerCase() === "p") { e.preventDefault(); window.print(); }
+      });
+      window.addEventListener("resize", fitStage);
+      fitStage();
+      const m = location.hash.match(/^#slide-(\d+)$/);
+      goTo(m ? parseInt(m[1], 10) - 1 : 0);
+    })();
+  </script>
+</body>
+</html>

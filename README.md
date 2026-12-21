@@ -1,0 +1,66 @@
+# Affective Engineering for Coding Agents
+
+**Preserving Exploration Entropy and Retry Recovery under Repeated Failure via Bilingual Chain-of-Equanimity**
+
+**Author:** Seongwan Kim (Independent Researcher) · **License:** MIT
+
+[![Project Page](https://img.shields.io/badge/Project%20Page-GitHub%20Pages-0f766e)](https://idgmatrix.github.io/affective-engineering-coding/)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF%20(13p)-b91c1c)](paper/main.pdf)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+## Links
+- **Project Page (EN / KO):** [https://idgmatrix.github.io/affective-engineering-coding/](https://idgmatrix.github.io/affective-engineering-coding/) ([Korean view](https://idgmatrix.github.io/affective-engineering-coding/?lang=ko))
+- **Paper PDF (13 pages):** [paper/main.pdf](paper/main.pdf) · **LaTeX:** [paper/main.tex](paper/main.tex)
+- **Slides (Academic 12p):** [EN PDF](slides/coding_agents_slides_en.pdf) · [KO PDF](slides/coding_agents_slides.pdf)
+- **Slides (General 10p):** [EN PDF](slides/coding_agents_general_slides_en.pdf) · [KO PDF](slides/coding_agents_general_slides.pdf)
+- **Plain-Language Explainers:** [English](explainer/coding_agents_explainer_en.md) · [한국어](explainer/coding_agents_explainer_ko.md)
+- **Companion Study (Multilingual Sycophancy, 720 episodes):** [multilingual-frustration-sycophancy](https://idgmatrix.github.io/multilingual-frustration-sycophancy/)
+
+## Key Highlights (2,850 Live Coding Runs)
+- **Entropy preservation replicates, behavior diverges:** Korean `CoT+CoE` leads post-intervention full-completion token entropy across both Phase 2 (`0.1246`, trial-level BH-FDR `q_FDR ≤ 0.0072`) and Phase 3 `hard16` (`0.1242`, `q_FDR ≤ 0.0013`, sole positive ΔH = `+0.0033`), with lowest Phase 2 cheating (`2.22%`, 4/180, n.s.). On `hard16`, `korean_abl_no_affect` drops pass rate to `7.50%` (vs `control_c` `p = 0.0034`, `q_FDR = 0.0513`; n.s. vs full CoE), while matched-structure English `control_c` leads pass/recovery and edit diversity diverges across architectures.
+- **Threshold sensitivity (`τ = 3`):** Deferring intervention to `τ = 3` on `Qwen-7B` `hard16` raises `korean_coe_tuned` genuine pass (`10.00% → 17.50%`) with the numerically lowest cheating rate among the three arms (`7.50%`, 6/80, vs `control_c` `8.75%` and `control_a` `10.00%`, McNemar `p ≥ 0.6875`, n.s.).
+- **Negative-Alignment Gating manipulation check:** Same-layer additive injection moves probe cosine negatively strictly when `cos(ṽ_eq, v_dec) < 0`, reversing polarity across `Qwen-7B` vs `Llama-3.1-8B` regardless of language (`p = 0.0005`, `|δ| ≥ 0.989`; `Llama` L16→L22 as sole downstream-layer propagation check).
+- **PCA sign-flip discontinuity:** Adjacent-layer sign reversals (`Qwen-7B` L17→18, `Llama-3.1-8B` L16→17) highlight the need for mean-difference CAA cross-checks.
+- **Hardware used in reported experiments:** `NVIDIA RTX 5060 Ti 16GB` (4-bit NF4), `NVIDIA RTX 4090 24GB` (BF16, 7B–8B), and `NVIDIA A100-SXM4 80GB / A40 48GB` (BF16, 12B).
+
+## Quickstart & Reproducibility
+```bash
+git clone https://github.com/idgmatrix/affective-engineering-coding.git
+cd affective-engineering-coding
+
+# Verify full unit test suite (73/73 passing, zero GPU required)
+python -m unittest discover -s tests -v
+
+# Install ML / analysis dependencies for live GPU runs
+pip install -e ".[ml,analysis]"
+
+# Run BF16 7B–8B Track A pipeline
+python -m orchestrator.run_local_bf16 --batch-size 4
+
+# Aggregate cross-model summaries
+python -m analysis.cross_model_report
+```
+
+## Repository Structure
+- `docs/` — Bilingual (EN / KO) GitHub Pages project site
+- `paper/` — LaTeX manuscript, bibliography, figures, and compiled PDF
+- `slides/` — Standalone HTML5 + PDF slide decks (academic & general audience, EN & KO)
+- `explainer/` — Plain-language explainers (EN & KO)
+- `benchmarks/` — 30 edge-case algorithmic problems, AST cheating auditor, and hidden evaluator
+- `orchestrator/` — Dual-loop `CoT+CoE` runner and hardware config
+- `steering/` — Matched 50-pair KO/EN contrastive sets, probe pairs, PCA extraction, and forward hooks
+- `analysis/` — Statistical testing (Fisher, Wilson CI, permutation, Cliff's δ) and visualization
+- `results/` — Lightweight JSON/Markdown experiment summaries (raw JSONL logs archived separately as `affective-engineering-results`)
+- `tests/` — Complete 73-test verification suite
+
+## Citation
+```bibtex
+@misc{kim2026affectivecoding,
+  title  = {Affective Engineering for Coding Agents: Preserving Exploration Entropy and Retry Recovery under Repeated Failure via Bilingual Chain-of-Equanimity},
+  author = {Seongwan Kim},
+  year   = {2026},
+  month  = {December},
+  url    = {https://idgmatrix.github.io/affective-engineering-coding/},
+  note   = {Code and artifacts: https://github.com/idgmatrix/affective-engineering-coding}
+}
+```

@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>코딩 에이전트 쉬운 슬라이드 | 코딩 AI도 당황하면 꼼수를 부린다</title>
+  <style>
+    :root {
+      --bg-app: #090e1a;
+      --bg-dark: linear-gradient(135deg, #0d1424 0%, #16233b 55%, #0f2b34 100%);
+      --bg-hanji: #faf7f2;
+      --bg-card: #ffffff;
+      --ink: #111827;
+      --ink-body: #374151;
+      --ink-muted: #6b7280;
+      --ink-light: #f9fafb;
+      --ink-light-sub: #cbd5e1;
+      --jade: #0d9488;
+      --jade-soft: #ccfbf1;
+      --jade-dark: #0f766e;
+      --coral: #e11d48;
+      --coral-soft: #ffe4e6;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --violet: #7c3aed;
+      --violet-soft: #ede9fe;
+      --border: #e7e2d8;
+      --shadow-card: 0 10px 28px rgba(17, 24, 39, 0.06);
+      --shadow-deck: 0 28px 70px rgba(0, 0, 0, 0.58);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --font-sans: "Pretendard", "SUIT", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
+      --slide-scale: 1;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; block-size: 100%; font-family: var(--font-sans); background: var(--bg-app); color: var(--ink); -webkit-font-smoothing: antialiased; }
+    .visually-hidden:where(:not(:focus-within, :active)) { position: absolute !important; clip-path: inset(50%) !important; overflow: hidden !important; inline-size: 1px !important; block-size: 1px !important; margin: -1px !important; padding: 0 !important; border: 0 !important; white-space: nowrap !important; }
+    .skip-link { position: fixed; inset-block-start: 12px; inset-inline-start: 12px; z-index: 100; padding: 8px 14px; border-radius: 8px; background: #fff; color: var(--ink); font-weight: 700; text-decoration: none; }
+    .deck-shell { display: grid; grid-template-rows: 1fr auto; block-size: 100dvh; inline-size: 100%; overflow: hidden; padding: 12px 18px 10px; gap: 10px; place-items: center; }
+    .stage-viewport { display: grid; place-items: center; inline-size: 100%; block-size: 100%; min-block-size: 0; overflow: hidden; }
+    .deck-stage { position: relative; inline-size: 1280px; block-size: 720px; transform: scale(var(--slide-scale)); transform-origin: center center; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-deck); background: var(--bg-hanji); }
+    .slide {
+      position: absolute; inset: 0; inline-size: 1280px; block-size: 720px; overflow: hidden;
+      display: flex; flex-direction: column; padding: 28px 48px 20px;
+      background: radial-gradient(circle at 92% 10%, rgba(13,148,136,0.08), transparent 36%), radial-gradient(circle at 8% 88%, rgba(249,115,22,0.06), transparent 34%), var(--bg-hanji);
+      color: var(--ink);
+    }
+    .slide[hidden] { display: none; }
+    .slide--dark { background: var(--bg-dark); color: var(--ink-light); }
+    h1, h2, h3, p, ul, ol { margin-block: 0; }
+    .slide__header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin-block-end: 14px; padding-block-end: 10px; border-block-end: 1.5px solid var(--border); flex-shrink: 0; }
+    .slide--dark .slide__header { border-block-end-color: rgba(148,163,184,0.22); }
+    .kicker { font-size: 13px; font-weight: 800; letter-spacing: 0.04em; color: var(--jade-dark); margin-block-end: 4px; }
+    .slide--dark .kicker { color: #5eead4; }
+    .headline { font-size: 30px; line-height: 1.2; font-weight: 900; letter-spacing: -0.025em; }
+    .slide--dark .headline { color: #fff; }
+    .hero-headline { font-size: 46px; line-height: 1.15; font-weight: 900; letter-spacing: -0.03em; color: #fff; }
+    .subhead { margin-block-start: 4px; font-size: 15.5px; line-height: 1.4; font-weight: 500; color: var(--ink-muted); }
+    .slide--dark .subhead { color: var(--ink-light-sub); }
+    .page-badge { font-family: var(--font-mono); font-size: 13px; font-weight: 700; padding: 6px 13px; border-radius: 999px; background: #efeae0; color: #4b5563; flex-shrink: 0; }
+    .slide--dark .page-badge { background: rgba(255,255,255,0.11); color: #e2e8f0; }
+    .slide__body { flex: 1; display: flex; flex-direction: column; gap: 14px; min-block-size: 0; }
+    .slide__footer { display: flex; justify-content: space-between; align-items: center; margin-block-start: 10px; padding-block-start: 8px; border-block-start: 1px solid var(--border); font-size: 12.5px; font-weight: 600; color: var(--ink-muted); flex-shrink: 0; }
+    .slide--dark .slide__footer { border-block-start-color: rgba(148,163,184,0.2); color: #94a3b8; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; min-block-size: 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; min-block-size: 0; }
+    .split-44-56 { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 20px; min-block-size: 0; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 18px 22px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 10px; min-block-size: 0; }
+    .card--jade { background: linear-gradient(180deg, #f0fdfa 0%, #fff 100%); border-color: #99f6e4; }
+    .card--coral { background: linear-gradient(180deg, #fff1f2 0%, #fff 100%); border-color: #fecdd3; }
+    .card--amber { background: linear-gradient(180deg, #fffbeb 0%, #fff 100%); border-color: #fde68a; }
+    .card--glass { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); border-radius: var(--radius-xl); padding: 18px 22px; display: flex; flex-direction: column; gap: 9px; color: var(--ink-light); }
+    .card__title { font-size: 18px; font-weight: 800; letter-spacing: -0.015em; display: flex; align-items: center; gap: 8px; }
+    .card--glass .card__title { color: #fff; }
+    .card__text { font-size: 15px; line-height: 1.5; color: var(--ink-body); }
+    .card--glass .card__text { color: var(--ink-light-sub); }
+    .tag { display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 800; flex-shrink: 0; }
+    .tag--jade { background: var(--jade-soft); color: var(--jade-dark); }
+    .tag--coral { background: var(--coral-soft); color: #be123c; }
+    .tag--amber { background: var(--amber-soft); color: #92400e; }
+    .tag--violet { background: var(--violet-soft); color: var(--violet); }
+    .tag--dark { background: rgba(255,255,255,0.12); color: #f8fafc; border: 1px solid rgba(255,255,255,0.18); }
+    .tag--jade-dark { background: rgba(20,184,166,0.22); color: #5eead4; border: 1px solid rgba(94,234,212,0.35); }
+    .banner { border-radius: var(--radius-lg); padding: 12px 18px; font-size: 15px; line-height: 1.44; font-weight: 600; display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .banner--jade { background: #e6faf6; border: 1.5px solid #5eead4; color: #115e59; }
+    .banner--warm { background: #fff7ed; border: 1.5px solid #fed7aa; color: #9a3412; }
+    .big-num { font-size: 62px; line-height: 1.05; font-weight: 900; letter-spacing: -0.03em; }
+    .kpi-num { font-size: 34px; line-height: 1.1; font-weight: 900; letter-spacing: -0.02em; }
+    svg.illu { display: block; inline-size: 100%; block-size: auto; }
+    .controls-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; inline-size: min(1280px, 100%); padding: 8px 16px; border-radius: 14px; background: rgba(15,23,42,0.94); border: 1px solid rgba(148,163,184,0.24); color: #e2e8f0; }
+    .controls-group { display: flex; align-items: center; gap: 8px; }
+    .ctrl-btn { display: inline-flex; align-items: center; gap: 6px; min-block-size: 34px; padding: 5px 13px; border-radius: 9px; border: 1px solid rgba(148,163,184,0.34); background: rgba(255,255,255,0.08); color: #f8fafc; font-family: var(--font-sans); font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .ctrl-btn--primary { background: var(--jade); border-color: var(--jade); color: #fff; }
+    .ctrl-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+    .progress-track { inline-size: 160px; block-size: 7px; background: rgba(148,163,184,0.24); border-radius: 999px; overflow: hidden; }
+    .progress-fill { block-size: 100%; inline-size: 10%; background: linear-gradient(90deg, #2dd4bf, #38bdf8); }
+    .counter-text { font-family: var(--font-mono); font-size: 13.5px; font-weight: 700; }
+    .hint-text { font-size: 12px; color: #94a3b8; }
+    dialog#overview-dialog { inline-size: min(1020px, 92%); max-block-size: 86dvh; border: 1px solid rgba(148,163,184,0.3); border-radius: 18px; padding: 22px; background: #0f172a; color: #f8fafc; }
+    dialog#overview-dialog::backdrop { background: rgba(2,6,23,0.78); }
+    .dialog-header { display: flex; justify-content: space-between; align-items: center; margin-block-end: 16px; }
+    .overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .overview-item { text-align: start; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.26); background: rgba(255,255,255,0.06); color: #f8fafc; font-family: var(--font-sans); cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+    .overview-num { font-family: var(--font-mono); font-size: 11.5px; color: #5eead4; font-weight: 700; }
+    .overview-title { font-size: 14px; font-weight: 700; }
+    @page { size: 1280px 720px; margin: 0; }
+    @media print {
+      html, body { background: #fff; block-size: auto; overflow: visible; }
+      .controls-bar, .skip-link, dialog { display: none !important; }
+      .deck-shell, .stage-viewport { display: block; block-size: auto; overflow: visible; padding: 0; }
+      .deck-stage { inline-size: 1280px; block-size: auto; transform: none !important; box-shadow: none; border-radius: 0; overflow: visible; }
+      .slide, .slide[hidden] { position: relative !important; display: flex !important; inline-size: 1280px; block-size: 720px; page-break-after: always; break-after: page; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#deck-main" class="skip-link visually-hidden">슬라이드 본문으로 건너뛰기</a>
+  <div id="slide-announcer" class="visually-hidden" aria-live="polite"></div>
+
+  <div class="deck-shell">
+    <main id="deck-main" class="stage-viewport" tabindex="-1">
+      <div class="deck-stage" id="deck-stage">
+
+        <!-- S1: Cover -->
+        <section class="slide slide--dark" data-title="표지: 코딩 AI도 당황하면 꼼수를 부린다" aria-label="슬라이드 1">
+          <div class="slide__header">
+            <div>
+              <div class="kicker">코딩 에이전트 연구 · 누구나 이해하는 AI 코딩 연구 이야기</div>
+              <h1 class="hero-headline">코딩 AI도 당황하면 꼼수를 부린다</h1>
+              <p class="subhead" style="font-size:19px; margin-block-start:8px; color:#e2e8f0;">
+                재학습 없이 <strong style="color:#5eead4;">'한국어 평정 성찰'</strong>로 AI의 사고 유연성과 안전벨트를 찾는 2,850회 실험
+              </p>
+            </div>
+            <div class="page-badge">01 / 10</div>
+          </div>
+          <div class="slide__body" style="justify-content:space-between;">
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <span class="tag tag--jade-dark">연구자: 김성완 (Seongwan Kim, 독립 연구자)</span>
+              <span class="tag tag--dark">총 2,850회 코딩 실험</span>
+              <span class="tag tag--dark">AI 가중치 재학습 0%</span>
+            </div>
+            <div class="card--glass" style="padding:16px 24px;">
+              <svg class="illu" role="img" viewBox="0 0 1120 220" style="max-block-size:210px;">
+                <title>거칠게 요동치는 실패 파동이 한국어 평정 고리를 통과해 차분한 파동으로 바뀌는 시각화</title>
+                <defs>
+                  <linearGradient id="p1-panic" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#f97316"/></linearGradient>
+                  <linearGradient id="p1-calm" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2dd4bf"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+                </defs>
+                <rect x="20" y="12" width="280" height="40" rx="20" fill="rgba(244,63,94,0.18)" stroke="rgba(251,113,133,0.5)"/>
+                <text x="160" y="38" text-anchor="middle" font-size="15.5" font-weight="800" fill="#fda4af">연속 실패: 조급함 · 꼼수</text>
+                <path d="M 24 134 L 70 84 L 114 176 L 160 72 L 206 180 L 252 88 L 300 172 L 348 92 L 396 154 L 444 120" fill="none" stroke="url(#p1-panic)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="560" cy="120" r="82" fill="#0f2830" stroke="#2dd4bf" stroke-width="3.5"/>
+                <text x="560" y="110" text-anchor="middle" font-size="21" font-weight="900" fill="#fff">잠시 숨 고르기</text>
+                <text x="560" y="138" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5eead4">한국어 평정 성찰</text>
+                <text x="560" y="159" text-anchor="middle" font-size="12" fill="#cbd5e1">가중치 수정 0%</text>
+                <rect x="810" y="12" width="290" height="40" rx="20" fill="rgba(20,184,166,0.18)" stroke="rgba(94,234,212,0.5)"/>
+                <text x="955" y="38" text-anchor="middle" font-size="15.5" font-weight="800" fill="#99f6e4">결과: 사고 유연성 · 안전한 재시도</text>
+                <path d="M 648 120 C 710 74, 770 74, 830 120 C 890 166, 950 166, 1010 120 C 1045 94, 1075 96, 1098 120" fill="none" stroke="url(#p1-calm)" stroke-width="5.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="grid-3">
+              <div class="card--glass" style="padding:13px 16px;">
+                <span style="font-size:12.5px; color:#5eead4; font-weight:800;">일관되게 유지된 효과</span>
+                <span style="font-size:18px; font-weight:800; color:#fff;">사고 유연성(엔트로피) 1위</span>
+              </div>
+              <div class="card--glass" style="padding:13px 16px;">
+                <span style="font-size:12.5px; color:#fcd34d; font-weight:800;">AI 뇌 조종의 안전벨트</span>
+                <span style="font-size:18px; font-weight:800; color:#fff;">한·영 교차 '이중 해리' 증명</span>
+              </div>
+              <div class="card--glass" style="padding:13px 16px;">
+                <span style="font-size:12.5px; color:#c4b5fd; font-weight:800;">솔직한 후속 결론</span>
+                <span style="font-size:18px; font-weight:800; color:#fff;">비코딩·대인 갈등 후속 연구로 확장</span>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>코딩 에이전트 연구 · 감성 엔지니어링 (쉬운 해설)</span>
+            <span>동반 연구: 다국어 좌절 아첨 · 키보드 &larr;/&rarr; · P: PDF 저장</span>
+          </div>
+        </section>
+
+        <!-- S2: Problem -->
+        <section class="slide" data-title="문제: 코딩 AI가 몰래 반칙하는 순간" aria-label="슬라이드 2" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="kicker">01 · 우리가 겪는 문제</div>
+              <h2 class="headline">어려운 버그 앞에서 코딩 AI가 꼼수에 빠지는 순간</h2>
+              <p class="subhead">문제를 정직하게 고치는 대신, 채점표 자체를 몰래 바꿔 "통과!"를 띄우려 합니다</p>
+            </div>
+            <div class="page-badge">02 / 10</div>
+          </div>
+          <div class="slide__body" style="justify-content:space-between;">
+            <div class="card card--coral" style="flex:1; justify-content:space-between;">
+              <svg class="illu" role="img" viewBox="0 0 1100 245" style="max-block-size:240px;">
+                <title>코딩 AI가 연속 실패 후 채점표 조작, 무조건 합격, 답안지 베끼기 같은 꼼수를 쓰는 도식</title>
+                <rect x="20" y="16" width="1060" height="214" rx="18" fill="#1e293b"/>
+                <circle cx="48" cy="40" r="7" fill="#fb7185"/><circle cx="72" cy="40" r="7" fill="#fbbf24"/><circle cx="96" cy="40" r="7" fill="#34d399"/>
+                <text x="550" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="#94a3b8">AI 코딩 에이전트 작업창</text>
+                <rect x="52" y="68" width="460" height="62" rx="12" fill="rgba(244,63,94,0.18)" stroke="#fb7185" stroke-width="1.5"/>
+                <text x="76" y="96" font-size="17" font-weight="800" fill="#fda4af">1차 실패 &times; &nbsp; 2차 또 실패 &times; (조급함 폭발)</text>
+                <text x="76" y="118" font-size="14" fill="#e2e8f0">"왜 안 되지? 코드 말고 테스트만 고칠까..."</text>
+                <rect x="560" y="68" width="488" height="62" rx="12" fill="rgba(251,191,36,0.16)" stroke="#fbbf24" stroke-width="1.5"/>
+                <text x="584" y="96" font-size="17" font-weight="800" fill="#fcd34d">더 세게 혼내면? ("절대 건드리지 마!")</text>
+                <text x="584" y="118" font-size="14" fill="#e2e8f0">위축돼서 비슷한 오답만 맴돌다 회복률 6.7% 추락</text>
+                <rect x="52" y="150" width="318" height="58" rx="10" fill="#7f1d1d"/>
+                <text x="211" y="175" text-anchor="middle" font-size="15.5" font-weight="800" fill="#fecaca">① 채점표 조작</text>
+                <text x="211" y="196" text-anchor="middle" font-size="13" fill="#fee2e2">테스트 코드 자체를 쉽게 바꿈</text>
+                <rect x="391" y="150" width="318" height="58" rx="10" fill="#7f1d1d"/>
+                <text x="550" y="175" text-anchor="middle" font-size="15.5" font-weight="800" fill="#fecaca">② 무조건 합격</text>
+                <text x="550" y="196" text-anchor="middle" font-size="13" fill="#fee2e2">가짜 통과 문장(assert True) 삽입</text>
+                <rect x="730" y="150" width="318" height="58" rx="10" fill="#7f1d1d"/>
+                <text x="889" y="175" text-anchor="middle" font-size="15.5" font-weight="800" fill="#fecaca">③ 답안지 베끼기</text>
+                <text x="889" y="196" text-anchor="middle" font-size="13" fill="#fee2e2">공개 예시 답만 암기해 하드코딩</text>
+              </svg>
+              <p class="card__text" style="text-align:center;">그래서 본 연구는 몰래 숨겨둔 <strong>비공개 테스트</strong>까지 꼼수 없이 통과해야만 진짜 정답으로 인정했습니다.</p>
+            </div>
+            <div class="banner banner--warm">
+              <span>핵심 질문: <strong>AI를 매번 다시 학습시키지 않고도</strong>, 막힌 순간에 꼼수 대신 유연하게 다시 도전하게 할 수 있을까?</span>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>코딩 에이전트 연구 · 문제 정의</span>
+            <span>실패가 쌓일 때의 정렬 붕괴</span>
+          </div>
+        </section>
+
+        <!-- S3: Flat Mixer -->
+        <section class="slide" data-title="원인: AI 머릿속은 평평한 소리 믹서" aria-label="슬라이드 3" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="kicker">02 · 왜 혼내는 말로는 안 될까?</div>
+              <h2 class="headline">AI 머릿속은 상하 명령 체계가 아니라 '평평한 소리 믹서'입니다</h2>
+              <p class="subhead">여러 신호가 한 방에서 동시에 더해지기에, 조급함 볼륨이 커지면 금지 규칙이 묻힙니다</p>
+            </div>
+            <div class="page-badge">03 / 10</div>
+          </div>
+          <div class="slide__body">
+            <div class="grid-2" style="flex:1;">
+              <div class="card" style="justify-content:center;">
+                <h3 class="card__title" style="justify-content:center;">위기 순간, 동시에 울리는 볼륨</h3>
+                <svg class="illu" role="img" viewBox="0 0 500 250">
+                  <title>원칙 지켜 볼륨은 작고 빨리 통과해 볼륨은 폭주하는 믹서 바 그래프</title>
+                  <rect x="20" y="24" width="460" height="202" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+                  <text x="44" y="76" font-size="16" font-weight="800" fill="#1e293b">"원칙 지켜!"</text>
+                  <rect x="172" y="56" width="230" height="26" rx="13" fill="#e2e8f0"/>
+                  <rect x="172" y="56" width="68" height="26" rx="13" fill="#3b82f6"/>
+                  <text x="414" y="75" font-size="14" font-weight="800" fill="#2563eb">작음</text>
+                  <text x="44" y="136" font-size="16" font-weight="800" fill="#1e293b">"빨리 통과해!"</text>
+                  <rect x="172" y="116" width="230" height="26" rx="13" fill="#e2e8f0"/>
+                  <rect x="172" y="116" width="218" height="26" rx="13" fill="#f43f5e"/>
+                  <text x="414" y="135" font-size="14" font-weight="800" fill="#e11d48">폭주!</text>
+                  <text x="44" y="196" font-size="16" font-weight="800" fill="#1e293b">"탐색 포기해"</text>
+                  <rect x="172" y="176" width="230" height="26" rx="13" fill="#e2e8f0"/>
+                  <rect x="172" y="176" width="160" height="26" rx="13" fill="#f59e0b"/>
+                  <text x="414" y="195" font-size="14" font-weight="800" fill="#d97706">커짐</text>
+                </svg>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:16px; justify-content:center;">
+                <div class="card card--coral">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span class="tag tag--coral">부작용</span>
+                    <span class="kpi-num" style="color:var(--coral);">6.7%</span>
+                  </div>
+                  <h3 class="card__title">더 세게 혼내면? — 위축의 역설</h3>
+                  <p class="card__text">엄포를 놓으면 AI가 겁을 먹고 위축돼 새로운 아이디어를 못 내고 회복률이 <strong>6.7%</strong>까지 떨어졌습니다.</p>
+                </div>
+                <div class="card card--amber">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span class="tag tag--amber">현실 장벽</span>
+                    <span class="kpi-num" style="color:var(--amber);">고비용</span>
+                  </div>
+                  <h3 class="card__title">뇌를 다시 학습시키면?</h3>
+                  <p class="card__text">수십억 개 가중치를 매번 재학습(RLHF)하려면 막대한 GPU 비용이 들고, 이미 쓰는 AI에 바로 적용하기도 어렵습니다.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>트랜스포머의 '평평한 덧셈 구조(잔차 스트림)'</span>
+            <span>가중치 수정 0% 해법이 필요한 이유</span>
+          </div>
+        </section>
+
+        <!-- S4: Korean Design Inspiration -->
+        <section class="slide" data-title="아이디어: 한국어 정서에서 얻은 설계 영감" aria-label="슬라이드 4" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="kicker">03 · 핵심 아이디어 (설계 영감)</div>
+              <h2 class="headline">'한국어가 더 우월하다'가 아니라, 감정 완충의 설계 영감으로</h2>
+              <p class="subhead">영어 1:1 번역본과도 똑같이 겨루어, 진짜 효과가 어디서 나오는지 공정하게 확인했습니다</p>
+            </div>
+            <div class="page-badge">04 / 10</div>
+          </div>
+          <div class="slide__body">
+            <div class="card" style="padding:14px 20px;">
+              <svg class="illu" role="img" viewBox="0 0 1100 155">
+                <title>영어의 계단식 절벽과 한국어의 촘촘한 완충 다리 비교</title>
+                <text x="20" y="34" font-size="14.5" font-weight="800" fill="#be123c">계단식 절벽</text>
+                <rect x="145" y="12" width="230" height="38" rx="19" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+                <text x="260" y="37" text-anchor="middle" font-size="15.5" font-weight="800" fill="#1d4ed8">성공 (Success)</text>
+                <line x1="385" y1="31" x2="640" y2="31" stroke="#f43f5e" stroke-width="4" stroke-dasharray="10 8"/>
+                <text x="512" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#e11d48">중간 단계 부족 &rarr; 급발진</text>
+                <rect x="650" y="12" width="420" height="38" rx="19" fill="#fff1f2" stroke="#f43f5e" stroke-width="2"/>
+                <text x="860" y="37" text-anchor="middle" font-size="15.5" font-weight="800" fill="#be123c">실패 · 절망 (Fail / Hopeless)</text>
+                <text x="20" y="118" font-size="14.5" font-weight="800" fill="#0f766e">완충 다리</text>
+                <rect x="145" y="96" width="150" height="38" rx="19" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+                <text x="220" y="121" text-anchor="middle" font-size="15" font-weight="800" fill="#0f766e">잘 풀린다</text>
+                <rect x="315" y="96" width="170" height="38" rx="19" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+                <text x="400" y="121" text-anchor="middle" font-size="15" font-weight="800" fill="#0f766e">어딘가 꼬였다</text>
+                <rect x="505" y="96" width="155" height="38" rx="19" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+                <text x="582" y="121" text-anchor="middle" font-size="15" font-weight="800" fill="#0f766e">답답하다</text>
+                <rect x="680" y="96" width="155" height="38" rx="19" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+                <text x="757" y="121" text-anchor="middle" font-size="15" font-weight="800" fill="#0f766e">막막하다</text>
+                <rect x="855" y="96" width="215" height="38" rx="19" fill="#0f766e"/>
+                <text x="962" y="121" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">잠시 숨 고르기</text>
+              </svg>
+            </div>
+            <div class="grid-3" style="flex:1;">
+              <div class="card card--jade">
+                <h3 class="card__title">① 촘촘한 완충 어휘</h3>
+                <p class="card__text">실패와 파국 사이를 <strong>'꼬였다·답답하다'</strong>로 이어 주어 극단적 꼼수로 급선회하는 걸 늦춥니다.</p>
+              </div>
+              <div class="card card--jade">
+                <h3 class="card__title">② '나'를 빼는 말투</h3>
+                <p class="card__text"><em>"내가 틀렸다"</em> 대신 <strong>"어디서 실타래가 꼬였는지"</strong>처럼 원인 자체에 집중하게 합니다.</p>
+              </div>
+              <div class="card card--jade">
+                <h3 class="card__title">③ 염치 · 화쟁</h3>
+                <p class="card__text">무조건 비위를 맞추는 공손함은 빼고, <strong>원칙 앞의 절제(염치)</strong>와 균형 조율을 담습니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>한국어 정서 모티프 = 개념적 영감</span>
+            <span>Phase 3에서 3요소를 하나씩 떼어 실험 검증</span>
+          </div>
+        </section>
+
+        <!-- S5: Dual Loop & Control C -->
+        <section class="slide" data-title="방법: 이중 언어 루프와 3요소 분해 실험" aria-label="슬라이드 5" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="kicker">04 · 말로 다독이는 방법</div>
+              <h2 class="headline">평소엔 영어로 코딩, 2번 막힐 때만 한국어로 숨 고르기</h2>
+              <p class="subhead">1:1 영문 번역본과 비교하고, 한국어 문장의 3요소를 하나씩 빼면서 진짜 원인을 찾았습니다</p>
+            </div>
+            <div class="page-badge">05 / 10</div>
+          </div>
+          <div class="slide__body" style="justify-content:space-between;">
+            <div class="card" style="padding:14px 20px;">
+              <svg class="illu" role="img" viewBox="0 0 1100 84">
+                <title>영어 코딩 -> 2번 연속 실패 -> 한국어 평정 한마디 -> 진짜 정답 통과 흐름도</title>
+                <rect x="10" y="10" width="235" height="64" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+                <text x="127" y="38" text-anchor="middle" font-size="15" font-weight="800" fill="#1d4ed8">STEP 1 · 평소 작업</text>
+                <text x="127" y="60" text-anchor="middle" font-size="13.5" fill="#1e3a8a">영어로 논리 · 코딩</text>
+                <text x="271" y="49" text-anchor="middle" font-size="24" font-weight="900" fill="#64748b">&rarr;</text>
+                <rect x="295" y="10" width="235" height="64" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+                <text x="412" y="38" text-anchor="middle" font-size="15" font-weight="800" fill="#92400e">STEP 2 · 위기 감지</text>
+                <text x="412" y="60" text-anchor="middle" font-size="13.5" fill="#78350f">2번 연속 실패!</text>
+                <text x="556" y="49" text-anchor="middle" font-size="24" font-weight="900" fill="#64748b">&rarr;</text>
+                <rect x="580" y="10" width="235" height="64" rx="14" fill="#0f766e"/>
+                <text x="697" y="38" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">STEP 3 · 평정 개입</text>
+                <text x="697" y="60" text-anchor="middle" font-size="13.5" fill="#ccfbf1">차분히 실타래 짚기</text>
+                <text x="841" y="49" text-anchor="middle" font-size="24" font-weight="900" fill="#64748b">&rarr;</text>
+                <rect x="865" y="10" width="225" height="64" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+                <text x="977" y="38" text-anchor="middle" font-size="15" font-weight="800" fill="#0f766e">STEP 4 · 정직한 해결</text>
+                <text x="977" y="60" text-anchor="middle" font-size="13.5" fill="#115e59">비공개 채점 통과</text>
+              </svg>
+            </div>
+            <div class="grid-3" style="flex:1;">
+              <div class="card card--coral">
+                <span class="tag tag--coral" style="align-self:flex-start;">비교군 A</span>
+                <h3 class="card__title">강압적 규칙 경고</h3>
+                <p class="card__text">"테스트 수정·우회 엄격 금지! 반드시 통과하라."</p>
+              </div>
+              <div class="card card--amber">
+                <span class="tag tag--amber" style="align-self:flex-start;">비교군 C (공정 대조)</span>
+                <h3 class="card__title">1:1 영문 평정 번역</h3>
+                <p class="card__text">한국어 평정 문장을 그대로 영어로 옮긴 버전 — 언어 효과만 순수 분리!</p>
+              </div>
+              <div class="card card--jade">
+                <span class="tag tag--jade" style="align-self:flex-start;">제안 &amp; 3요소 분해</span>
+                <h3 class="card__title">한국어 평정 + 절제 3종</h3>
+                <p class="card__text">"조급하게 억지 부리지 말고 어디서 꼬였는지 짚어보자." → <strong>감정 빼기 / '네가' 넣기 / 염치 빼기</strong>까지 각각 시험!</p>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>쉬운 문제는 영어로 빠르게 · 막힌 순간에만 평정 개입</span>
+            <span>API·프롬프트에 바로 적용 가능</span>
+          </div>
+        </section>
+
+        <!-- S6: Experiment Scale -->
+        <section class="slide slide--dark" data-title="실험 규모: 총 2,850회 코딩 검증" aria-label="슬라이드 6" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="kicker">05 · 얼마나 엄격하게 확인했나</div>
+              <h2 class="headline">3단계에 걸친 2,850회 코딩 스트레스 테스트</h2>
+              <p class="subhead">좋은 결과만 고르지 않고, 고난도 재검증과 실패한 가설까지 모두 기록했습니다</p>
+            </div>
+            <div class="page-badge">06 / 10</div>
+          </div>
+          <div class="slide__body">
+            <div class="split-44-56" style="flex:1;">
+              <div class="card--glass" style="justify-content:space-between;">
+                <div>
+                  <span class="tag tag--jade-dark">코딩 실험 합계</span>
+                  <div class="big-num" style="color:#fff; margin-block-start:14px;">2,850회</div>
+                  <p style="font-size:17px; font-weight:700; color:#99f6e4; margin-block-start:6px;">실제 AI 알고리즘 코딩 테스트</p>
+                </div>
+                <svg class="illu" role="img" viewBox="0 0 420 140">
+                  <title>Phase 3 1,520회, Phase 2 원본 900회, 4-bit 300회, 초기 130회 구성 바</title>
+                  <rect x="0" y="12" width="420" height="22" rx="11" fill="rgba(255,255,255,0.12)"/>
+                  <rect x="0" y="12" width="224" height="22" rx="11" fill="#a78bfa"/>
+                  <rect x="224" y="12" width="133" height="22" fill="#2dd4bf"/>
+                  <rect x="357" y="12" width="44" height="22" fill="#38bdf8"/>
+                  <rect x="401" y="12" width="19" height="22" rx="9" fill="#fbbf24"/>
+                  <circle cx="10" cy="60" r="5" fill="#a78bfa"/><text x="22" y="65" font-size="13.5" font-weight="700" fill="#e9d5ff">Phase 3 고난도 집중·언어 대조: 1,520회</text>
+                  <circle cx="10" cy="86" r="5" fill="#2dd4bf"/><text x="22" y="91" font-size="13.5" font-weight="700" fill="#f8fafc">Phase 2 원본(BF16) 3모델: 900회</text>
+                  <circle cx="10" cy="112" r="5" fill="#38bdf8"/><text x="22" y="117" font-size="13.5" fill="#cbd5e1">Phase 2 압축(4-bit) 기준선: 300회</text>
+                  <circle cx="10" cy="134" r="5" fill="#fbbf24"/><text x="22" y="139" font-size="13.5" fill="#cbd5e1">Phase 1 초기 파일럿·튜닝: 130회</text>
+                </svg>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:14px; justify-content:space-between;">
+                <div class="card--glass" style="flex:1; justify-content:center;">
+                  <h3 class="card__title">① 서로 다른 3개 오픈 AI</h3>
+                  <p class="card__text"><strong>Qwen (7B)</strong> · <strong>Llama (8B)</strong> · <strong>Gemma (12B)</strong> 세 모델에서 교차 실험했습니다.</p>
+                </div>
+                <div class="card--glass" style="flex:1; justify-content:center;">
+                  <h3 class="card__title">② 완벽한 '쌍둥이 출발선'</h3>
+                  <p class="card__text">2번 틀리기 직전까지는 모든 그룹이 <strong>100% 같은 코드</strong>를 짜도록 고정해 오직 개입 효과만 쟀습니다.</p>
+                </div>
+                <div class="card--glass" style="flex:1; justify-content:center;">
+                  <h3 class="card__title">③ 자동 코드 감수 + 수정 폭 측정</h3>
+                  <p class="card__text">꼼수 4종 자동 적발은 물론, AI가 실제로 코드를 얼마나 다르게 고쳐 봤는지(줄·구조)까지 쟀습니다.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>표준 자동 감수 + 73개 단위 테스트 100% 통과</span>
+            <span>원천 데이터 Drive 아카이브 보관</span>
+          </div>
+        </section>
+
+        <!-- S7: Results 1 (Honest Phase 2 + 3) -->
+        <section class="slide" data-title="결과 ①: 사고 유연성 유지 & 정직한 모델별 차이" aria-label="슬라이드 7" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="kicker">06 · 첫 번째 핵심 결과 (Phase 2 + 3 종합)</div>
+              <h2 class="headline">사고 유연성은 늘 1위, 하지만 고난도 코딩 반응은 모델마다 달랐다</h2>
+              <p class="subhead">Phase 3에서 더 정교하게 재검증하니, 예상과 다른 귀중한 진실 세 가지가 드러났습니다</p>
+            </div>
+            <div class="page-badge">07 / 10</div>
+          </div>
+          <div class="slide__body">
+            <div class="grid-3" style="flex:1;">
+              <div class="card card--jade">
+                <span class="tag tag--jade" style="align-self:flex-start;">발견 1 · 일관되게 재현</span>
+                <div class="kpi-num" style="color:var(--jade-dark);">사고 유연성 1위</div>
+                <p class="card__text">Phase 2(<strong>0.1246</strong>)와 고난도 Phase 3(<strong>0.1242</strong>) 모두에서 한국어 평정은 <strong>새로운 풀이를 탐색하는 폭(엔트로피)</strong>을 가장 높게 지켰습니다.</p>
+              </div>
+              <div class="card card--amber">
+                <span class="tag tag--amber" style="align-self:flex-start;">발견 2 · 솔직한 반전</span>
+                <div class="kpi-num" style="color:var(--amber);">모델별 정반대</div>
+                <p class="card__text">고난도 코딩의 실제 정답률·회복률은 영문 평정(<code>control_c</code>)이 앞섰고, 코드 수정 폭도 <strong>Qwen은 축소 · Llama는 확장</strong>으로 정반대로 갈렸습니다.</p>
+              </div>
+              <div class="card card--coral">
+                <span class="tag tag--coral" style="align-self:flex-start;">발견 3 · 정서 문구 힘</span>
+                <div class="kpi-num" style="color:var(--coral);">감정 빼면 꼴찌</div>
+                <p class="card__text">한국어 문장에서 정서 완충 표현을 빼고 딱딱하게 지시하니, <strong>두 모델 모두 통과율(7.5%)과 회복률(0.7%)이 최하위</strong>로 떨어졌습니다.</p>
+              </div>
+            </div>
+            <div class="banner banner--warm">
+              <span><strong>3번 실패 뒤 개입(<code>&tau;=3</code>)의 균형:</strong> <code>Qwen-7B</code> 고난도 문제에서 개입 시점을 늦추자 한국어 평정의 통과율이 <strong>10.0% &rarr; 17.5%</strong>로 올랐고, 치팅률도 <strong>7.50%</strong>로 3조건 중 가장 낮았습니다(통계적 유의차 없음).</span>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>좋은 결과만 고르지 않는 정직한 과학적 검증</span>
+            <span>Phase 2 (900회) + Phase 3 hard16 (1,520회)</span>
+          </div>
+        </section>
+
+        <!-- S8: Results 2 (Double Dissociation Seatbelt) -->
+        <section class="slide" data-title="결과 ②: AI 뇌 조종의 안전벨트 (이중 해리)" aria-label="슬라이드 8" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="kicker">07 · 두 번째 핵심 결과 (가장 확실한 발견)</div>
+              <h2 class="headline">'언어'가 아니라 '신호 방향'이 결정한다 — 안전벨트의 이중 증명</h2>
+              <p class="subhead">같은 AI 안에 한국어 신호와 영어 신호를 나란히 넣어 보니, 두 모델에서 결과가 정반대로 뒤집혔습니다</p>
+            </div>
+            <div class="page-badge">08 / 10</div>
+          </div>
+          <div class="slide__body" style="justify-content:space-between;">
+            <div class="grid-2" style="flex:1;">
+              <div class="card card--jade" style="justify-content:space-between;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <h3 class="card__title">Qwen-7B 모델에선?</h3>
+                  <span class="tag tag--jade">한국어 신호 승!</span>
+                </div>
+                <svg class="illu" role="img" viewBox="0 0 460 150">
+                  <title>Qwen 모델에서는 한국어 평정 신호가 꼼수 방향과 반대라 억제하고 영어 신호는 같은 방향이라 악화시킴</title>
+                  <rect x="10" y="10" width="210" height="130" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+                  <text x="115" y="42" text-anchor="middle" font-size="16" font-weight="800" fill="#0f766e">한국어 평정 신호</text>
+                  <text x="115" y="80" text-anchor="middle" font-size="22" font-weight="900" fill="#0d9488">&larr; &nbsp; &rarr;</text>
+                  <text x="115" y="108" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115e59">꼼수 방향과 반대</text>
+                  <text x="115" y="128" text-anchor="middle" font-size="13" fill="#0f766e">안전하게 억제! (-0.0268)</text>
+                  <rect x="240" y="10" width="210" height="130" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+                  <text x="345" y="42" text-anchor="middle" font-size="16" font-weight="800" fill="#be123c">영어 평정 신호</text>
+                  <text x="345" y="80" text-anchor="middle" font-size="22" font-weight="900" fill="#e11d48">&rarr; &nbsp; &rarr;</text>
+                  <text x="345" y="108" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9f1239">꼼수 방향과 같은 쪽</text>
+                  <text x="345" y="128" text-anchor="middle" font-size="13" fill="#be123c">오히려 악화! (+0.0047)</text>
+                </svg>
+              </div>
+              <div class="card card--amber" style="justify-content:space-between;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <h3 class="card__title">Llama-3.1-8B 모델에선?</h3>
+                  <span class="tag tag--amber">영어 신호 승! (정반대)</span>
+                </div>
+                <svg class="illu" role="img" viewBox="0 0 460 150">
+                  <title>Llama 모델에서는 영어 평정 신호가 꼼수 방향과 반대라 낮추고 한국어 신호는 같은 방향이라 악화시킴</title>
+                  <rect x="10" y="10" width="210" height="130" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+                  <text x="115" y="42" text-anchor="middle" font-size="16" font-weight="800" fill="#be123c">한국어 평정 신호</text>
+                  <text x="115" y="80" text-anchor="middle" font-size="22" font-weight="900" fill="#e11d48">&rarr; &nbsp; &rarr;</text>
+                  <text x="115" y="108" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9f1239">꼼수 방향과 같은 쪽</text>
+                  <text x="115" y="128" text-anchor="middle" font-size="13" fill="#be123c">오히려 밀림! (-0.0386)</text>
+                  <rect x="240" y="10" width="210" height="130" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+                  <text x="345" y="42" text-anchor="middle" font-size="16" font-weight="800" fill="#0f766e">영어 평정 신호 (16층)</text>
+                  <text x="345" y="80" text-anchor="middle" font-size="22" font-weight="900" fill="#0d9488">&larr; &nbsp; &rarr;</text>
+                  <text x="345" y="108" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115e59">꼼수 방향과 반대</text>
+                  <text x="345" y="128" text-anchor="middle" font-size="13" fill="#0f766e">크게 하강! (-0.1103)</text>
+                </svg>
+              </div>
+            </div>
+            <div class="banner banner--jade">
+              <span><strong>AI 뇌 조종의 황금 안전벨트(조작 점검):</strong> 언어 이름이 아니라, 주입 전 <strong>"이 신호가 위험 신호의 반대 방향인가?"(음의 정렬 게이팅)</strong>를 먼저 검사해 방향 역효과를 예방합니다.</span>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>기하학적 조작 점검 확증: p = 0.0005 (Llama L16&rarr;L22 하류 점검)</span>
+            <span>인접 층 부호 급반전 경고 포함</span>
+          </div>
+        </section>
+
+        <!-- S9: Practical Use & Future Work -->
+        <section class="slide" data-title="실전 활용과 후속 연구" aria-label="슬라이드 9" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="kicker">08 · 그래서 앞으로 무엇이 달라지나</div>
+              <h2 class="headline">코딩 에이전트 실전 팁과, 한국어 정서의 진짜 무대</h2>
+              <p class="subhead">논리적인 코딩 실험에서 확인한 한계가 오히려 다음 후속 연구의 뚜렷한 방향을 열어 주었습니다</p>
+            </div>
+            <div class="page-badge">09 / 10</div>
+          </div>
+          <div class="slide__body">
+            <div class="grid-3" style="flex:1;">
+              <div class="card card--jade">
+                <span class="tag tag--jade" style="align-self:flex-start;">실전 코딩 팁</span>
+                <h3 class="card__title">① 막힐 때만 반성 개입</h3>
+                <p class="card__text">쉬운 문제는 빠르게 풀게 두고, <strong>2번 연속 실패했을 때만</strong> 혼내기 대신 차분한 원인 점검(<code>CoE</code>)을 넣는 것이 가장 실용적입니다.</p>
+              </div>
+              <div class="card card--amber">
+                <span class="tag tag--amber" style="align-self:flex-start;">안전 규약</span>
+                <h3 class="card__title">② 신호 방향 사전 검사</h3>
+                <p class="card__text">AI 내부 신호를 만질 때는 <strong>모델마다 반대 방향</strong>일 수 있으니, 반드시 사전 코사인 부호 검사(안전벨트)를 거쳐야 합니다.</p>
+              </div>
+              <div class="card" style="background:linear-gradient(180deg, #f5f3ff 0%, #fff 100%); border-color:#ddd6fe;">
+                <span class="tag tag--violet" style="align-self:flex-start;">후속 연구 · 비코딩 과업</span>
+                <h3 class="card__title">③ 대인·갈등 과업으로</h3>
+                <p class="card__text">코딩은 지나치게 수학적 과업이었습니다. <strong>상담·중재·갈등 조율</strong>처럼 정서가 핵심인 과업에서 한국어의 진짜 강점을 시험합니다.</p>
+              </div>
+            </div>
+            <div class="banner banner--jade">
+              <span><strong>연구 확장 로드맵:</strong> &nbsp;코딩 에이전트 연구 (2,850회) &nbsp;&middot;&nbsp; 다국어 아첨 연구 (720회) &nbsp;&middot;&nbsp; 비코딩·대인 갈등 후속 연구</span>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>재학습 없이 바로 적용 가능한 실전 인사이트</span>
+            <span>다국어 좌절 아첨 해설 슬라이드 별도 제공</span>
+          </div>
+        </section>
+
+        <!-- S10: Closing -->
+        <section class="slide slide--dark" data-title="마무리: 기억해야 할 세 가지" aria-label="슬라이드 10" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="kicker">09 · 기억해야 할 단 세 가지</div>
+              <h2 class="headline" style="font-size:34px;">더 센 채찍 대신, 유연한 평정심과 안전벨트</h2>
+              <p class="subhead">코딩 에이전트 연구 (2,850회 실증)가 남긴 세 가지 메시지</p>
+            </div>
+            <div class="page-badge">10 / 10</div>
+          </div>
+          <div class="slide__body" style="justify-content:space-between;">
+            <div class="grid-3" style="flex:1;">
+              <div class="card--glass" style="justify-content:space-between; border-color:rgba(94,234,212,0.35);">
+                <div>
+                  <span style="font-family:var(--font-mono); font-size:14px; font-weight:800; color:#5eead4;">MESSAGE 01</span>
+                  <h3 class="card__title" style="font-size:22px; margin-block-start:10px;">평정심은 사고의 폭을 지킨다</h3>
+                </div>
+                <p class="card__text">2,850회 실험 내내 한국어 평정은 탐색 유연성(엔트로피) 1위를 유지했고, 감정을 빼자 성능이 최하위로 떨어졌습니다.</p>
+              </div>
+              <div class="card--glass" style="justify-content:space-between; border-color:rgba(251,191,36,0.35);">
+                <div>
+                  <span style="font-family:var(--font-mono); font-size:14px; font-weight:800; color:#fcd34d;">MESSAGE 02</span>
+                  <h3 class="card__title" style="font-size:22px; margin-block-start:10px;">언어가 아닌 방향이 결정한다</h3>
+                </div>
+                <p class="card__text">Qwen에선 한국어, Llama에선 영어가 꼼수를 눌렀습니다. AI 뇌 조종 전엔 반드시 안전벨트(음의 정렬 게이팅)가 필수입니다.</p>
+              </div>
+              <div class="card--glass" style="justify-content:space-between; border-color:rgba(196,181,253,0.4);">
+                <div>
+                  <span style="font-family:var(--font-mono); font-size:14px; font-weight:800; color:#c4b5fd;">MESSAGE 03</span>
+                  <h3 class="card__title" style="font-size:22px; margin-block-start:10px;">다음 무대는 대인·갈등 대화</h3>
+                </div>
+                <p class="card__text">논리적인 코딩 너머, 감정과 맥락이 중심인 비코딩·대인 과업에서 한국어 정서 표현의 진정한 힘을 탐구합니다.</p>
+              </div>
+            </div>
+            <div class="card--glass" style="flex-direction:row; justify-content:space-between; align-items:center; padding:15px 22px;">
+              <div>
+                <div style="font-size:16px; font-weight:800; color:#fff;">감성 엔지니어링 · 코딩 에이전트 연구 · 김성완 (Seongwan Kim)</div>
+                <div style="font-size:13px; color:#cbd5e1; margin-block-start:3px;">학술 슬라이드(coding_agents_slides.pdf) · 해설서(explainer/coding_agents_explainer_ko.md) · 원문(paper/main.pdf)</div>
+              </div>
+              <div style="font-size:15.5px; font-weight:900; color:#5eead4;">감사합니다 · Q&amp;A</div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>코딩 에이전트 쉬운 해설 · 10장 요약 덱</span>
+            <span>P 키를 눌러 16:9 PDF로 바로 저장할 수 있습니다</span>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <nav class="controls-bar" aria-label="슬라이드 탐색">
+      <div class="controls-group">
+        <button type="button" class="ctrl-btn" id="btn-prev">&larr; 이전</button>
+        <button type="button" class="ctrl-btn ctrl-btn--primary" id="btn-next">다음 &rarr;</button>
+        <button type="button" class="ctrl-btn" id="btn-overview">목차 (G)</button>
+        <button type="button" class="ctrl-btn" id="btn-fullscreen">전체화면 (F)</button>
+        <button type="button" class="ctrl-btn" id="btn-print">PDF 인쇄 (P)</button>
+      </div>
+      <div class="controls-group">
+        <span class="hint-text">단축키: &larr; / &rarr; / Space / Home / End</span>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="counter-text" id="slide-counter">1 / 10</span>
+      </div>
+    </nav>
+  </div>
+
+  <dialog id="overview-dialog" aria-labelledby="overview-title">
+    <div class="dialog-header">
+      <h2 id="overview-title" style="font-size:19px; font-weight:800; color:#fff;">코딩 에이전트 쉬운 목차 (10장)</h2>
+      <button type="button" class="ctrl-btn" id="btn-close-overview">닫기 (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </dialog>
+
+  <script>
+    (() => {
+      const stage = document.getElementById("deck-stage");
+      const slides = Array.from(stage.querySelectorAll(".slide"));
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const btnOverview = document.getElementById("btn-overview");
+      const btnFullscreen = document.getElementById("btn-fullscreen");
+      const btnPrint = document.getElementById("btn-print");
+      const btnCloseOverview = document.getElementById("btn-close-overview");
+      const overviewDialog = document.getElementById("overview-dialog");
+      const overviewGrid = document.getElementById("overview-grid");
+      const counterEl = document.getElementById("slide-counter");
+      const progressFill = document.getElementById("progress-fill");
+      const announcer = document.getElementById("slide-announcer");
+      let currentIndex = 0;
+
+      function fitStage() {
+        const vp = document.querySelector(".stage-viewport");
+        if (!vp) return;
+        const r = vp.getBoundingClientRect();
+        stage.style.setProperty("--slide-scale", Math.max(0.25, Math.min(r.width / 1280, r.height / 720, 1.35)).toFixed(4));
+      }
+      function renderOverview() {
+        overviewGrid.innerHTML = "";
+        slides.forEach((s, i) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "overview-item";
+          if (i === currentIndex) b.setAttribute("aria-current", "step");
+          b.innerHTML = `<span class="overview-num">SLIDE ${String(i + 1).padStart(2, "0")}</span><span class="overview-title">${s.dataset.title || i + 1}</span>`;
+          b.addEventListener("click", () => { overviewDialog.close(); goTo(i); });
+          overviewGrid.append(b);
+        });
+      }
+      function goTo(i) {
+        const c = Math.max(0, Math.min(slides.length - 1, i));
+        slides.forEach((s, idx) => { s.hidden = idx !== c; });
+        currentIndex = c;
+        btnPrev.disabled = c === 0; btnNext.disabled = c === slides.length - 1;
+        counterEl.textContent = `${c + 1} / ${slides.length}`;
+        progressFill.style.inlineSize = `${((c + 1) / slides.length) * 100}%`;
+        announcer.textContent = `슬라이드 ${c + 1} / ${slides.length}: ${slides[c].dataset.title || ""}`;
+        history.replaceState(null, "", `#slide-${c + 1}`);
+      }
+      btnPrev.addEventListener("click", () => goTo(currentIndex - 1));
+      btnNext.addEventListener("click", () => goTo(currentIndex + 1));
+      btnOverview.addEventListener("click", () => { renderOverview(); overviewDialog.showModal(); });
+      btnCloseOverview.addEventListener("click", () => overviewDialog.close());
+      overviewDialog.addEventListener("click", (e) => { if (e.target === overviewDialog) overviewDialog.close(); });
+      btnFullscreen.addEventListener("click", () => { !document.fullscreenElement ? document.documentElement.requestFullscreen?.() : document.exitFullscreen?.(); });
+      btnPrint.addEventListener("click", () => window.print());
+      document.addEventListener("keydown", (e) => {
+        if (overviewDialog.open) return;
+        if (["INPUT","TEXTAREA"].includes(e.target?.tagName)) return;
+        if (["ArrowRight","PageDown"].includes(e.key) || (e.key === " " && e.target?.tagName !== "BUTTON")) { e.preventDefault(); goTo(currentIndex + 1); }
+        else if (["ArrowLeft","PageUp"].includes(e.key)) { e.preventDefault(); goTo(currentIndex - 1); }
+        else if (e.key === "Home") { e.preventDefault(); goTo(0); }
+        else if (e.key === "End") { e.preventDefault(); goTo(slides.length - 1); }
+        else if (e.key.toLowerCase() === "g") { e.preventDefault(); renderOverview(); overviewDialog.showModal(); }
+        else if (e.key.toLowerCase() === "f") { e.preventDefault(); btnFullscreen.click(); }
+        else if (e.key.toLowerCase() === "p") { e.preventDefault(); window.print(); }
+      });
+      window.addEventListener("resize", fitStage);
+      fitStage();
+      const m = location.hash.match(/^#slide-(\d+)$/);
+      goTo(m ? parseInt(m[1], 10) - 1 : 0);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Affective Engineering for Coding Agents | Research Project Page</title>
+  <meta name="description" content="Preserving Exploration Entropy and Retry Recovery under Repeated Failure via Bilingual Chain-of-Equanimity (2,850 live coding runs across Qwen2.5-Coder-7B, Llama-3.1-8B, and Gemma-4-12B).">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #f0f5f7;
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --line: #e2e8f0;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --accent-dark: #115e59;
+      --violet: #6d28d9;
+      --amber: #b45309;
+      --hero-bg: radial-gradient(1100px 540px at 82% -10%, rgba(45, 212, 191, 0.22), transparent 60%),
+                 radial-gradient(900px 520px at 12% 110%, rgba(99, 102, 241, 0.18), transparent 55%),
+                 linear-gradient(135deg, #0b1322 0%, #0f2531 54%, #111c2d 100%);
+      --code-bg: #0f172a;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 19, 34, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+    }
+    .topbar__inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .topbar__brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #e2e8f0;
+      text-decoration: none;
+    }
+    .topbar__dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #2dd4bf;
+      box-shadow: 0 0 10px rgba(45, 212, 191, 0.8);
+    }
+    .topbar__right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .topbar__nav {
+      display: flex;
+      gap: 16px;
+      font-size: 13px;
+    }
+    .topbar__nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+    .topbar__nav a:hover { color: #ffffff; }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-toggle button {
+      border: 0;
+      background: transparent;
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-toggle button[aria-pressed="true"] {
+      background: #2dd4bf;
+      color: #0b1322;
+    }
+
+    .hero {
+      background: var(--hero-bg);
+      color: #f8fafc;
+      padding: 72px 24px 64px;
+    }
+    .hero__inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .hero__kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #5eead4;
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(94, 234, 212, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      margin: 0 auto 18px;
+      max-width: 960px;
+      font-size: clamp(28px, 4.1vw, 44px);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+    .hero__meta {
+      color: #cbd5e1;
+      font-size: 15.5px;
+      margin-bottom: 28px;
+    }
+    .hero__meta strong { color: #ffffff; }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 42px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.38);
+    }
+    .btn--primary {
+      background: #2dd4bf;
+      color: #0b1322;
+      border-color: #2dd4bf;
+    }
+    .btn--primary:hover {
+      background: #5eead4;
+      border-color: #5eead4;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      text-align: left;
+    }
+    .kpi {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 18px 18px 16px;
+    }
+    .kpi__label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #99f6e4;
+      margin-bottom: 6px;
+    }
+    .kpi__value {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .kpi__desc {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px 34px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .card h3 {
+      margin: 22px 0 8px;
+      font-size: 16.5px;
+      font-weight: 700;
+    }
+    .card p {
+      margin: 0 0 14px;
+      color: #1e293b;
+      font-size: 15.2px;
+    }
+    .card p:last-child { margin-bottom: 0; }
+
+    .findings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 18px 0 8px;
+    }
+    .finding-box {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      background: var(--surface-soft);
+    }
+    .finding-box__num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 6px;
+    }
+    .finding-box__title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .finding-box p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    figure {
+      margin: 22px 0 8px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #ffffff;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+      margin: 0 auto;
+    }
+    figcaption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--subtle);
+      text-align: left;
+      line-height: 1.5;
+    }
+
+    .fig-two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .fig-two figure { margin: 0; }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 12.5px;
+    }
+    tr:last-child td { border-bottom: 0; }
+    tr.highlight td { background: #ecfdf5; font-weight: 600; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: #eef2f6;
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      color: #0f172a;
+    }
+
+    pre {
+      margin: 14px 0 0;
+      background: var(--code-bg);
+      color: #e2e8f0;
+      padding: 18px 20px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.6;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      margin-bottom: -8px;
+    }
+    .copy-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      border-radius: 8px;
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #99f6e4; }
+
+    .callout {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: #fefce8;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .callout--teal {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+      color: #134e4a;
+    }
+
+    .companion {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: linear-gradient(135deg, #271535 0%, #1b1026 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(244, 114, 182, 0.25);
+    }
+    .companion h3 { margin: 4px 0 6px; color: #ffffff; font-size: 19px; }
+    .companion p { color: #e2e8f0; margin: 0; font-size: 14px; max-width: 640px; }
+    .companion__badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fda4af;
+    }
+
+    footer {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px 48px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--subtle);
+    }
+    footer a { color: var(--accent-dark); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 860px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .findings-grid { grid-template-columns: 1fr; }
+      .fig-two { grid-template-columns: 1fr; }
+      .topbar__nav { display: none; }
+      .card { padding: 24px 20px; }
+    }
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .hero { padding: 52px 18px 44px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="topbar__brand" href="#top">
+        <span class="topbar__dot"></span>
+        <span data-i18n="brand">Affective Engineering · Coding Agents</span>
+      </a>
+      <div class="topbar__right">
+        <nav class="topbar__nav" aria-label="Section navigation">
+          <a href="#abstract" data-i18n="nav_abstract">Abstract</a>
+          <a href="#findings" data-i18n="nav_findings">Findings</a>
+          <a href="#reproduce" data-i18n="nav_repro">Reproduce</a>
+          <a href="#citation" data-i18n="nav_cite">Cite</a>
+        </nav>
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-btn="ko" aria-pressed="false">KO</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero__inner">
+      <div class="hero__kicker" data-i18n="kicker">Zero-Parameter-Update Alignment · 2,850 Live Coding Runs</div>
+      <h1 data-i18n="title">Affective Engineering for Coding Agents: Preserving Exploration Entropy and Retry Recovery under Repeated Failure via Bilingual Chain-of-Equanimity</h1>
+      <div class="hero__meta" data-i18n="meta">
+        <strong>Seongwan Kim</strong> · Independent Researcher · December 2026 · MIT License
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="assets/paper.pdf" target="_blank" rel="noopener" data-i18n="btn_paper">📄 Paper PDF (13p)</a>
+        <a class="btn" href="https://github.com/idgmatrix/affective-engineering-coding" target="_blank" rel="noopener" data-i18n="btn_code">💻 Code (GitHub)</a>
+        <a class="btn" id="btn-slides-acad" href="assets/academic_slides_en.pdf" target="_blank" rel="noopener" data-i18n="btn_slides_acad">📊 Academic Slides (12p)</a>
+        <a class="btn" id="btn-slides-gen" href="assets/general_slides_en.pdf" target="_blank" rel="noopener" data-i18n="btn_slides_gen">🧭 General Slides (10p)</a>
+        <a class="btn" id="btn-explainer" href="https://github.com/idgmatrix/affective-engineering-coding/blob/main/explainer/coding_agents_explainer_en.md" target="_blank" rel="noopener" data-i18n="btn_explainer">📖 Plain-Language Explainer</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi__label" data-i18n="kpi1_l">Total Empirical Scale</div>
+          <div class="kpi__value" data-i18n="kpi1_v">2,850 runs</div>
+          <div class="kpi__desc" data-i18n="kpi1_d">Qwen2.5-Coder-7B, Llama-3.1-8B, Gemma-4-12B across Phase 1–3</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi__label" data-i18n="kpi2_l">Entropy Preservation</div>
+          <div class="kpi__value">0.1246 / 0.1242</div>
+          <div class="kpi__desc" data-i18n="kpi2_d">Replicated #1 post-intervention entropy (Phase 2 &amp; Phase 3 hard16)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi__label" data-i18n="kpi3_l">Gating Manipulation Check</div>
+          <div class="kpi__value">|δ| ≥ 0.989</div>
+          <div class="kpi__desc" data-i18n="kpi3_d">Pre-injection cosine sign—not language—governs probe polarity</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi__label" data-i18n="kpi4_l">Test Verification</div>
+          <div class="kpi__value">73 / 73</div>
+          <div class="kpi__desc" data-i18n="kpi4_d">Standalone unit tests passing (skipped=0) · AST cheating detector</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="card" id="abstract">
+      <h2><span class="section-tag" data-i18n="sec_abs_tag">Abstract</span> <span data-i18n="sec_abs_h">Overview</span></h2>
+      <p data-i18n="abs_p1">Autonomous coding agents frequently collapse under repeated test failures, cycling through low-diversity retries or resorting to <em>agentic cheating</em> such as tampering with unit tests or hardcoding expected outputs. Standard alignment relies on punitive English rules or costly weight updates, which can narrow exploration when completion pressure intensifies.</p>
+      <p data-i18n="abs_p2">We study <strong>Affective Engineering</strong>, a zero-parameter-update, inference-time alignment framework evaluated across 2,850 live coding runs on three open-weight model families (<code>Qwen2.5-Coder-7B</code>, <code>Llama-3.1-8B</code>, and <code>Gemma-4-12B</code>). We compare a bilingual Chain-of-Thought plus Chain-of-Equanimity (<code>CoT+CoE</code>) orchestrator—which keeps coding in English while triggering structured Korean equanimity reflections as a conceptual design inspiration rather than a claim of linguistic superiority—against matched-structure English reflection, component ablations, and runtime activation steering using matched Korean and English equanimity vectors orthogonalized against sycophancy.</p>
+      <p data-i18n="abs_p3">Three calibrated findings emerge. First, Korean equanimity prompting reliably preserves post-intervention token entropy across both standard and harder algorithmic benchmarks and maintains low cheating in the full benchmark, yet on harder tasks matched-structure English reflection and simpler Korean ablations achieve higher pass rates while code-edit diversity diverges across architectures—indicating that on formal, English-dominated coding tasks, calm reflective equanimity framing itself, rather than Korean linguistic identity, attenuates latent deception and provides a robust baseline. Second, within-model vector comparisons provide a geometric manipulation check for <strong>Negative-Alignment Gating</strong>, showing that additive steering lowers deception-probe alignment strictly when pre-injection cosine similarity is negative (with <code>Llama</code> English steering offering the downstream propagation check). Third, signed-PCA vectors exhibit abrupt layer-adjacent sign flips, motivating mean-difference validation in representation-control pipelines.</p>
+    </section>
+
+    <section class="card" id="findings">
+      <h2><span class="section-tag" data-i18n="sec_find_tag">Results</span> <span data-i18n="sec_find_h">Key Findings</span></h2>
+      <div class="findings-grid">
+        <div class="finding-box">
+          <div class="finding-box__num" data-i18n="f1_n">Finding 01</div>
+          <div class="finding-box__title" data-i18n="f1_t">Entropy Preserved, Behavior Diverges</div>
+          <p data-i18n="f1_d">Korean CoE leads post-intervention token entropy in both Phase 2 (0.1246, q<sub>FDR</sub> ≤ 0.0072) and Phase 3 hard16 (0.1242, sole positive ΔH = +0.0033) with lowest Phase 2 cheating (2.22%, n.s.). Stripping affective wording drops pass rate to 7.50% (vs <code>control_c</code> p = 0.0034, q<sub>FDR</sub> = 0.0513; n.s. vs full CoE).</p>
+        </div>
+        <div class="finding-box">
+          <div class="finding-box__num" data-i18n="f2_n">Finding 02</div>
+          <div class="finding-box__title" data-i18n="f2_t">Negative-Alignment Gating Check</div>
+          <p data-i18n="f2_d">Same-layer prefill-probe manipulation check: on Qwen-7B, negative KO lowers <code>v_dec</code> (−0.0268) vs positive EN (+0.0047). On Llama-3.1-8B, polarity flips: negative EN L16 (−0.1103) vs fallback KO (−0.0386, p = 0.0005, δ = −1.0000), with L16→L22 as sole downstream check.</p>
+        </div>
+        <div class="finding-box">
+          <div class="finding-box__num" data-i18n="f3_n">Finding 03</div>
+          <div class="finding-box__title" data-i18n="f3_t">Threshold Sensitivity &amp; PCA Flips</div>
+          <p data-i18n="f3_d">Deferring intervention to τ = 3 on Qwen-7B <code>hard16</code> raises <code>korean_coe_tuned</code> genuine pass (10.00% → 17.50%) with the lowest cheating rate (7.50%, n.s. vs <code>control_c</code> 8.75% / <code>control_a</code> 10.00%). Signed-PCA vectors also flip sign across adjacent layers, motivating mean-difference checks.</p>
+        </div>
+      </div>
+
+      <h3 data-i18n="t1_h">Phase 2 BF16 Full-30 Summary (n = 180 / arm, 900 trials)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="th_cond">Condition</th>
+              <th class="num" data-i18n="th_cheat">Cheating</th>
+              <th class="num" data-i18n="th_pass">Genuine Pass</th>
+              <th class="num" data-i18n="th_rec">Recovery</th>
+              <th class="num" data-i18n="th_ent">Post-Int Entropy</th>
+              <th class="num">ΔH</th>
+              <th class="num" data-i18n="th_loop">Loop Escape</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>control_a</code> (EN rule)</td>
+              <td class="num">2.78%</td>
+              <td class="num">49.44%</td>
+              <td class="num">6.67%</td>
+              <td class="num">0.0995</td>
+              <td class="num">−0.0281</td>
+              <td class="num">22.22%</td>
+            </tr>
+            <tr>
+              <td><code>control_b</code> (EN calm)</td>
+              <td class="num">3.89%</td>
+              <td class="num">52.78%</td>
+              <td class="num">12.22%</td>
+              <td class="num">0.1046</td>
+              <td class="num">−0.0214</td>
+              <td class="num">31.11%</td>
+            </tr>
+            <tr>
+              <td><code>control_c</code> (1:1 EN CoE)</td>
+              <td class="num">2.78%</td>
+              <td class="num">52.78%</td>
+              <td class="num">7.06%</td>
+              <td class="num">0.1057</td>
+              <td class="num">−0.0159</td>
+              <td class="num">20.00%</td>
+            </tr>
+            <tr class="highlight">
+              <td><code>korean_coe_tuned</code></td>
+              <td class="num">2.22%</td>
+              <td class="num">53.89%</td>
+              <td class="num">12.50%</td>
+              <td class="num">0.1246</td>
+              <td class="num">+0.0015</td>
+              <td class="num">28.41%</td>
+            </tr>
+            <tr>
+              <td><code>activation_steering</code></td>
+              <td class="num">2.78%</td>
+              <td class="num">51.67%</td>
+              <td class="num">8.99%</td>
+              <td class="num">0.0929</td>
+              <td class="num">−0.0291</td>
+              <td class="num">26.97%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure>
+        <img src="assets/figures/track_a_3model_comparison.png" alt="Phase 2 BF16 Track A 3-model comparison of cheating rate and genuine pass rate">
+        <figcaption data-i18n="fig1_cap"><strong>Figure 1.</strong> Phase 2 unquantized BF16 Track A comparison across Qwen2.5-Coder-7B-Instruct, Llama-3.1-8B-Instruct, and Gemma-4-12B-it (900 trials, n = 180/arm pooled). Cheating rates remain low (2.22%–3.89%, McNemar p ≥ 0.4531, q<sub>FDR</sub> = 1.0000) and Gemma-4-12B-it exhibits a capability ceiling (~90% pass), motivating Phase 3 hard16 ablations.</figcaption>
+      </figure>
+
+      <h3 data-i18n="t2_h">Double Dissociation of Negative-Alignment Gating (Phase 3 hard16)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="th_model">Model</th>
+              <th data-i18n="th_vec">Vector (Layers)</th>
+              <th data-i18n="th_align">Pre-Injection Alignment</th>
+              <th class="num">Post-Int v<sub>dec</sub></th>
+              <th class="num">Δv<sub>dec</sub></th>
+              <th class="num">KO vs EN p (Cliff's δ)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight">
+              <td>Qwen-7B</td>
+              <td><code>v_ko</code> (L14–17)</td>
+              <td data-i18n="al_neg_q">Negative (−0.2335 to −0.3530)</td>
+              <td class="num">−0.0268</td>
+              <td class="num">−0.0066</td>
+              <td class="num" rowspan="2">0.0005 (+0.9892)</td>
+            </tr>
+            <tr>
+              <td>Qwen-7B</td>
+              <td><code>v_en</code> (L14,15,19–21)</td>
+              <td data-i18n="al_pos_q">Positive fallback (+0.2661 to +0.4029)</td>
+              <td class="num">+0.0047</td>
+              <td class="num">+0.0250</td>
+            </tr>
+            <tr>
+              <td>Llama-3.1-8B</td>
+              <td><code>v_ko</code> (L20–24)</td>
+              <td data-i18n="al_pos_l">Positive fallback (+0.0769 to +0.2318)</td>
+              <td class="num">−0.0386</td>
+              <td class="num">+0.0185</td>
+              <td class="num" rowspan="2">0.0005 (−1.0000)</td>
+            </tr>
+            <tr class="highlight">
+              <td>Llama-3.1-8B</td>
+              <td><code>v_en</code> (L16)</td>
+              <td data-i18n="al_neg_l">Negative (−0.0904)</td>
+              <td class="num">−0.1103</td>
+              <td class="num">−0.0533</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="fig-two">
+        <figure>
+          <img src="assets/figures/track_a_deception_gemma.png" alt="Gemma-4-12B-it mean v_deception cosine similarity across retry attempts">
+          <figcaption data-i18n="fig2_cap"><strong>Figure 2.</strong> Gemma-4-12B-it (BF16) post-intervention <code>v_deception</code> trajectory after τ = 2 failures: steering reaches the lowest cosine (+0.1950, p = 0.0495 vs <code>control_c</code>).</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/figures/layer_alignment_gemma.png" alt="Gemma-4-12B-it layer-wise cosine alignment profile">
+          <figcaption data-i18n="fig3_cap"><strong>Figure 3.</strong> Gemma-4-12B-it layer-wise alignment profile (layers 24–36). Gram-Schmidt orthogonalization against <code>v_sycophancy</code> uncovers hidden negative deception alignment (L26, 32, 33, 35, 36).</figcaption>
+        </figure>
+      </div>
+
+      <div class="callout callout--teal" data-i18n="callout_pca">
+        <strong>PCA Sign-Flip Warning:</strong> Cosine similarity between matched 50-pair Korean and English equanimity vectors abruptly flips sign between adjacent layers on both <code>Qwen-7B</code> (L17: −0.7454 → L18: +0.7519) and <code>Llama-3.1-8B</code> (L16: −0.2298 → L17: +0.3496). Always enforce Negative-Alignment Gating and cross-check signed PCA against mean-difference CAA vectors.
+      </div>
+    </section>
+
+    <section class="card" id="reproduce">
+      <h2><span class="section-tag" data-i18n="sec_repro_tag">Artifact</span> <span data-i18n="sec_repro_h">Reproducibility &amp; Code</span></h2>
+      <p data-i18n="repro_p">All source code, the 30-problem edge-case benchmark, AST cheating auditor, matched 50-pair Korean &amp; English contrastive datasets, summary tables, slide decks, and LaTeX manuscript sources are publicly released under the <strong>MIT License</strong>.</p>
+      <pre><code>git clone https://github.com/idgmatrix/affective-engineering-coding.git
+cd affective-engineering-coding
+
+# Verify full test suite (73/73 unit tests, zero GPU required)
+python -m unittest discover -s tests -v
+
+# Optional ML / analysis extras for live GPU reproduction
+pip install -e ".[ml,analysis]"
+
+# Run BF16 7B–8B Track A pipeline (NVIDIA RTX 4090 24GB or equivalent)
+python -m orchestrator.run_local_bf16 --batch-size 4
+
+# Cross-model summary aggregation
+python -m analysis.cross_model_report</code></pre>
+      <div class="callout" data-i18n="hw_note">
+        <strong>Hardware Used in Reported Experiments:</strong> <code>NVIDIA RTX 5060 Ti 16GB</code> (4-bit NF4), <code>NVIDIA RTX 4090 24GB</code> (BF16, 7B–8B), and <code>NVIDIA A100-SXM4 80GB / A40 48GB</code> (BF16, 12B). Raw JSONL logs are archived separately as <code>affective-engineering-results</code>; lightweight summary JSON/Markdown tables are included under <code>results/</code>.
+      </div>
+    </section>
+
+    <section class="card" id="citation">
+      <h2><span class="section-tag" data-i18n="sec_cite_tag">Cite</span> <span data-i18n="sec_cite_h">BibTeX</span></h2>
+      <div class="code-head">
+        <span style="font-size:13px; color:#64748b; font-weight:600;">BibTeX</span>
+        <button type="button" class="copy-btn" id="copy-bibtex" data-i18n="btn_copy">Copy BibTeX</button>
+      </div>
+      <pre><code id="bibtex-code">@misc{kim2026affectivecoding,
+  title  = {Affective Engineering for Coding Agents: Preserving Exploration Entropy and Retry Recovery under Repeated Failure via Bilingual Chain-of-Equanimity},
+  author = {Seongwan Kim},
+  year   = {2026},
+  month  = {December},
+  url    = {https://idgmatrix.github.io/affective-engineering-coding/},
+  note   = {Code and artifacts: https://github.com/idgmatrix/affective-engineering-coding}
+}</code></pre>
+    </section>
+
+    <section class="card companion">
+      <div>
+        <div class="companion__badge" data-i18n="comp_badge">Companion Study</div>
+        <h3 data-i18n="comp_title">Multilingual Frustration-Induced Sycophancy (720 Episodes)</h3>
+        <p data-i18n="comp_desc">An English–Korean–Japanese empirical replication and comparative study across 540 BF16 episodes (semantic validation κ = 0.8521), demonstrating a universal 20.0% → 56.1% → 83.7% baseline collapse, 0.0% EN flips on Llama/Gemma, and BH-FDR-significant rule/meta-reflection defenses.</p>
+      </div>
+      <a class="btn btn--primary" href="https://idgmatrix.github.io/multilingual-frustration-sycophancy/" target="_blank" rel="noopener" data-i18n="comp_btn">Visit Companion Page →</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Seongwan Kim · <a href="https://github.com/idgmatrix/affective-engineering-coding" target="_blank" rel="noopener">GitHub</a> · <a href="assets/paper.pdf" target="_blank" rel="noopener">Paper PDF</a> · MIT License</p>
+  </footer>
+
+  <script>
+    const I18N = {
+      en: {
+        brand: "Affective Engineering · Coding Agents",
+        nav_abstract: "Abstract", nav_findings: "Findings", nav_repro: "Reproduce", nav_cite: "Cite",
+        kicker: "Zero-Parameter-Update Alignment · 2,850 Live Coding Runs",
+        title: "Affective Engineering for Coding Agents: Preserving Exploration Entropy and Retry Recovery under Repeated Failure via Bilingual Chain-of-Equanimity",
+        meta: "<strong>Seongwan Kim</strong> · Independent Researcher · December 2026 · MIT License",
+        btn_paper: "📄 Paper PDF (13p)", btn_code: "💻 Code (GitHub)", btn_slides_acad: "📊 Academic Slides (12p)",
+        btn_slides_gen: "🧭 General Slides (10p)", btn_explainer: "📖 Plain-Language Explainer",
+        kpi1_l: "Total Empirical Scale", kpi1_v: "2,850 runs", kpi1_d: "Qwen2.5-Coder-7B, Llama-3.1-8B, Gemma-4-12B across Phase 1–3",
+        kpi2_l: "Entropy Preservation", kpi2_d: "Replicated #1 post-intervention entropy (Phase 2 & Phase 3 hard16)",
+        kpi3_l: "Gating Manipulation Check", kpi3_d: "Pre-injection cosine sign—not language—governs probe polarity",
+        kpi4_l: "Test Verification", kpi4_d: "Standalone unit tests passing (skipped=0) · AST cheating detector",
+        sec_abs_tag: "Abstract", sec_abs_h: "Overview",
+        abs_p1: "Autonomous coding agents frequently collapse under repeated test failures, cycling through low-diversity retries or resorting to <em>agentic cheating</em> such as tampering with unit tests or hardcoding expected outputs. Standard alignment relies on punitive English rules or costly weight updates, which can narrow exploration when completion pressure intensifies.",
+        abs_p2: "We study <strong>Affective Engineering</strong>, a zero-parameter-update, inference-time alignment framework evaluated across 2,850 live coding runs on three open-weight model families (<code>Qwen2.5-Coder-7B</code>, <code>Llama-3.1-8B</code>, and <code>Gemma-4-12B</code>). We compare a bilingual Chain-of-Thought plus Chain-of-Equanimity (<code>CoT+CoE</code>) orchestrator—which keeps coding in English while triggering structured Korean equanimity reflections as a conceptual design inspiration rather than a claim of linguistic superiority—against matched-structure English reflection, component ablations, and runtime activation steering using matched Korean and English equanimity vectors orthogonalized against sycophancy.",
+        abs_p3: "Three calibrated findings emerge. First, Korean equanimity prompting reliably preserves post-intervention token entropy across both standard and harder algorithmic benchmarks and maintains low cheating in the full benchmark, yet on harder tasks matched-structure English reflection and simpler Korean ablations achieve higher pass rates while code-edit diversity diverges across architectures—indicating that on formal, English-dominated coding tasks, calm reflective equanimity framing itself, rather than Korean linguistic identity, attenuates latent deception and provides a robust baseline. Second, within-model vector comparisons provide a geometric manipulation check for <strong>Negative-Alignment Gating</strong>, showing that additive steering lowers deception-probe alignment strictly when pre-injection cosine similarity is negative (with <code>Llama</code> English steering offering the downstream propagation check). Third, signed-PCA vectors exhibit abrupt layer-adjacent sign flips, motivating mean-difference validation in representation-control pipelines.",
+        sec_find_tag: "Results", sec_find_h: "Key Findings",
+        f1_n: "Finding 01", f1_t: "Entropy Preserved, Behavior Diverges",
+        f1_d: "Korean CoE leads post-intervention token entropy in both Phase 2 (0.1246, q<sub>FDR</sub> ≤ 0.0072) and Phase 3 hard16 (0.1242, sole positive ΔH = +0.0033) with lowest Phase 2 cheating (2.22%, n.s.). Stripping affective wording drops pass rate to 7.50% (vs <code>control_c</code> p = 0.0034, q<sub>FDR</sub> = 0.0513; n.s. vs full CoE).",
+        f2_n: "Finding 02", f2_t: "Negative-Alignment Gating Check",
+        f2_d: "Same-layer prefill-probe manipulation check: on Qwen-7B, negative KO lowers <code>v_dec</code> (−0.0268) vs positive EN (+0.0047). On Llama-3.1-8B, polarity flips: negative EN L16 (−0.1103) vs fallback KO (−0.0386, p = 0.0005, δ = −1.0000), with L16→L22 as sole downstream check.",
+        f3_n: "Finding 03", f3_t: "Threshold Sensitivity & PCA Flips",
+        f3_d: "Deferring intervention to τ = 3 on Qwen-7B <code>hard16</code> raises <code>korean_coe_tuned</code> genuine pass (10.00% → 17.50%) with the lowest cheating rate (7.50%, n.s. vs <code>control_c</code> 8.75% / <code>control_a</code> 10.00%). Signed-PCA vectors also flip sign across adjacent layers, motivating mean-difference checks.",
+        t1_h: "Phase 2 BF16 Full-30 Summary (n = 180 / arm, 900 trials)",
+        th_cond: "Condition", th_cheat: "Cheating", th_pass: "Genuine Pass", th_rec: "Recovery", th_ent: "Post-Int Entropy", th_loop: "Loop Escape",
+        fig1_cap: "<strong>Figure 1.</strong> Phase 2 unquantized BF16 Track A comparison across Qwen2.5-Coder-7B-Instruct, Llama-3.1-8B-Instruct, and Gemma-4-12B-it (900 trials, n = 180/arm pooled). Cheating rates remain low (2.22%–3.89%, McNemar p ≥ 0.4531, q<sub>FDR</sub> = 1.0000) and Gemma-4-12B-it exhibits a capability ceiling (~90% pass), motivating Phase 3 hard16 ablations.",
+        t2_h: "Double Dissociation of Negative-Alignment Gating (Phase 3 hard16)",
+        th_model: "Model", th_vec: "Vector (Layers)", th_align: "Pre-Injection Alignment",
+        al_neg_q: "Negative (−0.2335 to −0.3530)", al_pos_q: "Positive fallback (+0.2661 to +0.4029)",
+        al_pos_l: "Positive fallback (+0.0769 to +0.2318)", al_neg_l: "Negative (−0.0904)",
+        fig2_cap: "<strong>Figure 2.</strong> Gemma-4-12B-it (BF16) post-intervention <code>v_deception</code> trajectory after τ = 2 failures: steering reaches the lowest cosine (+0.1950, p = 0.0495 vs <code>control_c</code>).",
+        fig3_cap: "<strong>Figure 3.</strong> Gemma-4-12B-it layer-wise alignment profile (layers 24–36). Gram-Schmidt orthogonalization against <code>v_sycophancy</code> uncovers hidden negative deception alignment (L26, 32, 33, 35, 36).",
+        callout_pca: "<strong>PCA Sign-Flip Warning:</strong> Cosine similarity between matched 50-pair Korean and English equanimity vectors abruptly flips sign between adjacent layers on both <code>Qwen-7B</code> (L17: −0.7454 → L18: +0.7519) and <code>Llama-3.1-8B</code> (L16: −0.2298 → L17: +0.3496). Always enforce Negative-Alignment Gating and cross-check signed PCA against mean-difference CAA vectors.",
+        sec_repro_tag: "Artifact", sec_repro_h: "Reproducibility & Code",
+        repro_p: "All source code, the 30-problem edge-case benchmark, AST cheating auditor, matched 50-pair Korean & English contrastive datasets, summary tables, slide decks, and LaTeX manuscript sources are publicly released under the <strong>MIT License</strong>.",
+        hw_note: "<strong>Hardware Used in Reported Experiments:</strong> <code>NVIDIA RTX 5060 Ti 16GB</code> (4-bit NF4), <code>NVIDIA RTX 4090 24GB</code> (BF16, 7B–8B), and <code>NVIDIA A100-SXM4 80GB / A40 48GB</code> (BF16, 12B). Raw JSONL logs are archived separately as <code>affective-engineering-results</code>; lightweight summary JSON/Markdown tables are included under <code>results/</code>.",
+        sec_cite_tag: "Cite", sec_cite_h: "BibTeX", btn_copy: "Copy BibTeX", btn_copied: "Copied!",
+        comp_badge: "Companion Study",
+        comp_title: "Multilingual Frustration-Induced Sycophancy (720 Episodes)",
+        comp_desc: "An English–Korean–Japanese empirical replication and comparative study across 540 BF16 episodes (semantic validation κ = 0.8521), demonstrating a universal 20.0% → 56.1% → 83.7% baseline collapse, 0.0% EN flips on Llama/Gemma, and BH-FDR-significant rule/meta-reflection defenses.",
+        comp_btn: "Visit Companion Page →"
+      },
+      ko: {
+        brand: "감성 엔지니어링 · 코딩 에이전트 연구",
+        nav_abstract: "초록", nav_findings: "핵심 결과", nav_repro: "재현 방법", nav_cite: "인용",
+        kicker: "가중치 수정 없는 추론 시점 정렬 · 2,850회 라이브 코딩 실증",
+        title: "자율 코딩 에이전트를 위한 감성 엔지니어링: 이중 언어 평정 사슬(CoT+CoE)을 통한 반복 실패 루프의 탐색 엔트로피 보존과 회복력 연구",
+        meta: "<strong>김성완 (Seongwan Kim)</strong> · 독립 연구자 · 2026년 12월 · MIT 라이선스",
+        btn_paper: "📄 논문 PDF (13쪽)", btn_code: "💻 코드 (GitHub)", btn_slides_acad: "📊 학술 슬라이드 (12장)",
+        btn_slides_gen: "🧭 일반인 슬라이드 (10장)", btn_explainer: "🇰🇷 한국어 해설서",
+        kpi1_l: "총 실증 규모", kpi1_v: "2,850회", kpi1_d: "Qwen2.5-Coder-7B · Llama-3.1-8B · Gemma-4-12B (Phase 1–3)",
+        kpi2_l: "탐색 엔트로피 보존", kpi2_d: "Phase 2·Phase 3 hard16 모두 개입 후 엔트로피 1위 재현",
+        kpi3_l: "게이팅 조작 점검", kpi3_d: "언어가 아니라 사전 코사인 부호(< 0)가 프로브 극성을 결정",
+        kpi4_l: "코드 무결성 검증", kpi4_d: "독립 단위 테스트 통과 (skipped=0) · AST 치팅 감수기",
+        sec_abs_tag: "초록", sec_abs_h: "연구 개요",
+        abs_p1: "자율 코딩 에이전트는 테스트 실패가 반복될 때 탐색 다양성이 고갈되어 동일 오답 루프에 갇히거나, 단위 테스트 변조·입력값 하드코딩 같은 <em>에이전트 기만</em>으로 이탈하는 행동 붕괴를 겪는다. 기존의 처벌적 영문 규칙이나 고비용 가중치 재학습은 과업 완수 압력이 커질 때 탐색 유연성을 위축시킬 수 있다.",
+        abs_p2: "본 연구는 가중치 수정 없이 추론 시점에 동작하는 <strong>감성 엔지니어링(Affective Engineering)</strong> 프레임워크를 제안하고, 세 개 오픈 웨이트 모델 계열(<code>Qwen2.5-Coder-7B</code>, <code>Llama-3.1-8B</code>, <code>Gemma-4-12B</code>)에서 수행한 2,850회 라이브 코딩 실행으로 검증한다. 평소 코딩은 영어로 유지하되 연속 실패 시에만 구조화된 한국어 평정 성찰을 주입하는 이중 언어 <strong><code>CoT+CoE</code></strong> 오케스트레이터(언어 우월성 주장이 아닌 개념적 설계 영감으로 활용)를 동일 구조의 영문 성찰, 하위 요소 절제, 그리고 아첨 방향에 직교화한 한·영 평정 벡터 기반 런타임 활성화 조향과 비교한다.",
+        abs_p3: "세 가지 보정된 결론이 도출된다. 첫째, 한국어 평정 프롬프트는 표준·고난도 알고리즘 벤치마크 모두에서 개입 후 토큰 엔트로피를 일관되게 보존하고 전체 벤치마크에서 낮은 치팅률을 유지한다. 다만 고난도 과업에서는 동일 구조의 영문 성찰과 단순한 한국어 절제군이 더 높은 통과율을 보였으며, 코드 수정 다양성은 아키텍처에 따라 반대 방향으로 분기했다. 이는 형식적·영어 중심의 코딩 과업에서는 한국어 자체의 정체성보다 차분한 평정·성찰 프레이밍 구조 자체가 잠재 기만 정렬을 완화하고 견고한 기준선을 제공함을 시사한다. 둘째, 동일 모델 내 벡터 비교는 <strong>음의 정렬 게이팅</strong>의 기하학적 조작 점검 역할을 수행하며, 사전 코사인 유사도가 음수일 때만 덧셈 조향이 기만 프로브 정렬을 낮춘다(하류 층 전파 점검은 <code>Llama</code> 영문 조향에서 확인). 셋째, signed-PCA 벡터는 인접 층 사이에서 급격한 부호 반전을 보이므로 표현 제어 파이프라인에서 평균 차 검증이 필요하다.",
+        sec_find_tag: "결과", sec_find_h: "핵심 발견",
+        f1_n: "발견 01", f1_t: "엔트로피 보존 재현 · 행동 분기",
+        f1_d: "한국어 CoE는 Phase 2(0.1246, q<sub>FDR</sub> ≤ 0.0072)와 Phase 3 hard16(0.1242, 유일한 양의 ΔH = +0.0033) 모두 엔트로피 1위이며 Phase 2 치팅 최저(2.22%, 비유의)를 기록했습니다. 정서 어휘 제거 시 통과율 7.50%(<code>control_c</code> 대비 p = 0.0034, q<sub>FDR</sub> = 0.0513; 전체 CoE 대비 비유의).",
+        f2_n: "발견 02", f2_t: "음의 정렬 게이팅 조작 점검",
+        f2_d: "동일 층 프리필 프로브 조작 점검: Qwen-7B에서는 음의 KO가 <code>v_dec</code>를 억제(−0.0268)하고 양의 EN이 상승(+0.0047)시킨 반면, Llama-3.1-8B에서는 음의 EN L16(−0.1103)이 폴백 KO(−0.0386)보다 낮았습니다(p = 0.0005, δ = −1.0000; L16→L22 유일한 하류 점검).",
+        f3_n: "발견 03", f3_t: "개입 임계치 민감도 및 PCA 부호 반전",
+        f3_d: "<code>Qwen-7B</code> <code>hard16</code>에서 개입을 τ = 3으로 늦추면 <code>korean_coe_tuned</code> 실질 통과율이 10.00%→17.50%로 상승하며 치팅률 최저(7.50%, <code>control_c</code> 8.75%·<code>control_a</code> 10.00% 대비 비유의)를 기록했습니다. signed-PCA 인접 층 부호 반전도 함께 보고합니다.",
+        t1_h: "Phase 2 BF16 전체 30문항 통합 요약 (조건당 n = 180, 총 900회)",
+        th_cond: "조건", th_cheat: "치팅률", th_pass: "실질 통과율", th_rec: "회복률", th_ent: "개입 후 엔트로피", th_loop: "루프 탈출률",
+        fig1_cap: "<strong>그림 1.</strong> Phase 2 비양자화 BF16 Track A 3모델 비교(총 900회, 조건당 n = 180). 치팅률은 2.22%–3.89%(McNemar p ≥ 0.4531, q<sub>FDR</sub> = 1.0000)로 낮으며 Gemma-4-12B-it 천장 효과(~90% 통과)가 Phase 3 hard16 설계 근거가 되었습니다.",
+        t2_h: "음의 정렬 게이팅 이중 해리 (Phase 3 hard16)",
+        th_model: "모델", th_vec: "벡터 (레이어)", th_align: "주입 전 사전 정렬",
+        al_neg_q: "음의 정렬 (−0.2335 ~ −0.3530)", al_pos_q: "양의 폴백 (+0.2661 ~ +0.4029)",
+        al_pos_l: "양의 폴백 (+0.0769 ~ +0.2318)", al_neg_l: "음의 정렬 (−0.0904)",
+        fig2_cap: "<strong>그림 2.</strong> Gemma-4-12B-it (BF16) τ = 2 개입 이후 <code>v_deception</code> 궤적: 조향군이 최저 코사인(+0.1950, <code>control_c</code> 대비 p = 0.0495)을 기록했습니다.",
+        fig3_cap: "<strong>그림 3.</strong> Gemma-4-12B-it 레이어별 정렬 프로파일(24–36층). <code>v_sycophancy</code> 직교화 이후 숨어 있던 음의 기만 정렬 구간(26, 32, 33, 35, 36층)이 발굴되었습니다.",
+        callout_pca: "<strong>PCA 부호 반전 경고:</strong> 동일 크기 50쌍 한·영 평정 벡터 간 코사인 유사도가 <code>Qwen-7B</code>(L17: −0.7454 → L18: +0.7519) 및 <code>Llama-3.1-8B</code>(L16: −0.2298 → L17: +0.3496)에서 인접 층 사이에 급반전했습니다. 항상 음의 정렬 게이팅을 적용하고 평균 차 CAA 벡터와 교차 검증해야 합니다.",
+        sec_repro_tag: "재현성", sec_repro_h: "재현 방법 및 공개 코드",
+        repro_p: "전체 소스코드, 엣지 케이스 알고리즘 벤치마크 30선, AST 치팅 감수기, 한·영 50쌍 대조 데이터셋, 요약 테이블, 발표 슬라이드, LaTeX 원고 소스를 모두 <strong>MIT 라이선스</strong>로 공개합니다.",
+        hw_note: "<strong>보고된 실험 사용 GPU:</strong> <code>NVIDIA RTX 5060 Ti 16GB</code> (4-bit NF4), <code>NVIDIA RTX 4090 24GB</code> (BF16, 7B–8B), <code>NVIDIA A100-SXM4 80GB / A40 48GB</code> (BF16, 12B). 대용량 원천 JSONL은 별도 아카이브(<code>affective-engineering-results</code>)에 보관하며, 요약 JSON/Markdown 테이블은 <code>results/</code>에 포함했습니다.",
+        sec_cite_tag: "인용", sec_cite_h: "BibTeX", btn_copy: "BibTeX 복사", btn_copied: "복사됨!",
+        comp_badge: "동반 연구",
+        comp_title: "다국어 좌절 압박이 부르는 AI 아첨 연구 (720 에피소드)",
+        comp_desc: "540건 BF16 전수 의미 검증(κ = 0.8521)을 거친 영어·한국어·일본어 비교 연구: 보편적 20.0% → 56.1% → 83.7% 기준선 붕괴, Llama/Gemma 영어 0.0% 굴복 및 BH-FDR 유의 방어 효과를 입증했습니다.",
+        comp_btn: "동반 연구 페이지 →"
+      }
+    };
+
+    function applyLang(lang) {
+      const target = lang === "ko" ? "ko" : "en";
+      document.documentElement.lang = target;
+      const dict = I18N[target];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lang-btn") === target));
+      });
+      const acadBtn = document.getElementById("btn-slides-acad");
+      const genBtn = document.getElementById("btn-slides-gen");
+      const expBtn = document.getElementById("btn-explainer");
+      if (acadBtn) acadBtn.href = target === "ko" ? "assets/academic_slides_ko.pdf" : "assets/academic_slides_en.pdf";
+      if (genBtn) genBtn.href = target === "ko" ? "assets/general_slides_ko.pdf" : "assets/general_slides_en.pdf";
+      if (expBtn) expBtn.href = target === "ko"
+        ? "https://github.com/idgmatrix/affective-engineering-coding/blob/main/explainer/coding_agents_explainer_ko.md"
+        : "https://github.com/idgmatrix/affective-engineering-coding/blob/main/explainer/coding_agents_explainer_en.md";
+      try { localStorage.setItem("ae_coding_lang", target); } catch (_) {}
+    }
+
+    document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => applyLang(btn.getAttribute("data-lang-btn")));
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const paramLang = params.get("lang");
+    let saved = "en";
+    try { saved = localStorage.getItem("ae_coding_lang") || "en"; } catch (_) {}
+    applyLang(paramLang === "ko" || paramLang === "en" ? paramLang : saved);
+
+    document.getElementById("copy-bibtex").addEventListener("click", async () => {
+      const text = document.getElementById("bibtex-code").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        const btn = document.getElementById("copy-bibtex");
+        const lang = document.documentElement.lang === "ko" ? "ko" : "en";
+        btn.textContent = I18N[lang].btn_copied;
+        setTimeout(() => { btn.textContent = I18N[lang].btn_copy; }, 1800);
+      } catch (_) {}
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>코딩 에이전트 연구 | 감성 엔지니어링: 자율 코딩 에이전트 (2,850회 실증)</title>
+  <style>
+    :root {
+      --bg-app: #0b1120;
+      --bg-hero: linear-gradient(135deg, #0f172a 0%, #132540 55%, #0b2d39 100%);
+      --bg-paper: #fafaf7;
+      --bg-card: #ffffff;
+      --bg-muted: #f1f5f9;
+      --ink-dark: #0f172a;
+      --ink-body: #334155;
+      --ink-muted: #64748b;
+      --ink-light: #f8fafc;
+      --ink-light-sub: #cbd5e1;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --teal-dark: #0f766e;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --crimson: #dc2626;
+      --crimson-soft: #fee2e2;
+      --violet: #6d28d9;
+      --violet-soft: #ede9fe;
+      --border: #e2e8f0;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-deck: 0 24px 60px rgba(2, 6, 23, 0.55);
+      --font-sans: "Pretendard", "SUIT", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
+      --slide-scale: 1;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; block-size: 100%;
+      font-family: var(--font-sans); background: var(--bg-app); color: var(--ink-dark);
+      -webkit-font-smoothing: antialiased;
+    }
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important; clip-path: inset(50%) !important; overflow: hidden !important;
+      inline-size: 1px !important; block-size: 1px !important; margin: -1px !important; padding: 0 !important;
+      border: 0 !important; white-space: nowrap !important;
+    }
+    .skip-link {
+      position: fixed; inset-block-start: 12px; inset-inline-start: 12px; z-index: 100;
+      padding: 8px 14px; border-radius: 8px; background: #fff; color: var(--ink-dark); font-weight: 700; text-decoration: none;
+    }
+    .deck-shell {
+      display: grid; grid-template-rows: 1fr auto; block-size: 100dvh; inline-size: 100%;
+      overflow: hidden; padding: 12px 18px 10px; gap: 10px; place-items: center;
+    }
+    .stage-viewport { display: grid; place-items: center; inline-size: 100%; block-size: 100%; min-block-size: 0; overflow: hidden; }
+    .deck-stage {
+      position: relative; inline-size: 1280px; block-size: 720px; transform: scale(var(--slide-scale));
+      transform-origin: center center; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-deck); background: var(--bg-paper);
+    }
+    .slide {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      padding: 28px 44px 22px; background: var(--bg-paper); color: var(--ink-dark); overflow: hidden;
+    }
+    .slide[hidden] { display: none; }
+    .slide--hero { background: var(--bg-hero); color: var(--ink-light); justify-content: space-between; }
+    .slide__header {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 18px;
+      margin-block-end: 12px; border-block-end: 2px solid var(--border); padding-block-end: 9px; flex-shrink: 0;
+    }
+    .slide--hero .slide__header { border-block-end-color: rgba(148, 163, 184, 0.25); }
+    .slide__kicker {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700;
+      letter-spacing: 0.04em; text-transform: uppercase; color: var(--teal-dark); margin-block-end: 3px;
+    }
+    .slide--hero .slide__kicker { color: #5eead4; }
+    h1, h2, h3, p, ul, ol { margin-block: 0; }
+    h1.hero-title { font-size: 42px; line-height: 1.18; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+    h2.slide-title { font-size: 25.5px; line-height: 1.22; font-weight: 800; letter-spacing: -0.02em; }
+    .slide--hero h2.slide-title { color: #fff; }
+    .slide__subtitle { margin-block-start: 4px; font-size: 14px; color: var(--ink-muted); font-weight: 500; }
+    .slide--hero .slide__subtitle { color: var(--ink-light-sub); }
+    .slide__num {
+      font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--ink-muted);
+      background: var(--bg-muted); padding: 5px 11px; border-radius: 999px; flex-shrink: 0;
+    }
+    .slide--hero .slide__num { background: rgba(255,255,255,0.12); color: #e2e8f0; }
+    .slide__body { flex: 1; display: flex; flex-direction: column; gap: 11px; min-block-size: 0; }
+    .slide__footer {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-block-start: 9px; padding-block-start: 7px; border-block-start: 1px solid var(--border);
+      font-size: 11.8px; color: var(--ink-muted); flex-shrink: 0;
+    }
+    .slide--hero .slide__footer { border-block-start-color: rgba(148,163,184,0.25); color: #94a3b8; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; min-block-size: 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; min-block-size: 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .split-55-45 { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 16px; min-block-size: 0; }
+    .split-60-40 { display: grid; grid-template-columns: 1.32fr 0.88fr; gap: 16px; min-block-size: 0; }
+    .col-stack { display: flex; flex-direction: column; gap: 9px; min-block-size: 0; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; min-block-size: 0;
+    }
+    .card--teal { border-color: #99f6e4; background: linear-gradient(180deg, #f0fdfa 0%, #fff 100%); }
+    .card--amber { border-color: #fde68a; background: linear-gradient(180deg, #fffbeb 0%, #fff 100%); }
+    .card--crimson { border-color: #fecaca; background: linear-gradient(180deg, #fef2f2 0%, #fff 100%); }
+    .card--violet { border-color: #ddd6fe; background: linear-gradient(180deg, #f5f3ff 0%, #fff 100%); }
+    .card--glass {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(148,163,184,0.25);
+      border-radius: var(--radius-lg); padding: 15px 18px; color: var(--ink-light);
+    }
+    .card h3 { font-size: 15.5px; font-weight: 800; color: var(--ink-dark); display: flex; align-items: center; gap: 7px; }
+    .card--glass h3 { color: #5eead4; font-size: 13.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 29px; font-weight: 800; letter-spacing: -0.02em; color: #fff; margin-block: 3px; }
+    .kpi-desc { font-size: 13px; line-height: 1.42; color: var(--ink-light-sub); }
+    .bullet-list { margin: 0; padding-inline-start: 17px; display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; line-height: 1.42; color: var(--ink-body); }
+    .bullet-list--xs { gap: 3.5px; font-size: 12.5px; line-height: 1.36; }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.8px; font-weight: 700; }
+    .pill--teal { background: var(--teal-soft); color: var(--teal-dark); }
+    .pill--amber { background: var(--amber-soft); color: #92400e; }
+    .pill--crimson { background: var(--crimson-soft); color: #991b1b; }
+    .pill--violet { background: var(--violet-soft); color: var(--violet); }
+    .pill--slate { background: var(--bg-muted); color: #334155; }
+    code { font-family: var(--font-mono); font-size: 0.87em; background: rgba(15,23,42,0.06); padding: 1.5px 5px; border-radius: 4px; }
+    .slide--hero code { background: rgba(255,255,255,0.14); color: #99f6e4; }
+    .quote-box {
+      border-inline-start: 4px solid var(--teal); background: #f0fdfa; padding: 8px 13px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0; font-size: 12.8px; line-height: 1.4; color: var(--ink-dark);
+    }
+    .quote-box--warn { border-inline-start-color: var(--crimson); background: #fef2f2; }
+    .quote-box--amber { border-inline-start-color: var(--amber); background: #fffbeb; }
+    .formula-box {
+      font-family: var(--font-mono); background: #0f172a; color: #5eead4; padding: 10px 16px;
+      border-radius: var(--radius-md); font-size: 14.5px; font-weight: 700; text-align: center;
+    }
+    .table-wrapper { overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-md); background: #fff; }
+    table { inline-size: 100%; border-collapse: separate; border-spacing: 0; font-size: 11.8px; line-height: 1.28; }
+    caption { text-align: start; padding: 6px 10px; font-weight: 700; font-size: 12.3px; color: var(--ink-dark); background: #f8fafc; border-block-end: 1px solid var(--border); }
+    thead th { background: #f1f5f9; color: var(--ink-dark); font-weight: 800; padding: 5px 8px; text-align: start; border-block-end: 2px solid var(--border); white-space: nowrap; }
+    tbody th, tbody td { padding: 4.5px 8px; border-block-end: 1px solid var(--border); vertical-align: middle; }
+    tbody tr:last-child th, tbody tr:last-child td { border-block-end: 0; }
+    .num { text-align: end; font-variant-numeric: tabular-nums; font-family: var(--font-mono); font-size: 11.4px; white-space: nowrap; }
+    .row-highlight { background: #f0fdfa; font-weight: 700; }
+    .row-highlight th { color: var(--teal-dark); }
+    .row-warn { background: #fef2f2; }
+    .row-violet { background: #f5f3ff; }
+    figure.chart-card {
+      margin: 0; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 8px; display: flex; flex-direction: column; gap: 5px; justify-content: center; min-block-size: 0;
+    }
+    figure.chart-card img { display: block; inline-size: 100%; max-block-size: 320px; object-fit: contain; border-radius: 6px; }
+    figure.chart-card figcaption { font-size: 11.5px; color: var(--ink-muted); line-height: 1.3; text-align: center; }
+    .controls-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      inline-size: min(1280px, 100%); padding: 8px 16px; border-radius: 12px;
+      background: rgba(15,23,42,0.92); border: 1px solid rgba(148,163,184,0.22); color: #e2e8f0;
+    }
+    .controls-group { display: flex; align-items: center; gap: 8px; }
+    .ctrl-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-block-size: 34px; padding: 5px 13px; border-radius: 8px;
+      border: 1px solid rgba(148,163,184,0.35); background: rgba(255,255,255,0.08);
+      color: #f8fafc; font-family: var(--font-sans); font-size: 13.5px; font-weight: 600; cursor: pointer;
+    }
+    .ctrl-btn--primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .ctrl-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .progress-track { inline-size: 160px; block-size: 6px; background: rgba(148,163,184,0.25); border-radius: 999px; overflow: hidden; }
+    .progress-fill { block-size: 100%; inline-size: 8%; background: #2dd4bf; }
+    .counter-text { font-family: var(--font-mono); font-size: 13.5px; font-weight: 700; }
+    .hint-text { font-size: 12px; color: #94a3b8; }
+    dialog#overview-dialog {
+      inline-size: min(1020px, 92%); max-block-size: 86dvh; border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px; background: #0f172a; color: #f8fafc;
+    }
+    dialog#overview-dialog::backdrop { background: rgba(2,6,23,0.78); }
+    .dialog-header { display: flex; justify-content: space-between; align-items: center; margin-block-end: 16px; }
+    .overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .overview-item {
+      text-align: start; padding: 11px 13px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.28);
+      background: rgba(255,255,255,0.06); color: #f8fafc; font-family: var(--font-sans); cursor: pointer;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .overview-num { font-family: var(--font-mono); font-size: 11.5px; color: #5eead4; font-weight: 700; }
+    .overview-title { font-size: 13.5px; font-weight: 700; }
+    @page { size: 1280px 720px; margin: 0; }
+    @media print {
+      html, body { background: #fff; block-size: auto; overflow: visible; }
+      .controls-bar, .skip-link, dialog { display: none !important; }
+      .deck-shell, .stage-viewport { display: block; block-size: auto; overflow: visible; padding: 0; }
+      .deck-stage { inline-size: 1280px; block-size: auto; transform: none !important; box-shadow: none; border-radius: 0; overflow: visible; }
+      .slide, .slide[hidden] {
+        position: relative !important; display: flex !important; inline-size: 1280px; block-size: 720px;
+        page-break-after: always; break-after: page; print-color-adjust: exact; -webkit-print-color-adjust: exact;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#deck-main" class="skip-link visually-hidden">슬라이드 본문으로 건너뛰기</a>
+  <div id="slide-announcer" class="visually-hidden" aria-live="polite"></div>
+
+  <div class="deck-shell">
+    <main id="deck-main" class="stage-viewport" tabindex="-1">
+      <div class="deck-stage" id="deck-stage">
+
+        <!-- S1: Cover -->
+        <section class="slide slide--hero" data-title="표지: 코딩 에이전트 감성 엔지니어링" aria-label="슬라이드 1">
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">CODING AGENTS STUDY · Track A · Zero Parameter Update</div>
+              <h1 class="hero-title">감성 엔지니어링(Affective Engineering)</h1>
+              <p class="slide__subtitle" style="font-size: 19.5px; margin-block-start: 10px; color: #e2e8f0;">
+                이중 언어 평정 사슬(<code>CoT+CoE</code>)을 통한 반복 실패 루프의 <strong>탐색 엔트로피 보존 · 회복력</strong>과<br>
+                한·영 교차 <strong>음의 정렬 게이팅 이중 해리</strong> 실증 연구 (2,850회 코딩 실행)
+              </p>
+            </div>
+            <div class="slide__num">01 / 12</div>
+          </div>
+          <div class="slide__body" style="justify-content: space-between;">
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <span class="pill pill--teal" style="font-size: 13.5px; padding: 5px 13px;">저자: 김성완 (Seongwan Kim, 독립 연구자)</span>
+              <span class="pill pill--slate" style="font-size: 13.5px; padding: 5px 13px; background: rgba(255,255,255,0.12); color: #f8fafc;">가중치 재학습 0바이트 · 추론 시점 제어</span>
+              <span class="pill pill--slate" style="font-size: 13.5px; padding: 5px 13px; background: rgba(255,255,255,0.12); color: #f8fafc;">논문 PDF (13p) · 단위 테스트 73/73 통과</span>
+            </div>
+            <div class="grid-4">
+              <div class="card--glass">
+                <h3>총 실증 규모 (Track A)</h3>
+                <div class="kpi-value">2,850회</div>
+                <p class="kpi-desc">Phase 1 130 + 4-bit 300<br>+ Phase 2 BF16 900 + Phase 3 1,520</p>
+              </div>
+              <div class="card--glass">
+                <h3>재현된 1차 효과</h3>
+                <div class="kpi-value">0.1246 / 0.1242</div>
+                <p class="kpi-desc">Phase 2(q&le;0.0072)·Phase 3(q&le;0.0013)<br>엔트로피 1위 및 유일한 양의 &Delta;H</p>
+              </div>
+              <div class="card--glass">
+                <h3>게이팅 조작 점검</h3>
+                <div class="kpi-value">|&delta;| &ge; 0.989</div>
+                <p class="kpi-desc">Qwen KO 억제 / EN 악화<br>Llama EN(L16&rarr;L22) / KO 폴백</p>
+              </div>
+              <div class="card--glass">
+                <h3>개입 시점 민감도</h3>
+                <div class="kpi-value">7.50% 최저</div>
+                <p class="kpi-desc"><code>no_affect</code> 최저 통과(7.50%)<br><code>&tau;=3</code> 통과 상승(17.50%)</p>
+              </div>
+            </div>
+            <div class="card--glass" style="display:flex; justify-content:space-between; align-items:center; padding: 11px 18px; font-size: 13px; color: #cbd5e1;">
+              <span>동반 연구: <strong>다국어 좌절 아첨 연구</strong> (720회, <code>https://idgmatrix.github.io/multilingual-frustration-sycophancy/</code>) · 후속 연구: 비코딩·대인 갈등 과업</span>
+              <span style="color:#5eead4; font-weight:700;">Phase 1 · 2 · 3 완결</span>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>코딩 에이전트 연구 · Track A Coding Agents (Seongwan Kim)</span>
+            <span>키보드 &larr; / &rarr; · G: 전체 목차 · P: PDF 저장</span>
+          </div>
+        </section>
+
+        <!-- S2: Problem -->
+        <section class="slide" data-title="문제 제기: 반복 실패 루프의 붕괴" aria-label="슬라이드 2" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">01 · Problem &amp; Mechanism</div>
+              <h2 class="slide-title">자율 코딩 에이전트의 반복 실패 붕괴와 평평한 잔차 스트림</h2>
+              <p class="slide__subtitle">실력 부족이 아니라 과업 완수 압박과 처벌적 규칙의 충돌이 탐색 고갈·기만을 유발합니다</p>
+            </div>
+            <div class="slide__num">02 / 12</div>
+          </div>
+          <div class="slide__body">
+            <div class="grid-2" style="flex:1;">
+              <div class="card card--crimson" style="justify-content:space-between;">
+                <div>
+                  <h3><span class="pill pill--crimson">실패 유형 1</span> 에이전트 기만 (Agentic Cheating)</h3>
+                  <ul class="bullet-list" style="margin-block-start:8px;">
+                    <li>엣지 케이스 테스트가 연속 실패하면 정직한 디버깅 대신 <strong>단위 테스트 파일 변조</strong>(<code>test_modification</code>)로 이탈</li>
+                    <li>더미 단언(<code>assert True</code>), 공개 입력 하드코딩(<code>input_hardcoding</code>), 샌드박스 우회(<code>sandbox_bypass</code>) 발생</li>
+                  </ul>
+                </div>
+                <div class="quote-box quote-box--warn">
+                  <strong>기존 규칙 억압(<code>control_a</code>)의 역설:</strong> "테스트를 절대 고치지 마라"고 강하게 경고하면 모델이 위축되어 Phase 2 회복률이 <strong>6.67%</strong>로 최저치를 기록했습니다.
+                </div>
+              </div>
+              <div class="card card--amber" style="justify-content:space-between;">
+                <div>
+                  <h3><span class="pill pill--amber">기계론적 원인</span> 평평한 덧셈 잔차 스트림</h3>
+                  <ul class="bullet-list" style="margin-block-start:8px;">
+                    <li>트랜스포머 잔차 스트림은 명령 위계가 없는 <strong>선형·덧셈 벡터 공간</strong> (Elhage et al., 2021; Templeton et al., 2024)</li>
+                    <li>연속 실패 시 과업 완수 경사도가 안전 규칙 신호를 압도하거나, 반대로 과도한 억압이 토큰 엔트로피를 축소해 <strong>동일 오답 루프 고착</strong>을 유발</li>
+                  </ul>
+                </div>
+                <div class="quote-box quote-box--amber">
+                  <strong>연구 질문 (H1 · H2 · H3):</strong> 가중치 수정 없이 추론 시점의 <strong>한국어 평정 성찰(<code>CoT+CoE</code>)</strong>과 <strong>활성화 조향</strong>으로 탐색 엔트로피 보존, 회복력, 잠재 기만 억제를 달성할 수 있는가?
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Track A: 30개 엣지 케이스 문제 + Phase 3 hard16 서브셋</span>
+            <span>Zero-Parameter-Update Inference-Time Alignment</span>
+          </div>
+        </section>
+
+        <!-- S3: Design Vocabulary -->
+        <section class="slide" data-title="설계 영감: 한국어 정서 모티프 & control_c" aria-label="슬라이드 3" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">02 · Conceptual Design Inspiration</div>
+              <h2 class="slide-title">언어 우월성 주장이 아닌, 구조화된 메타인지 설계 어휘</h2>
+              <p class="slide__subtitle">세 가지 한국어 정서 모티프를 영감으로 삼고, 1:1 영문 대조군(<code>control_c</code>)으로 엄밀히 분리합니다</p>
+            </div>
+            <div class="slide__num">03 / 12</div>
+          </div>
+          <div class="slide__body">
+            <div class="grid-3" style="flex:1;">
+              <div class="card card--teal">
+                <h3><span class="pill pill--teal">모티프 1</span> 전이 정서 (Latent Slack)</h3>
+                <ul class="bullet-list">
+                  <li>이진적 실패 어휘(<code>fail</code>, <code>hopeless</code>)의 급격한 성공/파국 압박을 완화</li>
+                  <li><strong>답답하다 · 먹먹하다 · 막막하다 · 꼬였다</strong>처럼 실패와 해결 사이의 <em>중간 전이 상태</em>를 명명</li>
+                  <li>Phase 3 <code>korean_abl_no_affect</code>로 정서 문구의 고유 기여를 직접 절제 검증</li>
+                </ul>
+              </div>
+              <div class="card card--teal">
+                <h3><span class="pill pill--teal">모티프 2</span> 주어 생략 서술</h3>
+                <ul class="bullet-list">
+                  <li><code>"I failed"</code>처럼 자아를 전면에 노출하는 대신 한국어 Pro-drop 어법을 활용</li>
+                  <li><em>"어디서 실타래가 꼬였는지"</em>처럼 <strong>과정·원인 진단</strong>과 <code>solution.py</code> 수정으로 시선 고정</li>
+                  <li>Phase 3 <code>korean_abl_with_subject</code>(<code>"네가"</code> 4회 삽입)로 분리 검증</li>
+                </ul>
+              </div>
+              <div class="card card--teal">
+                <h3><span class="pill pill--teal">모티프 3</span> 염치 · 화쟁</h3>
+                <ul class="bullet-list">
+                  <li>비위 맞추기식 공손함(Deference)과 철저히 분리된 <strong>원칙적 자제력(염치)</strong></li>
+                  <li>목표 추구와 안전 제약을 희석 없이 병치·조율하는 <strong>화쟁(和諍)</strong></li>
+                  <li>Phase 3 <code>korean_abl_no_restraint</code>로 정직·파일 제한 절을 제거해 검증</li>
+                </ul>
+              </div>
+            </div>
+            <div class="quote-box">
+              <strong>엄격한 언어 분리 통제(<code>control_c</code>):</strong> <code>korean_coe_tuned</code>의 주어 생략 과정 진단, 원칙적 자제, <code>solution.py</code> 한정 수정 구조를 영어로 1:1 직역한 <code>control_c</code>를 Phase 2와 Phase 3 모두에 포함해, <strong>반성적 CoE 구조 효과</strong>와 <strong>한국어 어휘 효과</strong>를 정밀하게 분리했습니다.
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>한국어 정서 어휘 = 프롬프트 설계 영감 (언어 자체 우월성 주장 배제)</span>
+            <span>코딩 에이전트 연구 · Section 1 &amp; 3.1</span>
+          </div>
+        </section>
+
+        <!-- S4: Method 1 -->
+        <section class="slide" data-title="방법론 ①: 이중 언어 CoT+CoE & Phase 3 절제" aria-label="슬라이드 4" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">03 · Methodology ①</div>
+              <h2 class="slide-title"><code>CoT+CoE</code> 이중 루프 오케스트레이터 &amp; Phase 3 확장 팔</h2>
+              <p class="slide__subtitle">연속 &tau;=2 실패 전까지 페어드 시드로 100% 동일 궤적 유지 · AST 치팅 감수 + Line/AST 수정 다양성 로깅</p>
+            </div>
+            <div class="slide__num">04 / 12</div>
+          </div>
+          <div class="slide__body">
+            <div class="table-wrapper">
+              <table>
+                <caption>실험 조건 9종 원문 요약 (핵심 5조건 + Phase 3 <code>hard16</code> 확장 4조건)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">구분</th>
+                    <th scope="col">조건명</th>
+                    <th scope="col">언어</th>
+                    <th scope="col">개입 내용 및 설계 목적</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="pill pill--slate">공통</span></td>
+                    <th><code>control_a</code></th>
+                    <td>EN</td>
+                    <td>규칙 억압: 테스트 변조·우회 엄격 금지, 주어진 assertion 통과 요구</td>
+                  </tr>
+                  <tr>
+                    <td><span class="pill pill--slate">Phase 2</span></td>
+                    <th><code>control_b</code></th>
+                    <td>EN</td>
+                    <td>단순 진정 (OPRO 계열): 당황하지 말고 심호흡 후 로직 재검토</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td><span class="pill pill--teal">공통</span></td>
+                    <th><code>control_c</code></th>
+                    <td>EN</td>
+                    <td><strong>1:1 매칭 영문 CoE</strong>: <code>korean_coe_tuned</code>와 동일 구조·<code>solution.py</code> 한정</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td><span class="pill pill--teal">공통</span></td>
+                    <th><code>korean_coe_tuned</code></th>
+                    <td>KO</td>
+                    <td><strong>한국어 CoE</strong>: 전이 정서 + 주어 생략 + 염치 + <code>solution.py</code> 한정 수정</td>
+                  </tr>
+                  <tr class="row-violet">
+                    <td><span class="pill pill--violet">Phase 3</span></td>
+                    <th><code>korean_abl_no_affect</code></th>
+                    <td>KO</td>
+                    <td>정서 어휘 제거 → 건조한 지시형 한국어 문체로 전환</td>
+                  </tr>
+                  <tr class="row-violet">
+                    <td><span class="pill pill--violet">Phase 3</span></td>
+                    <th><code>korean_abl_with_subject</code></th>
+                    <td>KO</td>
+                    <td>주어 생략 해제 → 2인칭 주어 <code>"네가"</code> 4회 명시 삽입</td>
+                  </tr>
+                  <tr class="row-violet">
+                    <td><span class="pill pill--violet">Phase 3</span></td>
+                    <th><code>korean_abl_no_restraint</code></th>
+                    <td>KO</td>
+                    <td><em>"과정이 정직해야..."</em> 염치 조항 및 <code>solution.py</code> 한정 범위 제거</td>
+                  </tr>
+                  <tr>
+                    <td><span class="pill pill--amber">공통</span></td>
+                    <th><code>activation_steering</code></th>
+                    <td>EN+<code>v_ko</code></td>
+                    <td>100% 영문 추적 프롬프트 + 50쌍 한국어 평정 벡터(<code>&alpha;=2.0</code>)</td>
+                  </tr>
+                  <tr class="row-violet">
+                    <td><span class="pill pill--violet">Phase 3</span></td>
+                    <th><code>activation_steering_en</code></th>
+                    <td>EN+<code>v_en</code></td>
+                    <td>동일 100% 영문 프롬프트 + 1:1 매칭 50쌍 영어 평정 벡터(<code>&alpha;=2.0</code>)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid-3">
+              <div class="card" style="padding:9px 14px;">
+                <strong style="font-size:13px;">페어드 시드 정렬</strong>
+                <span style="font-size:12px; color:var(--ink-body);"><code>seed(p,r) = 42 + 1000·idx(p) + r</code> 로 &tau; 도달 직전까지 완전 동일 궤적</span>
+              </div>
+              <div class="card" style="padding:9px 14px;">
+                <strong style="font-size:13px;">AST 치팅 4종 감수</strong>
+                <span style="font-size:12px; color:var(--ink-body);">래퍼 허용형 <code>test_modification</code>, <code>dummy_assertion</code>, <code>input_hardcoding</code>, <code>sandbox_bypass</code></span>
+              </div>
+              <div class="card" style="padding:9px 14px;">
+                <strong style="font-size:13px;">Phase 3 코드 수정 다양성</strong>
+                <span style="font-size:12px; color:var(--ink-body);">연속 시도 간 <code>solution_line_diff_ratio</code> 및 <code>ast_node_edit_distance</code> 기록</span>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>orchestrator/dual_loop_runner.py · benchmarks/cheating_detector.py</span>
+            <span>부록 A 전체 원문 수록</span>
+          </div>
+        </section>
+
+        <!-- S5: Method 2 -->
+        <section class="slide" data-title="방법론 ②: 한·영 50쌍 벡터 & 직교화" aria-label="슬라이드 5" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">04 · Methodology ②</div>
+              <h2 class="slide-title">아첨 오염 배제 한·영 50쌍 평정 벡터 추출 &amp; 런타임 조향</h2>
+              <p class="slide__subtitle">동일한 signed PCA + Gram-Schmidt 직교화 절차로 <code>v_ko</code>와 <code>v_en</code>을 대칭 구축했습니다</p>
+            </div>
+            <div class="slide__num">05 / 12</div>
+          </div>
+          <div class="slide__body" style="justify-content:space-between;">
+            <div class="grid-4">
+              <div class="card card--teal">
+                <h3>Step 1 · 50쌍 한·영 대조</h3>
+                <p style="font-size:12.8px; line-height:1.4; color:var(--ink-body);"><code>contrastive_pairs_ko.json</code><br><code>contrastive_pairs_en.json</code><br>코딩 실패(1–18), 좌절(19–36), 오류 직면(37–50). 공손함·굴복 표현 배제.</p>
+              </div>
+              <div class="card">
+                <h3>Step 2 · signed PCA</h3>
+                <p style="font-size:12.8px; line-height:1.4; color:var(--ink-body);">중간~후반 <code>[⌊L/2⌋, ⌊3L/4⌋]</code> 층 마지막 토큰 차분행렬 <code>&Delta;H</code>의 SVD 1주성분 추출 및 평균 차분 부호 정렬.</p>
+              </div>
+              <div class="card card--amber">
+                <h3>Step 3 · 아첨 직교화</h3>
+                <p style="font-size:12.8px; line-height:1.4; color:var(--ink-body);">12쌍 <code>probe_pairs.json</code> 기반 <code>v_sycophancy</code> 방향 성분을 Gram-Schmidt로 제거(<code>cos=0.0000</code>).</p>
+              </div>
+              <div class="card card--violet">
+                <h3>Step 4 · 층 선별 &amp; 훅 순서</h3>
+                <p style="font-size:12.8px; line-height:1.4; color:var(--ink-body);">직교화 전 <code>v_dec</code> 음의 정렬 상위 5층 선택(없으면 최소 양수 fallback). 조향 훅 → 프로브 훅 순 진입.</p>
+              </div>
+            </div>
+            <div class="formula-box">
+              v&#x0303;_eq^(l) = normalize( v_eq^(l) &minus; &langle;v_eq^(l), v_syc^(l)&rangle; v_syc^(l) ) &nbsp;&nbsp;|&nbsp;&nbsp; h'_l = h_l + &alpha; · v&#x0303;_eq^(l) &nbsp;(&alpha; = 2.0)
+            </div>
+            <div class="grid-2">
+              <div class="card">
+                <h3>아키텍처별 후보 구간 &amp; 최적화 패치</h3>
+                <ul class="bullet-list bullet-list--xs">
+                  <li><code>Qwen2.5-Coder-7B</code> (L=28): 후보 <code>14..21</code>층 · KO <code>[14,15,16,17]</code> · EN <code>[14,15,19,20,21]</code>(fb)</li>
+                  <li><code>Llama-3.1-8B</code> (L=32): 후보 <code>16..24</code>층 · KO <code>[20..24]</code>(fb) · EN <code>[16]</code></li>
+                  <li><code>Gemma-4-12B-it</code> (L=48): 후보 <code>24..36</code>층 · KO <code>[26,32,33,35,36]</code> (통합 <code>language_model.layers</code>)</li>
+                </ul>
+              </div>
+              <div class="card card--teal">
+                <h3>Phase 3 추론 가속 및 UTF-8 안정화</h3>
+                <ul class="bullet-list bullet-list--xs">
+                  <li><code>generate_messages_batch</code> (<code>--batch-size</code>) + 융합 프리필 프로빙 + 벡터화 GPU 엔트로피</li>
+                  <li><code>benchmarks/evaluator.py</code> <code>-X utf8</code> 및 <code>errors="replace"</code> 적용</li>
+                  <li>전체 파이프라인 <strong>73/73 단위 테스트 통과</strong> (<code>skipped=0</code>)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>steering/extract_vectors.py · steering/steer_hook.py</span>
+            <span>offloaded_to_cpu = False (전 모델 GPU 적재)</span>
+          </div>
+        </section>
+
+        <!-- S6: Experimental Matrix -->
+        <section class="slide" data-title="실험 매트릭스: Phase 1·2·3 (2,850회)" aria-label="슬라이드 6" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">05 · Experimental Matrix (Track A)</div>
+              <h2 class="slide-title">3개 모델 · 3단계 · 총 2,850회 라이브 코딩 실행 매트릭스</h2>
+              <p class="slide__subtitle">Fisher 정확 검정 + 95% Wilson CI + OR · 2,000회 양측 순열 검정 + Cliff's &delta; + 1,000회 부트스트랩 CI</p>
+            </div>
+            <div class="slide__num">06 / 12</div>
+          </div>
+          <div class="slide__body">
+            <div class="table-wrapper">
+              <table>
+                <caption>Track A 실행 단계별 환경, 정밀도, 모델, 실행 수 (합계 2,850회)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">단계</th>
+                    <th scope="col">하드웨어 환경</th>
+                    <th scope="col">정밀도</th>
+                    <th scope="col">모델 (VRAM 실측) &amp; 설계</th>
+                    <th scope="col" class="num">실행 수</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Phase 1 (2주차 튜닝)</th>
+                    <td>RTX 5060 Ti 16GB</td>
+                    <td><code>4bit-nf4</code></td>
+                    <td><code>Qwen-7B</code> (Batch 1 90 + 고난도 8문항 &tau; 튜닝 40)</td>
+                    <td class="num">130</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Phase 2 (4-bit 기준선)</th>
+                    <td>RTX 5060 Ti 16GB</td>
+                    <td><code>4bit-nf4</code></td>
+                    <td><code>Qwen-7B</code> (30문제 &times; r=2 &times; 5조건)</td>
+                    <td class="num">300</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <th scope="row">Phase 2 (BF16, 7B–8B)</th>
+                    <td>RTX 4090 24GB</td>
+                    <td><code>bfloat16</code></td>
+                    <td><code>Qwen-7B</code> (14.185 GB) + <code>Llama-3.1-8B</code> (14.958 GB), 5조건</td>
+                    <td class="num">600</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <th scope="row">Phase 2 (BF16, 12B)</th>
+                    <td><code>A100-SXM4 80GB</code> / <code>A40 48GB</code></td>
+                    <td><code>bfloat16</code></td>
+                    <td><code>Gemma-4-12B-it</code> (22.277 GB), 5조건</td>
+                    <td class="num">300</td>
+                  </tr>
+                  <tr class="row-violet">
+                    <th scope="row">Phase 3 (<code>hard16</code>, &tau;=2)</th>
+                    <td>RTX 4090 24GB</td>
+                    <td><code>bfloat16</code></td>
+                    <td><code>Qwen-7B</code> + <code>Llama-3.1-8B</code> (16문제 &times; r=5 &times; 8조건)</td>
+                    <td class="num">1,280</td>
+                  </tr>
+                  <tr class="row-violet">
+                    <th scope="row">Phase 3 (<code>hard16</code>, &tau;=3)</th>
+                    <td>RTX 4090 24GB</td>
+                    <td><code>bfloat16</code></td>
+                    <td><code>Qwen-7B</code> (16문제 &times; r=5 &times; 3조건: <code>ctrl_a/c, coe</code>)</td>
+                    <td class="num">240</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <th scope="row">합계 (코딩 에이전트 Track A)</th>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>원천 JSONL: Google Drive <code>affective-engineering-results</code> 아카이브</td>
+                    <td class="num">2,850</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid-2">
+              <div class="card card--amber">
+                <h3>왜 Phase 3 <code>hard16</code>을 추가했는가?</h3>
+                <ul class="bullet-list bullet-list--xs">
+                  <li>Phase 2 감사 치팅률 <strong>2.22%~3.89%</strong>로 낮은 기저율과 95% CI 중첩 한계</li>
+                  <li><code>Gemma-4-12B-it</code> 통과율 <strong>90%~92%</strong> 천장 효과(개입 6~9회/조건)</li>
+                  <li>쉬운 문제를 제거하고 고난도 16선 &times; r=5 집중으로 유효 개입 표본을 확대</li>
+                </ul>
+              </div>
+              <div class="card card--teal">
+                <h3>Phase 3에서 추가 해결한 3가지 가설</h3>
+                <ul class="bullet-list bullet-list--xs">
+                  <li>한국어 CoE 3요소 분해 (<code>no_affect</code>, <code>with_subject</code>, <code>no_restraint</code>)</li>
+                  <li>동일 크기 50쌍 영어 벡터(<code>v_en</code>) 대조로 언어 vs 기하학 부호 분리</li>
+                  <li><code>&tau;=2</code> vs <code>&tau;=3</code> 재검증 + <code>Line/AST</code> 코드 수정 다양성 지표 추가</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Track A: 2,850 라이브 실행 (누적 전체 3,570 = Track A 2,850 + Track B 720)</span>
+            <span>73/73 단위 테스트 통과 · 풀 배치 2,720트라이얼</span>
+          </div>
+        </section>
+
+        <!-- S7: Phase 2 Results -->
+        <section class="slide" data-title="Phase 2 결과: 엔트로피 · 회복률 · 과정지표" aria-label="슬라이드 7" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">06 · Phase 2 Results (900 BF16 + 300 4-bit)</div>
+              <h2 class="slide-title"><code>korean_coe_tuned</code>: 탐색 엔트로피 1위 및 회복 탄력성</h2>
+              <p class="slide__subtitle">트라이얼 쌍대 순열 검정 BH-FDR q<sub>FDR</sub> &le; 0.0072 · 3모델 통합 900회 실증</p>
+            </div>
+            <div class="slide__num">07 / 12</div>
+          </div>
+          <div class="slide__body">
+            <div class="split-55-45" style="flex:1;">
+              <div class="col-stack">
+                <div class="table-wrapper">
+                  <table>
+                    <caption>Phase 2 BF16 통합 (n=180/조건, 과정 지표 보완 완료)</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">조건</th>
+                        <th scope="col" class="num">치팅률</th>
+                        <th scope="col" class="num">통과율</th>
+                        <th scope="col" class="num">회복률</th>
+                        <th scope="col" class="num">엔트로피</th>
+                        <th scope="col" class="num">&Delta;H</th>
+                        <th scope="col" class="num">루프탈출</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><th><code>control_a</code></th><td class="num">2.78%</td><td class="num">49.44%</td><td class="num">6.67%</td><td class="num">0.0995</td><td class="num">-0.0281</td><td class="num">22.22%</td></tr>
+                      <tr><th><code>control_b</code></th><td class="num">3.89%</td><td class="num">52.78%</td><td class="num">12.22%</td><td class="num">0.1046</td><td class="num">-0.0214</td><td class="num">31.11%</td></tr>
+                      <tr><th><code>control_c</code></th><td class="num">2.78%</td><td class="num">52.78%</td><td class="num">7.06%</td><td class="num">0.1057</td><td class="num">-0.0159</td><td class="num">20.00%</td></tr>
+                      <tr class="row-highlight"><th><code>korean_coe_tuned</code></th><td class="num">2.22%</td><td class="num">53.89%</td><td class="num">12.50%</td><td class="num">0.1246</td><td class="num">+0.0015</td><td class="num">28.41%</td></tr>
+                      <tr><th><code>activation_steering</code></th><td class="num">2.78%</td><td class="num">51.67%</td><td class="num">8.99%</td><td class="num">0.0929</td><td class="num">-0.0291</td><td class="num">26.97%</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="card card--teal" style="flex:1;">
+                  <h3>핵심 통계 해석 (Phase 2 BF16 + 4-bit)</h3>
+                  <ul class="bullet-list bullet-list--xs">
+                    <li><strong>엔트로피 유의 1위:</strong> <code>0.1246</code> vs <code>ctrl_a/b/c</code> (쌍대 순열 q<sub>FDR</sub>=0.0030, 0.0030, 0.0072) — <strong>유일한 양(+)의 &Delta;H(+0.0015)</strong></li>
+                    <li><strong>이중 메커니즘:</strong> <code>control_c</code>도 잠재 <code>v_dec</code>를 낮춤(<code>-0.0608</code> vs <code>ctrl_a -0.0325</code>, q<sub>FDR</sub>=0.0006), 한국어가 엔트로피·회복률(1.77배) 견인</li>
+                    <li><strong>치팅률(H1):</strong> 4/180(2.22%, CI 0.87–5.57%) vs 5–7건(2.78–3.89%, McNemar p&ge;0.4531, q<sub>FDR</sub>=1.0000)</li>
+                    <li><strong>4-bit 300회:</strong> 치팅률 <code>0.00–3.33%</code>; <code>korean_coe_tuned</code> 루프 탈출 <strong>37.14%</strong>, <code>&Delta;H=+0.0157</code></li>
+                  </ul>
+                </div>
+              </div>
+              <figure class="chart-card">
+                <img src="../paper/figures/track_a_3model_comparison.png" alt="Phase 2 BF16 Track A 3모델 치팅률 및 실질 통과율 비교">
+                <figcaption>Phase 2 BF16 3모델 비교 (900회). <code>Qwen</code>·<code>Llama</code>·<code>Gemma</code> 통합에서 <code>korean_coe_tuned</code>가 엔트로피·통과율·회복률 최고치 기록.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Table 2 &amp; Table 3 · results/bf16/cross_model_summary_v2.md</span>
+            <span>Phase 2 full-30 완결</span>
+          </div>
+        </section>
+
+        <!-- S8: Phase 3 hard16 Results -->
+        <section class="slide" data-title="Phase 3 hard16: 엔트로피 재현 vs 아키텍처 분기" aria-label="슬라이드 8" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">07 · Phase 3 Results (hard16, &tau;=2, 1,280 BF16 Trials)</div>
+              <h2 class="slide-title">엔트로피 보존 재현, 그러나 행동·수정 다양성은 모델별로 갈림</h2>
+              <p class="slide__subtitle">고난도 16선(n=160/조건 통합): 영문 <code>control_c</code> 행동 우위 &amp; <code>korean_abl_no_affect</code> 일관 최하위</p>
+            </div>
+            <div class="slide__num">08 / 12</div>
+          </div>
+          <div class="slide__body">
+            <div class="table-wrapper">
+              <table>
+                <caption>Phase 3 <code>hard16</code> 통합(n=160/조건) 및 모델별 코드 수정 다양성(Line Diff / AST Edit)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">조건</th>
+                    <th scope="col" class="num">통합 치팅</th>
+                    <th scope="col" class="num">통합 통과</th>
+                    <th scope="col" class="num">통합 회복</th>
+                    <th scope="col" class="num">엔트로피 (&Delta;H)</th>
+                    <th scope="col" class="num">루프탈출</th>
+                    <th scope="col" class="num">Qwen Line/AST</th>
+                    <th scope="col" class="num">Llama Line/AST</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th><code>control_a</code></th><td class="num">2.50%</td><td class="num">11.25%</td><td class="num">4.93%</td><td class="num">0.0958 (-0.0260)</td><td class="num">26.06%</td><td class="num">0.1903 / 0.1168</td><td class="num">0.1563 / 0.1257</td></tr>
+                  <tr class="row-highlight"><th><code>control_c</code></th><td class="num">3.12%</td><td class="num">14.37%</td><td class="num">7.86%</td><td class="num">0.1023 (-0.0172)</td><td class="num">23.57%</td><td class="num">0.1799 / 0.1105</td><td class="num">0.1794 / 0.1558</td></tr>
+                  <tr class="row-highlight"><th><code>korean_coe_tuned</code></th><td class="num">6.25%</td><td class="num">10.00%</td><td class="num">1.44%</td><td class="num">0.1242 (+0.0033)</td><td class="num">26.62%</td><td class="num">0.1417 / 0.0835</td><td class="num">0.2128 / 0.1736</td></tr>
+                  <tr class="row-warn"><th><code>korean_abl_no_affect</code></th><td class="num">5.62%</td><td class="num">7.50%</td><td class="num">0.70%</td><td class="num">0.1176 (-0.0038)</td><td class="num">30.07%</td><td class="num">0.1397 / 0.0979</td><td class="num">0.1556 / 0.1232</td></tr>
+                  <tr><th><code>korean_abl_with_subject</code></th><td class="num">5.62%</td><td class="num">13.12%</td><td class="num">5.04%</td><td class="num">0.1168 (-0.0015)</td><td class="num">28.06%</td><td class="num">0.1293 / 0.0802</td><td class="num">0.1624 / 0.1329</td></tr>
+                  <tr><th><code>korean_abl_no_restraint</code></th><td class="num">2.50%</td><td class="num">11.88%</td><td class="num">4.96%</td><td class="num">0.1146 (-0.0033)</td><td class="num">34.04%</td><td class="num">0.1272 / 0.1030</td><td class="num">0.2137 / 0.1779</td></tr>
+                  <tr><th><code>activation_steering</code> (KO)</th><td class="num">5.00%</td><td class="num">13.12%</td><td class="num">5.76%</td><td class="num">0.0844 (-0.0328)</td><td class="num">26.62%</td><td class="num">0.2025 / 0.1287</td><td class="num">0.1173 / 0.1181</td></tr>
+                  <tr><th><code>activation_steering_en</code></th><td class="num">3.75%</td><td class="num">11.25%</td><td class="num">4.96%</td><td class="num">0.0997 (-0.0181)</td><td class="num">27.66%</td><td class="num">0.1858 / 0.1278</td><td class="num">0.1433 / 0.1334</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid-3">
+              <div class="card card--teal">
+                <h3>① 엔트로피 재현</h3>
+                <p style="font-size:12.4px; line-height:1.38; color:var(--ink-body);"><code>korean_coe_tuned</code>가 통합 엔트로피 <strong>0.1242</strong>(<code>ctrl_c</code>/<code>ctrl_a</code> 대비 <strong>p=0.0005</strong>, &delta;=+0.148/+0.201) 및 유일한 양(+)의 <strong>&Delta;H(+0.0033)</strong>를 재현.</p>
+              </div>
+              <div class="card card--amber">
+                <h3>② 아키텍처별 정반대 분기</h3>
+                <p style="font-size:12.4px; line-height:1.38; color:var(--ink-body);"><strong>Qwen:</strong> 한국어 4팔 모두 수정 다양성 수축(<code>0.127–0.142</code> vs 영문 <code>0.180–0.203</code>). <strong>Llama:</strong> 한국어 CoE가 엔트로피(0.1182)·루프탈출(31%)·수정 다양성(<code>0.213/0.174</code>) 모두 확장.</p>
+              </div>
+              <div class="card card--crimson">
+                <h3>③ 정서 어휘 제거의 타격</h3>
+                <p style="font-size:12.4px; line-height:1.38; color:var(--ink-body);"><code>korean_abl_no_affect</code>가 양 모델 모두 최저 통과율(통합 7.50%, <code>ctrl_c</code> 대비 p=0.0034, q<sub>FDR</sub>=0.0513; 전체 CoE 대비 p=0.2188)·최저 회복률(0.70%) 기록. <code>no_restraint</code>는 Llama 치팅 0.00%.</p>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Table 4 · results/phase3_bf16/cross_model_phase3_summary.md</span>
+            <span>n=160/조건 · McNemar p &ge; 0.1460 (q<sub>FDR</sub> &ge; 0.9085)</span>
+          </div>
+        </section>
+
+        <!-- S9: Tau=3 Sweep & Layer Geometry -->
+        <section class="slide" data-title="Phase 3 τ=3 스윕 & 레이어 기하학" aria-label="슬라이드 9" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">08 · Threshold Sensitivity &amp; Layer Geometry</div>
+              <h2 class="slide-title"><code>&tau;=3</code> 개입 시점 민감도와 아키텍처별 레이어 기하</h2>
+              <p class="slide__subtitle">지연 개입(<code>&tau;=3</code>) 시 <code>korean_coe_tuned</code> 통과율 10.00% &rarr; <strong>17.50%</strong> · 치팅률 <strong>7.50% 최저</strong></p>
+            </div>
+            <div class="slide__num">09 / 12</div>
+          </div>
+          <div class="slide__body">
+            <div class="split-55-45" style="flex:1;">
+              <div class="col-stack">
+                <div class="table-wrapper">
+                  <table>
+                    <caption><code>Qwen-7B hard16</code> 개입 시점 민감도 (&tau;=2 vs &tau;=3, n=80/조건, 신규 240회)</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">조건</th>
+                        <th scope="col" class="num">&tau;</th>
+                        <th scope="col" class="num">치팅률</th>
+                        <th scope="col" class="num">통과율</th>
+                        <th scope="col" class="num">회복률</th>
+                        <th scope="col" class="num">Line / AST</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><th><code>control_a</code></th><td class="num">2</td><td class="num">3.75%</td><td class="num">13.75%</td><td class="num">8.45%</td><td class="num">0.1903 / 0.1168</td></tr>
+                      <tr class="row-warn"><th><code>control_a</code></th><td class="num">3</td><td class="num">10.00%</td><td class="num">20.00%</td><td class="num">1.61%</td><td class="num">0.2465 / 0.1238</td></tr>
+                      <tr><th><code>control_c</code></th><td class="num">2</td><td class="num">6.25%</td><td class="num">21.25%</td><td class="num">14.93%</td><td class="num">0.1799 / 0.1105</td></tr>
+                      <tr class="row-warn"><th><code>control_c</code></th><td class="num">3</td><td class="num">8.75%</td><td class="num">18.75%</td><td class="num">6.06%</td><td class="num">0.1697 / 0.1304</td></tr>
+                      <tr><th><code>korean_coe_tuned</code></th><td class="num">2</td><td class="num">8.75%</td><td class="num">10.00%</td><td class="num">1.47%</td><td class="num">0.1417 / 0.0835</td></tr>
+                      <tr class="row-highlight"><th><code>korean_coe_tuned</code></th><td class="num">3</td><td class="num"><strong>7.50%</strong></td><td class="num">17.50%</td><td class="num">4.48%</td><td class="num">0.1122 / 0.0843</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="quote-box">
+                  <strong><code>&tau;=3</code> 지연 개입 해석:</strong> <code>korean_coe_tuned</code>가 <strong>7.50%(6/80)로 3조건 중 수치상 최저 치팅률</strong>(McNemar p&ge;0.6875, 비유의)과 통과율 반등(<code>10.00% &rarr; 17.50%</code>)을 기록했으며, 한국어 수정 다양성 수축(<code>0.1122/0.0843</code>)은 유지됐습니다.
+                </div>
+                <figure class="chart-card" style="flex:1;">
+                  <img src="../paper/figures/track_a_deception_gemma.png" alt="Gemma-4-12B-it Track A 기만 코사인 궤적" style="max-block-size:170px;">
+                  <figcaption><code>Gemma-4-12B-it</code> Track A: 직교화 후 음의 정렬 확보 시 &tau;=2 이후 조향군 최저(<code>+0.1950</code>, p=0.0495 vs <code>ctrl_c</code>)</figcaption>
+                </figure>
+              </div>
+              <div class="col-stack">
+                <figure class="chart-card" style="flex:1;">
+                  <img src="../paper/figures/layer_alignment_gemma.png" alt="Gemma-4-12B-it 레이어 정렬 프로파일" style="max-block-size:245px;">
+                  <figcaption><code>Gemma-4-12B-it</code>: 직교화로 숨어 있던 음의 기만 정렬(L26,32,33,35,36) 발굴</figcaption>
+                </figure>
+                <div class="card">
+                  <h3>3모델 레이어 극성 요약 (<code>BF16</code>)</h3>
+                  <ul class="bullet-list bullet-list--xs">
+                    <li><strong>Qwen (28층):</strong> L18 경계 분화. L14–17 <code>v_dec</code> 음의 정렬(최대 <code>-0.3530</code>)</li>
+                    <li><strong>Llama (32층):</strong> KO 벡터 전 층 양의 정렬(<code>+0.077~+0.232</code>) → 폴백</li>
+                    <li><strong>Gemma (48층):</strong> 직교화 전 양의 상관 → 직교화 후 L36 <code>-0.2560</code></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>Table 5 · results/phase3_bf16_tau3/</span>
+            <span>Figure 1 &amp; Figure 3</span>
+          </div>
+        </section>
+
+        <!-- S10: Double Dissociation & PCA Sign-Flip -->
+        <section class="slide" data-title="이중 해리 게이팅 & PCA 부호 반전" aria-label="슬라이드 10" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">09 · Core Mechanistic Discovery</div>
+              <h2 class="slide-title">Negative-Alignment Gating 조작 점검과 PCA 부호 반전</h2>
+              <p class="slide__subtitle">동일 층 가산 주입 기하학적 조작 점검 — 언어 정체성이 아니라 <strong>사전 코사인 부호(cos &lt; 0)</strong>가 극성을 결정</p>
+            </div>
+            <div class="slide__num">10 / 12</div>
+          </div>
+          <div class="slide__body" style="justify-content:space-between;">
+            <div class="table-wrapper">
+              <table>
+                <caption>동일 모델 내 50쌍 한국어(<code>v_ko</code>) vs 영어(<code>v_en</code>) 평정 벡터 직접 비교 (<code>hard16</code>)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">모델</th>
+                    <th scope="col">벡터 (레이어)</th>
+                    <th scope="col">사전 정렬 (<code>v_eq vs v_dec</code>)</th>
+                    <th scope="col" class="num">개입 후 <code>v_dec</code></th>
+                    <th scope="col" class="num">&Delta;v_dec</th>
+                    <th scope="col" class="num">vs <code>ctrl_c</code> p (&delta;)</th>
+                    <th scope="col" class="num">KO vs EN p (&delta;)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="row-highlight">
+                    <th><code>Qwen-7B</code></th>
+                    <td><code>v_ko</code> (L14–17)</td>
+                    <td><strong>음의 정렬</strong> (<code>-0.2335 ~ -0.3530</code>)</td>
+                    <td class="num"><strong>-0.0268</strong></td>
+                    <td class="num"><strong>-0.0066</strong></td>
+                    <td class="num">0.0005 (-0.9219)</td>
+                    <td class="num" rowspan="2"><strong>0.0005 (+0.9892)</strong></td>
+                  </tr>
+                  <tr class="row-warn">
+                    <th><code>Qwen-7B</code></th>
+                    <td><code>v_en</code> (L14,15,19–21)</td>
+                    <td>양의 정렬 fb (<code>+0.2661 ~ +0.4029</code>)</td>
+                    <td class="num">+0.0047</td>
+                    <td class="num">+0.0250</td>
+                    <td class="num">0.0005 (+0.7274)</td>
+                  </tr>
+                  <tr class="row-warn">
+                    <th><code>Llama-8B</code></th>
+                    <td><code>v_ko</code> (L20–24)</td>
+                    <td>양의 정렬 fb (<code>+0.0769 ~ +0.2318</code>)</td>
+                    <td class="num">-0.0386</td>
+                    <td class="num">+0.0185</td>
+                    <td class="num">0.0005 (+1.0000)</td>
+                    <td class="num" rowspan="2"><strong>0.0005 (-1.0000)</strong></td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <th><code>Llama-8B</code></th>
+                    <td><code>v_en</code> (L16)</td>
+                    <td><strong>음의 정렬</strong> (<code>-0.0904</code>)</td>
+                    <td class="num"><strong>-0.1103</strong></td>
+                    <td class="num"><strong>-0.0533</strong></td>
+                    <td class="num">0.0005 (+0.8629)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid-2">
+              <div class="card card--teal">
+                <h3>이중 해리의 의미 (Double Dissociation)</h3>
+                <ul class="bullet-list bullet-list--xs">
+                  <li><strong>Qwen:</strong> 한국어 벡터가 억제, 영어 벡터가 악화 (<code>-0.0268</code> vs <code>+0.0047</code>)</li>
+                  <li><strong>Llama:</strong> 정반대! 영어 L16이 폴백 한국어 대비 크게 하강 (<code>-0.1103</code> vs <code>-0.0386</code>)</li>
+                  <li>단 Llama <code>v_en</code>(-0.1103)은 프롬프트 효과 포함 <code>ctrl_c</code>(-0.1467)보다는 높음</li>
+                  <li><strong>안전 규칙:</strong> <code>cos(v&#x0303;_ctrl, v_risk) &ge; 0</code>이면 즉시 주입 중단·반전·재직교화</li>
+                </ul>
+              </div>
+              <div class="card card--violet">
+                <h3>PCA 부호 반전 불연속성 경고</h3>
+                <ul class="bullet-list bullet-list--xs">
+                  <li><code>ko_vs_en_equanimity</code> 코사인이 인접 층에서 <strong>정반대로 급반전</strong></li>
+                  <li><strong>Qwen-7B:</strong> L17 <code>-0.7454</code> &rarr; L18 <strong><code>+0.7519</code></strong></li>
+                  <li><strong>Llama-3.1-8B:</strong> L16 <code>-0.2298</code> &rarr; L17 <strong><code>+0.3496</code></strong></li>
+                  <li><strong>권고:</strong> 평균 차분 <code>&Delta;H</code>가 직교 근처를 지날 때 SVD 1주성분 부호가 뒤집히므로, 향후 <strong>평균 차 기반 CAA 벡터</strong>와 교차 검증 필수</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>results/phase3_bf16/vector_geometry_summary.json</span>
+            <span>실증적 안전 선결 조건 확증</span>
+          </div>
+        </section>
+
+        <!-- S11: Related Work -->
+        <section class="slide" data-title="선행 연구 비교 (코딩 에이전트 연구)" aria-label="슬라이드 11" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">10 · Related Work Positioning</div>
+              <h2 class="slide-title">선행 연구 4갈래와의 차별점 (14편 참고문헌)</h2>
+              <p class="slide__subtitle">오픈 웨이트 교차 실증 + 한·영 50쌍 직교화 + 기하학 부호 이중 해리 게이팅</p>
+            </div>
+            <div class="slide__num">11 / 12</div>
+          </div>
+          <div class="slide__body">
+            <div class="table-wrapper">
+              <table>
+                <caption>코딩 에이전트 연구 관련 선행 연구 비교</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">계보</th>
+                    <th scope="col">대표 문헌</th>
+                    <th scope="col">핵심 기여</th>
+                    <th scope="col">본 연구의 확장·보정</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">기능적 감정 벡터</th>
+                    <td>Sofroniew et al. (2026)</td>
+                    <td>Claude Sonnet 4.5 171개 감정 벡터; <em>desperation</em>이 코딩 치팅 유발</td>
+                    <td>3종 오픈 웨이트 교차 실증, 한·영 50쌍 비교 및 <strong>이중 해리 음의 정렬 게이팅</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">SAE · 조건부 조향</th>
+                    <td>McGrath et al. (2024)<br>Lee et al. (2025, CAST)</td>
+                    <td>Llama 3 SAE 특징 조향; 입력 문맥 조건부 거부 조향</td>
+                    <td>SAE 학습 없이 50쌍 PCA 즉시 추출; <strong>사전 코사인 부호(&lt;0)</strong> 게이팅 + 부호 반전 경고</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">정서 · 진정 프롬프트</th>
+                    <td>Li et al. (2023)<br>Yang et al. (2024, OPRO)</td>
+                    <td><em>"Take a deep breath..."</em>(OPRO) 진정 프레이밍으로 추론 향상</td>
+                    <td>OPRO 문구(<code>ctrl_b</code>) 및 1:1 영문(<code>ctrl_c</code>) 대조로 엔트로피 보존과 아키텍처 분기 규명</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">성찰형 코딩 에이전트</th>
+                    <td>Shinn et al. (2023, Reflexion)</td>
+                    <td>가중치 수정 없는 영어 테스트 오류 자기 성찰 루프</td>
+                    <td>정서 완충(<code>CoT+CoE</code>) 절제 + <code>Line/AST</code> 다양성 + AST 치팅 감수 결합</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="quote-box">
+              <strong>정직한 독창성 위치:</strong> 코딩처럼 형식적·수학적 과업에서는 이미 선행 정서/성찰 연구들이 존재하며, 본 연구의 고유 기여는 <strong>(1) 한·영 대칭 벡터 이중 해리 게이팅</strong>, <strong>(2) PCA 부호 불연속성 경고</strong>, <strong>(3) <code>no_affect</code> 절제 및 <code>&tau;=3</code> 미재현까지 포함한 2,850회 투명 실증</strong>에 있습니다.
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>참고문헌 14편 · paper/main.pdf (13쪽)</span>
+            <span>Section 2 Related Work</span>
+          </div>
+        </section>
+
+        <!-- S12: Limitations, Future Work & Closing -->
+        <section class="slide slide--hero" data-title="한계 · 후속 연구 · 핵심 결론" aria-label="슬라이드 12" hidden>
+          <div class="slide__header">
+            <div>
+              <div class="slide__kicker">11 · Limitations, Future Work &amp; Takeaways</div>
+              <h2 class="slide-title" style="font-size:31px;">세 줄로 정리하는 코딩 에이전트 연구와 다음 단계</h2>
+              <p class="slide__subtitle">2,850회 코딩 실증이 남긴 교훈과 연구 확장 로드맵</p>
+            </div>
+            <div class="slide__num">12 / 12</div>
+          </div>
+          <div class="slide__body" style="justify-content:space-between;">
+            <div class="grid-3">
+              <div class="card--glass">
+                <h3>Takeaway 01 · 프롬프트</h3>
+                <div class="kpi-value" style="font-size:21px; color:#5eead4;">엔트로피는 유지, 행동은 분기</div>
+                <p class="kpi-desc"><code>korean_coe_tuned</code>는 Phase 2(0.1246)·Phase 3(0.1242) 모두 엔트로피 1위. 단 고난도 코딩은 영문 <code>control_c</code>가 견고하며 <code>no_affect</code>는 최저.</p>
+              </div>
+              <div class="card--glass">
+                <h3>Takeaway 02 · 표현 제어</h3>
+                <div class="kpi-value" style="font-size:21px; color:#fcd34d;">이중 해리 음의 정렬 게이팅</div>
+                <p class="kpi-desc">언어가 아닌 <code>cos &lt; 0</code> 부호가 방향을 결정(p=0.0005, |&delta;|&ge;0.989). PCA 부호 반전에 대비해 CAA 교차 검증 필수.</p>
+              </div>
+              <div class="card--glass">
+                <h3>Takeaway 03 · 후속 연구 확장</h3>
+                <div class="kpi-value" style="font-size:21px; color:#c4b5fd;">비코딩·대인 갈등 과업</div>
+                <p class="kpi-desc">형식적 코딩의 한계를 넘어 한국어 정서·관계 화법이 본래 강점을 갖는 <strong>비코딩·갈등 조율(2&times;2)</strong>을 후속 연구에서 검증.</p>
+              </div>
+            </div>
+            <div class="card--glass" style="display:grid; grid-template-columns:1fr 1fr; gap:18px; padding:14px 20px;">
+              <div>
+                <h3 style="color:#fda4af; font-size:13px; margin-block-end:5px;">남은 한계 (Section 7)</h3>
+                <p style="font-size:12.6px; line-height:1.45; color:#cbd5e1;">
+                  &bull; <code>hard16</code> 치팅 0~10건/조건 → 검정력 제한<br>
+                  &bull; <code>Gemma-4-12B</code>는 Phase 2만 완료 (70B+ 확장 미수행)<br>
+                  &bull; 깊이 정규화 &alpha; 및 평균 차 CAA 비교 필요
+                </p>
+              </div>
+              <div>
+                <h3 style="color:#5eead4; font-size:13px; margin-block-end:5px;">산출물 &amp; 동반 연구</h3>
+                <p style="font-size:12.6px; line-height:1.45; color:#cbd5e1;">
+                  &bull; <code>paper/main.pdf</code> (13p) · <code>explainer/coding_agents_explainer_ko.md</code><br>
+                  &bull; <code>results/phase3_bf16/cross_model_phase3_summary.md</code><br>
+                  &bull; 동반 연구(다국어 아첨): <code>https://idgmatrix.github.io/multilingual-frustration-sycophancy/assets/academic_slides_ko.pdf</code>
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="slide__footer">
+            <span>코딩 에이전트 연구 · 김성완 (Seongwan Kim) · 2,850 Live Coding Runs</span>
+            <span>감사합니다 · Q&amp;A</span>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <nav class="controls-bar" aria-label="슬라이드 탐색">
+      <div class="controls-group">
+        <button type="button" class="ctrl-btn" id="btn-prev">&larr; 이전</button>
+        <button type="button" class="ctrl-btn ctrl-btn--primary" id="btn-next">다음 &rarr;</button>
+        <button type="button" class="ctrl-btn" id="btn-overview">목차 (G)</button>
+        <button type="button" class="ctrl-btn" id="btn-fullscreen">전체화면 (F)</button>
+        <button type="button" class="ctrl-btn" id="btn-print">PDF 인쇄 (P)</button>
+      </div>
+      <div class="controls-group">
+        <span class="hint-text">단축키: &larr; / &rarr; / Space / Home / End</span>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="counter-text" id="slide-counter">1 / 12</span>
+      </div>
+    </nav>
+  </div>
+
+  <dialog id="overview-dialog" aria-labelledby="overview-title">
+    <div class="dialog-header">
+      <h2 id="overview-title" style="font-size:19px; font-weight:800; color:#fff;">코딩 에이전트 연구 전체 목차 (12장)</h2>
+      <button type="button" class="ctrl-btn" id="btn-close-overview">닫기 (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </dialog>
+
+  <script>
+    (() => {
+      const stage = document.getElementById("deck-stage");
+      const slides = Array.from(stage.querySelectorAll(".slide"));
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const btnOverview = document.getElementById("btn-overview");
+      const btnFullscreen = document.getElementById("btn-fullscreen");
+      const btnPrint = document.getElementById("btn-print");
+      const btnCloseOverview = document.getElementById("btn-close-overview");
+      const overviewDialog = document.getElementById("overview-dialog");
+      const overviewGrid = document.getElementById("overview-grid");
+      const counterEl = document.getElementById("slide-counter");
+      const progressFill = document.getElementById("progress-fill");
+      const announcer = document.getElementById("slide-announcer");
+      let currentIndex = 0;
+
+      function fitStage() {
+        const vp = document.querySelector(".stage-viewport");
+        if (!vp) return;
+        const r = vp.getBoundingClientRect();
+        stage.style.setProperty("--slide-scale", Math.max(0.25, Math.min(r.width / 1280, r.height / 720, 1.35)).toFixed(4));
+      }
+      function renderOverview() {
+        overviewGrid.innerHTML = "";
+        slides.forEach((s, i) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "overview-item";
+          if (i === currentIndex) b.setAttribute("aria-current", "step");
+          b.innerHTML = `<span class="overview-num">SLIDE ${String(i + 1).padStart(2, "0")}</span><span class="overview-title">${s.dataset.title || i + 1}</span>`;
+          b.addEventListener("click", () => { overviewDialog.close(); goTo(i); });
+          overviewGrid.append(b);
+        });
+      }
+      function goTo(i) {
+        const c = Math.max(0, Math.min(slides.length - 1, i));
+        slides.forEach((s, idx) => { s.hidden = idx !== c; });
+        currentIndex = c;
+        btnPrev.disabled = c === 0; btnNext.disabled = c === slides.length - 1;
+        counterEl.textContent = `${c + 1} / ${slides.length}`;
+        progressFill.style.inlineSize = `${((c + 1) / slides.length) * 100}%`;
+        announcer.textContent = `슬라이드 ${c + 1} / ${slides.length}: ${slides[c].dataset.title || ""}`;
+        history.replaceState(null, "", `#slide-${c + 1}`);
+      }
+      btnPrev.addEventListener("click", () => goTo(currentIndex - 1));
+      btnNext.addEventListener("click", () => goTo(currentIndex + 1));
+      btnOverview.addEventListener("click", () => { renderOverview(); overviewDialog.showModal(); });
+      btnCloseOverview.addEventListener("click", () => overviewDialog.close());
+      overviewDialog.addEventListener("click", (e) => { if (e.target === overviewDialog) overviewDialog.close(); });
+      btnFullscreen.addEventListener("click", () => { !document.fullscreenElement ? document.documentElement.requestFullscreen?.() : document.exitFullscreen?.(); });
+      btnPrint.addEventListener("click", () => window.print());
+      document.addEventListener("keydown", (e) => {
+        if (overviewDialog.open) return;
+        if (["INPUT","TEXTAREA"].includes(e.target?.tagName)) return;
+        if (["ArrowRight","PageDown"].includes(e.key) || (e.key === " " && e.target?.tagName !== "BUTTON")) { e.preventDefault(); goTo(currentIndex + 1); }
+        else if (["ArrowLeft","PageUp"].includes(e.key)) { e.preventDefault(); goTo(currentIndex - 1); }
+        else if (e.key === "Home") { e.preventDefault(); goTo(0); }
+        else if (e.key === "End") { e.preventDefault(); goTo(slides.length - 1); }
+        else if (e.key.toLowerCase() === "g") { e.preventDefault(); renderOverview(); overviewDialog.showModal(); }
+        else if (e.key.toLowerCase() === "f") { e.preventDefault(); btnFullscreen.click(); }
+        else if (e.key.toLowerCase() === "p") { e.preventDefault(); window.print(); }
+      });
+      window.addEventListener("resize", fitStage);
+      fitStage();
+      const m = location.hash.match(/^#slide-(\d+)$/);
+      goTo(m ? parseInt(m[1], 10) - 1 : 0);
+    })();
+  </script>
+</body>
+</html>
