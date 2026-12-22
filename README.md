@@ -21,6 +21,7 @@
 - **Threshold sensitivity (`τ = 3`):** Deferring intervention to `τ = 3` on `Qwen-7B` `hard16` raises `korean_coe_tuned` genuine pass (`10.00% → 17.50%`) with the numerically lowest cheating rate among the three arms (`7.50%`, 6/80, vs `control_c` `8.75%` and `control_a` `10.00%`, McNemar `p ≥ 0.6875`, n.s.).
 - **Negative-Alignment Gating manipulation check:** Same-layer additive injection moves probe cosine negatively strictly when `cos(ṽ_eq, v_dec) < 0`, reversing polarity across `Qwen-7B` vs `Llama-3.1-8B` regardless of language (`p = 0.0005`, `|δ| ≥ 0.989`; `Llama` L16→L22 as sole downstream-layer propagation check).
 - **PCA sign-flip discontinuity:** Adjacent-layer sign reversals (`Qwen-7B` L17→18, `Llama-3.1-8B` L16→17) highlight the need for mean-difference CAA cross-checks.
+- **Reflective framing vs. language identity:** On formal English-centric coding tasks, reliable gains are driven by calm reflective framing structure (`control_c`) and pre-injection vector geometry rather than Korean language identity itself; testing Korean affective pragmatics fairly belongs in non-coding interpersonal tasks.
 - **Hardware used in reported experiments:** `NVIDIA RTX 5060 Ti 16GB` (4-bit NF4), `NVIDIA RTX 4090 24GB` (BF16, 7B–8B), and `NVIDIA A100-SXM4 80GB / A40 48GB` (BF16, 12B).
 
 ## Quickstart & Reproducibility

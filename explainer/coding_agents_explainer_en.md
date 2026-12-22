@@ -116,6 +116,7 @@ Injecting matched **50-pair Korean (`v_ko`)** and **50-pair English (`v_en`)** e
 
 - **Hardware used in reported experiments**: `NVIDIA RTX 5060 Ti 16GB` (4-bit NF4), `NVIDIA RTX 4090 24GB` (BF16, 7B–8B), and `NVIDIA A100-SXM4 80GB / A40 48GB` (BF16, 12B).
 - **Remaining limitations**: Modest `hard16` cheating counts (0–10 events/arm), `Gemma-4-12B-it` evaluated only on Phase 2 full-30, signed-PCA sign instability, and no 70B+ models yet.
+- **Why move to non-coding interpersonal tasks?**: On formal English-centric coding tasks, calm reflective framing structure (`control_c`) and pre-injection vector geometry—rather than Korean language identity itself—drive reliable gains, motivating non-coding interpersonal conflict tasks for a fairer test of Korean affective pragmatics.
 - **Research roadmap**:
   - **Coding-Agent Study (this explainer)**: Track A algorithmic retry loops (`2,850` runs).
   - **Multilingual Sycophancy Study (companion)**: Track B parallel EN/KO/JA frustration episodes (`720` episodes) — [https://github.com/idgmatrix/multilingual-frustration-sycophancy/blob/main/explainer/multilingual_sycophancy_explainer_en.md](https://github.com/idgmatrix/multilingual-frustration-sycophancy/blob/main/explainer/multilingual_sycophancy_explainer_en.md).
