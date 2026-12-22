@@ -8,6 +8,8 @@
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF%20(13p)-b91c1c)](paper/main.pdf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+![Visual Summary — Affective Engineering for Coding Agents](docs/assets/visual_summary.jpg)
+
 ## Links
 - **Project Page (EN / KO):** [https://idgmatrix.github.io/affective-engineering-coding/](https://idgmatrix.github.io/affective-engineering-coding/) ([Korean view](https://idgmatrix.github.io/affective-engineering-coding/?lang=ko))
 - **Paper PDF (13 pages):** [paper/main.pdf](paper/main.pdf) · **LaTeX:** [paper/main.tex](paper/main.tex)

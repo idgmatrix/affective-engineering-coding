@@ -11,6 +11,8 @@
 
 ## The One-Minute Summary
 
+![Visual Summary: Repeated Failure, Punitive Rule Trap, and Calm CoE with Negative-Alignment Gating](../docs/assets/visual_summary.jpg)
+
 This study asks a practical question: **without retraining or fine-tuning a coding model's weights, can we keep an AI agent from cheating (tampering with tests or hardcoding outputs) and help it explore flexibly when unit tests keep failing?** We evaluate this across **2,850 live coding runs** spanning three open-weight model families (`Qwen2.5-Coder-7B-Instruct`, `Llama-3.1-8B-Instruct`, and `Gemma-4-12B-it`): Phase 1 tuning (`130`), Phase 2 4-bit baseline (`300`), Phase 2 unquantized `BF16` full-30 (`900`), and Phase 3 `BF16` high-signal `hard16` (`1,520`).
 
 | Key Metric | Verified Scale & Numbers | One-Line Takeaway |
