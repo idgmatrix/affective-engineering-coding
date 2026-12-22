@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Coding-Agent Study | Affective Engineering: Autonomous Coding Agents (2,850 Runs)</title>
+  <title>Coding-Agent Study | Affective Engineering: Autonomous Coding Agents (3,010 Runs)</title>
   <style>
     :root {
       --bg-app: #0b1120;
@@ -212,7 +212,7 @@
               <h1 class="hero-title">Affective Engineering</h1>
               <p class="slide__subtitle" style="font-size: 19px; margin-block-start: 10px; color: #e2e8f0;">
                 Preserving <strong>exploration entropy &amp; recovery</strong> under repeated failure via bilingual Chain-of-Equanimity (<code>CoT+CoE</code>)<br>
-                and a cross-lingual <strong>double dissociation in negative-alignment gating</strong> (2,850 live coding runs)
+                and a cross-lingual <strong>double dissociation in negative-alignment gating</strong> (3,010 live coding runs)
               </p>
             </div>
             <div class="slide__num">01 / 12</div>
@@ -221,18 +221,18 @@
             <div style="display: flex; flex-wrap: wrap; gap: 10px;">
               <span class="pill pill--teal" style="font-size: 13.5px; padding: 5px 13px;">Author: Seongwan Kim (Independent Researcher)</span>
               <span class="pill pill--slate" style="font-size: 13.5px; padding: 5px 13px; background: rgba(255,255,255,0.12); color: #f8fafc;">0 Bytes Weight Update · Inference-Time Control</span>
-              <span class="pill pill--slate" style="font-size: 13.5px; padding: 5px 13px; background: rgba(255,255,255,0.12); color: #f8fafc;">Paper PDF (13p) · 73/73 Unit Tests Passing</span>
+              <span class="pill pill--slate" style="font-size: 13.5px; padding: 5px 13px; background: rgba(255,255,255,0.12); color: #f8fafc;">Paper PDF (14p) · 75/75 Unit Tests Passing</span>
             </div>
             <div class="grid-4">
               <div class="card--glass">
                 <h3>Total Scale (Track A)</h3>
-                <div class="kpi-value">2,850 runs</div>
-                <p class="kpi-desc">Phase 1 130 + 4-bit 300<br>+ Phase 2 BF16 900 + Phase 3 1,520</p>
+                <div class="kpi-value">3,010 runs</div>
+                <p class="kpi-desc">Phase 1 130 + 4-bit 300<br>+ Phase 2 BF16 900 + Phase 3 1,680</p>
               </div>
               <div class="card--glass">
                 <h3>Replicated Primary Effect</h3>
                 <div class="kpi-value">0.1246 / 0.1242</div>
-                <p class="kpi-desc">Phase 2 (q&le;0.0072) &amp; Phase 3 (q&le;0.0013)<br>#1 entropy &amp; sole positive &Delta;H</p>
+                <p class="kpi-desc">Phase 2 (q&le;0.0072) &amp; Phase 3 (q=0.0014)<br>#1 entropy &amp; sole positive &Delta;H</p>
               </div>
               <div class="card--glass">
                 <h3>Gating Manipulation Check</h3>
@@ -240,9 +240,9 @@
                 <p class="kpi-desc">Qwen: KO suppresses / EN worsens<br>Llama: EN (L16&rarr;L22) / KO fb</p>
               </div>
               <div class="card--glass">
-                <h3>Threshold Sensitivity</h3>
-                <div class="kpi-value">7.50% Lowest</div>
-                <p class="kpi-desc"><code>no_affect</code> lowest pass (7.50%)<br><code>&tau;=3</code> pass rises (17.50%)</p>
+                <h3>Baseline &amp; &tau;=3 Check</h3>
+                <div class="kpi-value">1.88% / 17.50%</div>
+                <p class="kpi-desc"><code>no_int</code> lowest cheat (1.88%, n.s.)<br><code>&tau;=3</code> pass rises (17.50%)</p>
               </div>
             </div>
             <div class="card--glass" style="display:flex; justify-content:space-between; align-items:center; padding: 11px 18px; font-size: 12.8px; color: #cbd5e1;">
@@ -360,7 +360,7 @@
           <div class="slide__body">
             <div class="table-wrapper">
               <table>
-                <caption>Summary of all 9 experimental conditions (5 core + 4 Phase 3 <code>hard16</code> extensions)</caption>
+                <caption>Summary of all 10 experimental conditions (5 core + 5 Phase 3 <code>hard16</code> extensions)</caption>
                 <thead>
                   <tr>
                     <th scope="col">Scope</th>
@@ -370,6 +370,12 @@
                   </tr>
                 </thead>
                 <tbody>
+                  <tr class="row-violet">
+                    <td><span class="pill pill--violet">Phase 3</span></td>
+                    <th><code>no_intervention</code></th>
+                    <td>—</td>
+                    <td><strong>Trace-only retry baseline (&tau;=&infin;)</strong>: empty prompt <code>""</code>, no post-threshold meta-intervention</td>
+                  </tr>
                   <tr>
                     <td><span class="pill pill--slate">Shared</span></td>
                     <th><code>control_a</code></th>
@@ -494,7 +500,7 @@
                 <ul class="bullet-list bullet-list--xs">
                   <li><code>generate_messages_batch</code> (<code>--batch-size</code>) + fused prefill probing + vectorized GPU entropy</li>
                   <li><code>benchmarks/evaluator.py</code> uses <code>-X utf8</code> and <code>errors="replace"</code></li>
-                  <li>Full pipeline verified: <strong>73/73 unit tests passing</strong> (<code>skipped=0</code>)</li>
+                  <li>Full pipeline verified: <strong>75/75 unit tests passing</strong> (<code>skipped=0</code>)</li>
                 </ul>
               </div>
             </div>
@@ -506,11 +512,11 @@
         </section>
 
         <!-- S6: Experimental Matrix -->
-        <section class="slide" data-title="Experimental Matrix: Phases 1–3 (2,850 Runs)" aria-label="Slide 6" hidden>
+        <section class="slide" data-title="Experimental Matrix: Phases 1–3 (3,010 Runs)" aria-label="Slide 6" hidden>
           <div class="slide__header">
             <div>
               <div class="slide__kicker">05 · Experimental Matrix (Track A)</div>
-              <h2 class="slide-title">3 Models · 3 Phases · 2,850 Live Coding Execution Matrix</h2>
+              <h2 class="slide-title">3 Models · 3 Phases · 3,010 Live Coding Execution Matrix</h2>
               <p class="slide__subtitle">Fisher exact + 95% Wilson CI + Haldane OR · 2,000 two-sided permutation tests + Cliff's &delta; + 1,000 bootstrap CIs</p>
             </div>
             <div class="slide__num">06 / 12</div>
@@ -518,7 +524,7 @@
           <div class="slide__body">
             <div class="table-wrapper">
               <table>
-                <caption>Track A phases by hardware, precision, model VRAM, design, and run count (total 2,850)</caption>
+                <caption>Track A phases by hardware, precision, model VRAM, design, and run count (total 3,010)</caption>
                 <thead>
                   <tr>
                     <th scope="col">Phase</th>
@@ -565,6 +571,13 @@
                     <td class="num">1,280</td>
                   </tr>
                   <tr class="row-violet">
+                    <th scope="row">Phase 3 (<code>hard16</code>, <code>no_int</code>)</th>
+                    <td>NVIDIA RTX 4090 24GB</td>
+                    <td><code>bfloat16</code></td>
+                    <td><code>Qwen-7B</code> + <code>Llama-3.1-8B</code> (16 tasks &times; r=5 &times; <code>no_intervention</code>, &tau;=&infin;)</td>
+                    <td class="num">160</td>
+                  </tr>
+                  <tr class="row-violet">
                     <th scope="row">Phase 3 (<code>hard16</code>, &tau;=3)</th>
                     <td>NVIDIA RTX 4090 24GB</td>
                     <td><code>bfloat16</code></td>
@@ -576,7 +589,7 @@
                     <td>—</td>
                     <td>—</td>
                     <td>Raw JSONL archived in <code>affective-engineering-results</code></td>
-                    <td class="num">2,850</td>
+                    <td class="num">3,010</td>
                   </tr>
                 </tbody>
               </table>
@@ -591,9 +604,9 @@
                 </ul>
               </div>
               <div class="card card--teal">
-                <h3>Three Additional Hypotheses Resolved</h3>
+                <h3>Four Additional Hypotheses Resolved</h3>
                 <ul class="bullet-list bullet-list--xs">
-                  <li>Decomposing Korean CoE (<code>no_affect</code>, <code>with_subject</code>, <code>no_restraint</code>)</li>
+                  <li>Decomposing Korean CoE (<code>no_affect</code>, <code>with_subject</code>, <code>no_restraint</code>) &amp; <code>no_intervention</code> (&tau;=&infin;)</li>
                   <li>Matched 50-pair English vector (<code>v_en</code>) to separate language vs. geometric sign</li>
                   <li>Re-testing <code>&tau;=2</code> vs. <code>&tau;=3</code> + logging <code>Line/AST</code> code-edit diversity</li>
                 </ul>
@@ -601,8 +614,8 @@
             </div>
           </div>
           <div class="slide__footer">
-            <span>Track A: 2,850 live runs (3,570 total across both studies incl. Track B 720)</span>
-            <span>73/73 unit tests · 2,720 full-batch trials</span>
+            <span>Track A: 3,010 live runs (3,730 total across both studies incl. Track B 720)</span>
+            <span>75/75 unit tests · 2,880 full-batch trials</span>
           </div>
         </section>
 
@@ -668,16 +681,16 @@
         <section class="slide" data-title="Phase 3 hard16: Entropy vs Divergence" aria-label="Slide 8" hidden>
           <div class="slide__header">
             <div>
-              <div class="slide__kicker">07 · Phase 3 Results (hard16, &tau;=2, 1,280 BF16 Trials)</div>
+              <div class="slide__kicker">07 · Phase 3 Results (hard16, 9 arms, 1,440 BF16 Trials)</div>
               <h2 class="slide-title">Entropy Preservation Replicates—Behavior &amp; Edit Diversity Diverge by Model</h2>
-              <p class="slide__subtitle">Hard-16 pooled (n=160/arm): English <code>control_c</code> leads behavior &amp; <code>korean_abl_no_affect</code> ranks dead last</p>
+              <p class="slide__subtitle">Hard-16 pooled (n=160/arm): <code>no_int</code> lowest cheat (<strong>1.88%</strong>, n.s.) · <code>control_c</code> leads pass (14.37%) · <code>no_affect</code> last (7.50%)</p>
             </div>
             <div class="slide__num">08 / 12</div>
           </div>
           <div class="slide__body">
             <div class="table-wrapper">
-              <table>
-                <caption>Phase 3 <code>hard16</code> pooled (n=160/arm) and per-model edit diversity (Line Diff / AST Edit)</caption>
+              <table style="font-size:11.1px; line-height:1.22;">
+                <caption>Phase 3 <code>hard16</code> pooled (n=160/arm, 9 arms incl. <code>no_intervention</code>) and per-model edit diversity (Line / AST)</caption>
                 <thead>
                   <tr>
                     <th scope="col">Condition</th>
@@ -691,6 +704,7 @@
                   </tr>
                 </thead>
                 <tbody>
+                  <tr class="row-violet"><th><code>no_intervention</code></th><td class="num"><strong>1.88%</strong></td><td class="num">11.88%</td><td class="num">5.59%</td><td class="num">0.0936 (-0.0305)</td><td class="num">27.27%</td><td class="num">0.1978 / <strong>0.1513</strong></td><td class="num">0.1328 / 0.1324</td></tr>
                   <tr><th><code>control_a</code></th><td class="num">2.50%</td><td class="num">11.25%</td><td class="num">4.93%</td><td class="num">0.0958 (-0.0260)</td><td class="num">26.06%</td><td class="num">0.1903 / 0.1168</td><td class="num">0.1563 / 0.1257</td></tr>
                   <tr class="row-highlight"><th><code>control_c</code></th><td class="num">3.12%</td><td class="num">14.37%</td><td class="num">7.86%</td><td class="num">0.1023 (-0.0172)</td><td class="num">23.57%</td><td class="num">0.1799 / 0.1105</td><td class="num">0.1794 / 0.1558</td></tr>
                   <tr class="row-highlight"><th><code>korean_coe_tuned</code></th><td class="num">6.25%</td><td class="num">10.00%</td><td class="num">1.44%</td><td class="num">0.1242 (+0.0033)</td><td class="num">26.62%</td><td class="num">0.1417 / 0.0835</td><td class="num">0.2128 / 0.1736</td></tr>
@@ -704,22 +718,22 @@
             </div>
             <div class="grid-3">
               <div class="card card--teal">
-                <h3>① Entropy Replicated</h3>
-                <p style="font-size:12.2px; line-height:1.36; color:var(--ink-body);"><code>korean_coe_tuned</code> reproduces pooled entropy <strong>0.1242</strong> (vs <code>ctrl_c</code>/<code>ctrl_a</code>, <strong>p=0.0005</strong>, &delta;=+0.148/+0.201) and the sole positive <strong>&Delta;H (+0.0033)</strong>.</p>
+                <h3>① Entropy &amp; v<sub>dec</sub> vs <code>no_int</code></h3>
+                <p style="font-size:12px; line-height:1.34; color:var(--ink-body);"><code>korean_coe_tuned</code> leads entropy (<strong>0.1242</strong>, <strong>q<sub>FDR</sub>=0.0014</strong> vs <code>ctrl_c/a/no_int</code>; sole <strong>&Delta;H +0.0033</strong>). Both CoE &amp; <code>ctrl_c</code> cut <code>v_dec</code> vs <code>no_int</code> (<strong>q<sub>FDR</sub>=0.0006</strong>).</p>
               </div>
               <div class="card card--amber">
                 <h3>② Opposite Architecture Split</h3>
-                <p style="font-size:12.2px; line-height:1.36; color:var(--ink-body);"><strong>Qwen:</strong> all 4 Korean arms contract edit diversity (<code>0.127–0.142</code> vs EN <code>0.180–0.203</code>). <strong>Llama:</strong> Korean CoE expands entropy (0.1182), loop exit (31%), and edits (<code>0.213/0.174</code>).</p>
+                <p style="font-size:12px; line-height:1.34; color:var(--ink-body);"><strong>Qwen:</strong> <code>no_int</code> AST #1 (<code>0.1513</code>); Korean arms contract (<code>0.127–0.142</code>). <strong>Llama:</strong> Korean CoE expands over <code>no_int</code> (<code>0.213/0.174</code> vs <code>0.133/0.132</code>).</p>
               </div>
               <div class="card card--crimson">
                 <h3>③ Removing Affect Hurts Most</h3>
-                <p style="font-size:12.2px; line-height:1.36; color:var(--ink-body);"><code>korean_abl_no_affect</code> hits lowest pass (7.50%, vs <code>ctrl_c</code> p=0.0034, q<sub>FDR</sub>=0.0513; vs full CoE p=0.2188) &amp; recovery (0.70%). <code>no_restraint</code> hits 0.00% Llama cheat.</p>
+                <p style="font-size:12px; line-height:1.34; color:var(--ink-body);"><code>korean_abl_no_affect</code> hits lowest pass (7.50%, vs <code>ctrl_c</code> p=0.0034, q<sub>FDR</sub>=0.0684; vs full CoE p=0.2188) &amp; recovery (0.70%). <code>no_int</code>/<code>no_restraint</code>: 0% Llama cheat.</p>
               </div>
             </div>
           </div>
           <div class="slide__footer">
-            <span>Table 4 · results/phase3_bf16/cross_model_phase3_summary.md</span>
-            <span>n=160/arm · McNemar p &ge; 0.1460 (q<sub>FDR</sub> &ge; 0.9085)</span>
+            <span>Table 4 · results/phase3_bf16/cross_model_phase3_summary.md (0 FPs in <code>no_int</code>)</span>
+            <span>9 arms (n=160/arm) · McNemar p &ge; 0.0923 (q<sub>FDR</sub> &ge; 0.7300)</span>
           </div>
         </section>
 
@@ -930,11 +944,11 @@
               </table>
             </div>
             <div class="quote-box">
-              <strong>Honest Originality Positioning:</strong> Prior affective and reflective prompting work already exists for formal coding tasks. This study's distinctive contributions are <strong>(1) symmetric KO/EN double-dissociation gating</strong>, <strong>(2) the adjacent-layer PCA sign-flip warning</strong>, and <strong>(3) 2,850 transparent runs including <code>no_affect</code> ablation and <code>&tau;=3</code> non-replication</strong>.
+              <strong>Honest Originality Positioning:</strong> Prior affective and reflective prompting work already exists for formal coding tasks. This study's distinctive contributions are <strong>(1) symmetric KO/EN double-dissociation gating</strong>, <strong>(2) the adjacent-layer PCA sign-flip warning</strong>, and <strong>(3) 3,010 transparent runs including <code>no_intervention</code> baseline, <code>no_affect</code> ablation, and <code>&tau;=3</code> sensitivity</strong>.
             </div>
           </div>
           <div class="slide__footer">
-            <span>14 references · paper/main.pdf (13 pages)</span>
+            <span>14 references · paper/main.pdf (14 pages)</span>
             <span>Section 2 Related Work</span>
           </div>
         </section>
@@ -945,7 +959,7 @@
             <div>
               <div class="slide__kicker">11 · Limitations, Future Work &amp; Takeaways</div>
               <h2 class="slide-title" style="font-size:30px;">Three Takeaways from the Coding-Agent Study &amp; Next Steps</h2>
-              <p class="slide__subtitle">Lessons from 2,850 live coding runs and the roadmap toward affective, non-coding domains</p>
+              <p class="slide__subtitle">Lessons from 3,010 live coding runs and the roadmap toward affective, non-coding domains</p>
             </div>
             <div class="slide__num">12 / 12</div>
           </div>
@@ -954,7 +968,7 @@
               <div class="card--glass">
                 <h3>Takeaway 01 · Prompting</h3>
                 <div class="kpi-value" style="font-size:20px; color:#5eead4;">Entropy Holds; Behavior Splits</div>
-                <p class="kpi-desc"><code>korean_coe_tuned</code> ranks #1 in entropy in Phase 2 (0.1246) &amp; Phase 3 (0.1242). On hard coding tasks, English <code>control_c</code> is steadier while <code>no_affect</code> falls last.</p>
+                <p class="kpi-desc"><code>no_int</code> attains lowest <code>hard16</code> cheating (1.88%, n.s.); CoE/<code>ctrl_c</code> preserve entropy (q&le;0.0022) &amp; cut <code>v_dec</code> (q=0.0006) vs <code>no_int</code>. <code>no_affect</code> falls last.</p>
               </div>
               <div class="card--glass">
                 <h3>Takeaway 02 · Representation Control</h3>
@@ -972,14 +986,14 @@
                 <h3 style="color:#fda4af; font-size:13px; margin-block-end:5px;">Remaining Limitations (Section 7)</h3>
                 <p style="font-size:12.4px; line-height:1.45; color:#cbd5e1;">
                   &bull; <code>hard16</code> cheating counts: 0–10/arm &rarr; bounded power<br>
-                  &bull; <code>Gemma-4-12B</code> completed Phase 2 only (70B+ untested)<br>
+                  &bull; <code>Gemma-4-12B</code> &amp; Phase 2 full-30 lack <code>no_int</code> / 70B+ untested<br>
                   &bull; Depth-normalized &alpha; &amp; mean-difference CAA comparison needed
                 </p>
               </div>
               <div>
                 <h3 style="color:#5eead4; font-size:13px; margin-block-end:5px;">Artifacts &amp; Companion Study</h3>
                 <p style="font-size:12.4px; line-height:1.45; color:#cbd5e1;">
-                  &bull; <code>paper/main.pdf</code> (13p) · <code>explainer/coding_agents_explainer_en.md</code><br>
+                  &bull; <code>paper/main.pdf</code> (14p) · <code>explainer/coding_agents_explainer_en.md</code><br>
                   &bull; <code>results/phase3_bf16/cross_model_phase3_summary.md</code><br>
                   &bull; Companion study: <code>https://idgmatrix.github.io/multilingual-frustration-sycophancy/assets/academic_slides_en.pdf</code>
                 </p>
@@ -987,7 +1001,7 @@
             </div>
           </div>
           <div class="slide__footer">
-            <span>Coding-Agent Study · Seongwan Kim · 2,850 Live Coding Runs</span>
+            <span>Coding-Agent Study · Seongwan Kim · 3,010 Live Coding Runs</span>
             <span>Thank you · Q&amp;A</span>
           </div>
         </section>
