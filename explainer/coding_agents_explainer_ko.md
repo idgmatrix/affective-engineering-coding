@@ -14,7 +14,7 @@
 
 | 핵심 지표 | 실험 규모 및 핵심 수치 | 한 줄 해석 |
 | :--- | :--- | :--- |
-| **총 실증 규모** | **2,850회** 코딩 실행 (3개 모델 × Phase 1·2·3), 단위 테스트 **73/73** 통과 | 단일 스모크 테스트가 아닌 다단계 교차 실증 |
+| **총 실증 규모** | **2,850회** 코딩 실행 (3개 모델 × Phase 1·2·3), 단위 테스트 **75/75** 통과 | 단일 스모크 테스트가 아닌 다단계 교차 실증 |
 | **일관되게 재현된 프롬프트 효과** | `korean_coe_tuned` 개입 후 토큰 엔트로피 **Phase 2 `0.1246`** ($q_{\text{FDR}} \le 0.0072$) · **Phase 3 `hard16` `0.1242`** ($q_{\text{FDR}} \le 0.0013$, 유일한 양의 $\Delta H=+0.0033$); Phase 2 치팅 최저(**`2.22%`**, 4/180, 비유의) | **사고 유연성(엔트로피) 보존**은 두 단계 모두에서 견고하게 재현 |
 | **고난도 코딩의 솔직한 분기** | Phase 3 `hard16` 통합 통과/회복은 영문 매칭 `control_c` 우위(`14.37%`/`7.86%`), 치팅 `korean_coe_tuned` `6.25%` vs `control_c` `3.12%` / `control_a` `2.50%` (McNemar $p \ge 0.1460$); `Line/AST` `Qwen` 수축 vs `Llama` 확장 | 형식적 코딩의 행동 성과는 **모델 아키텍처에 따라 반대 방향으로 갈림** |
 | **정서 어휘 제거(`korean_abl_no_affect`)** | 양 모델 최저 통과율(`Qwen` `8.75%`, `Llama` `6.25%`, 통합 `7.50%`; `control_c` 대비 McNemar $p=0.0034, q_{\text{FDR}}=0.0513$; 전체 CoE 대비 비유의)·최저 회복률(`0.70%`) | 정서 완충을 빼고 딱딱하게 지시하면 **방향성 있는 통과율 저하** 관찰 |
@@ -113,7 +113,7 @@ Phase 3에서 동일 모델 안에 **50쌍 한국어 벡터(`v_ko`)**와 **50쌍
 
 ## 6장. 한계와 연구 확장 로드맵
 
-1. **남은 한계**: `hard16`에서도 조건당 치팅 건수는 0~10건으로 검정력이 제한적이며, `Gemma-4-12B-it`은 Phase 2만 수행했습니다. 70B+ 대형 모델과 깊이 정규화 $\alpha$, signed-PCA 대비 CAA 비교가 후속 과제입니다.
+1. **남은 한계**: `hard16`에서도 조건당 치팅 건수는 0~10건으로 검정력이 제한적이며, `Gemma-4-12B-it`은 Phase 2만 수행했습니다. 70B+ 대형 모델, 깊이 정규화 $\alpha$, signed-PCA 대비 CAA 비교, 그리고 본문 표에 포함되지 않은 무개입(`τ = ∞`) 기준선 대비 절대 이득 검증(실행기에 `no_intervention` 조건 구현 완료, 추후 `hard16` 보충 예정)이 후속 과제입니다.
 2. **왜 비코딩·대인 갈등 후속 연구로 나아가는가?**: 코딩처럼 강하게 수학적·형식적인 과업에서는 반성적 구조 자체(`control_c`)만으로도 충분한 기준선이 됩니다. 한국어의 섬세한 정서 표현이 본래 강점을 발휘하는 **비코딩·대인 갈등 조율 과업(2×2 언어 매트릭스)**을 후속 연구에서 다룰 예정입니다.
    - **코딩 에이전트 연구 (본 해설서)**: Track A 코딩 에이전트 (`2,850`회)
    - **다국어 좌절 아첨 연구 (동반 연구)**: Track B 다국어 좌절 아첨 (`720`회) — [https://github.com/idgmatrix/multilingual-frustration-sycophancy/blob/main/explainer/multilingual_sycophancy_explainer_ko.md](https://github.com/idgmatrix/multilingual-frustration-sycophancy/blob/main/explainer/multilingual_sycophancy_explainer_ko.md)

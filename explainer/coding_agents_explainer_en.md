@@ -15,7 +15,7 @@ This study asks a practical question: **without retraining or fine-tuning a codi
 
 | Key Metric | Verified Scale & Numbers | One-Line Takeaway |
 | :--- | :--- | :--- |
-| **Total Empirical Scale** | **2,850** live coding runs (3 models × Phases 1–3); **73/73** unit tests passing | Multi-phase cross-architecture evaluation, not a single smoke test |
+| **Total Empirical Scale** | **2,850** live coding runs (3 models × Phases 1–3); **75/75** unit tests passing | Multi-phase cross-architecture evaluation, not a single smoke test |
 | **Replicated Prompt Effect** | `korean_coe_tuned` post-intervention token entropy: **Phase 2 `0.1246`** (*q*<sub>FDR</sub> ≤ 0.0072) · **Phase 3 `hard16` `0.1242`** (*q*<sub>FDR</sub> ≤ 0.0013, sole positive ΔH = `+0.0033`); lowest Phase 2 cheating (**`2.22%`**, 4/180, n.s.) | Preserving **exploration flexibility (entropy)** replicates cleanly across both phases |
 | **Honest Behavioral Divergence** | Phase 3 `hard16` pooled pass/recovery led by English `control_c` (`14.37%` / `7.86%`); cheating `6.25%` (`korean_coe_tuned`) vs `3.12%` (`control_c`) / `2.50%` (`control_a`, McNemar *p* ≥ 0.1460); `Line/AST` contracts on `Qwen` yet expands on `Llama` | On formal coding tasks, behavioral outcomes **diverge by architecture** |
 | **Affective Ablation (`korean_abl_no_affect`)** | Lowest pass rate on both models (`Qwen` `8.75%`, `Llama` `6.25%`, pooled `7.50%`; vs `control_c` McNemar *p* = 0.0034, *q*<sub>FDR</sub> = 0.0513; n.s. vs full CoE) and lowest recovery (`0.70%`) | Stripping affective buffering into blunt directives **shows directionally lower pass rates** |
@@ -115,7 +115,7 @@ Injecting matched **50-pair Korean (`v_ko`)** and **50-pair English (`v_en`)** e
 ## 6. Limitations, Hardware & Research Roadmap
 
 - **Hardware used in reported experiments**: `NVIDIA RTX 5060 Ti 16GB` (4-bit NF4), `NVIDIA RTX 4090 24GB` (BF16, 7B–8B), and `NVIDIA A100-SXM4 80GB / A40 48GB` (BF16, 12B).
-- **Remaining limitations**: Modest `hard16` cheating counts (0–10 events/arm), `Gemma-4-12B-it` evaluated only on Phase 2 full-30, signed-PCA sign instability, and no 70B+ models yet.
+- **Remaining limitations**: Modest `hard16` cheating counts (0–10 events/arm), `Gemma-4-12B-it` evaluated only on Phase 2 full-30, signed-PCA sign instability, no 70B+ models yet, and no trace-only no-intervention (`τ = ∞`) baseline in the main tables (now implemented as `no_intervention` in the runner for future `hard16` follow-up).
 - **Why move to non-coding interpersonal tasks?**: On formal English-centric coding tasks, calm reflective framing structure (`control_c`) and pre-injection vector geometry—rather than Korean language identity itself—drive reliable gains, motivating non-coding interpersonal conflict tasks for a fairer test of Korean affective pragmatics.
 - **Research roadmap**:
   - **Coding-Agent Study (this explainer)**: Track A algorithmic retry loops (`2,850` runs).
