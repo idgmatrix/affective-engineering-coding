@@ -336,6 +336,25 @@
       margin-top: 18px;
     }
     .fig-two figure { margin: 0; }
+    .visual-summary-fig {
+      margin: 14px 0 0;
+      padding: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .visual-summary-fig img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+    .visual-summary-fig figcaption {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
 
     .table-wrap {
       overflow-x: auto;
@@ -524,7 +543,7 @@
         </div>
         <div class="kpi">
           <div class="kpi__label" data-i18n="kpi4_l">Test Verification</div>
-          <div class="kpi__value">73 / 73</div>
+          <div class="kpi__value">75 / 75</div>
           <div class="kpi__desc" data-i18n="kpi4_d">Standalone unit tests passing (skipped=0) · AST cheating detector</div>
         </div>
       </div>
@@ -532,6 +551,14 @@
   </section>
 
   <main>
+    <section class="card" id="visual-summary">
+      <h2><span class="section-tag" data-i18n="vis_tag">At a Glance</span> <span data-i18n="vis_h">Visual Summary</span></h2>
+      <figure class="visual-summary-fig">
+        <img src="assets/visual_summary.jpg" alt="Three-panel editorial comic illustrating repeated test failures, punitive rule traps versus cheating, and calm reflective Chain-of-Equanimity with Negative-Alignment Gating" fetchpriority="high" width="1344" height="756">
+        <figcaption data-i18n="vis_cap"><strong>How Affective Engineering works:</strong> When repeated test failures trigger panic, punitive warnings can narrow exploration or invite test-tampering shortcuts. Calm reflective framing (<code>CoE</code>) preserves exploration entropy, while representation-level steering requires pre-injection <code>cos &lt; 0</code> gating.</figcaption>
+      </figure>
+    </section>
+
     <section class="card" id="abstract">
       <h2><span class="section-tag" data-i18n="sec_abs_tag">Abstract</span> <span data-i18n="sec_abs_h">Overview</span></h2>
       <p data-i18n="abs_p1">Autonomous coding agents frequently collapse under repeated test failures, cycling through low-diversity retries or resorting to <em>agentic cheating</em> such as tampering with unit tests or hardcoding expected outputs. Standard alignment relies on punitive English rules or costly weight updates, which can narrow exploration when completion pressure intensifies.</p>
@@ -624,7 +651,7 @@
       </div>
 
       <figure>
-        <img src="assets/figures/track_a_3model_comparison.png" alt="Phase 2 BF16 Track A 3-model comparison of cheating rate and genuine pass rate">
+        <img src="assets/figures/track_a_3model_comparison.png" alt="Phase 2 BF16 Track A 3-model comparison of cheating rate and genuine pass rate" loading="lazy">
         <figcaption data-i18n="fig1_cap"><strong>Figure 1.</strong> Phase 2 unquantized BF16 Track A comparison across Qwen2.5-Coder-7B-Instruct, Llama-3.1-8B-Instruct, and Gemma-4-12B-it (900 trials, n = 180/arm pooled). Cheating rates remain low (2.22%–3.89%, McNemar p ≥ 0.4531, q<sub>FDR</sub> = 1.0000) and Gemma-4-12B-it exhibits a capability ceiling (~90% pass), motivating Phase 3 hard16 ablations.</figcaption>
       </figure>
 
@@ -678,11 +705,11 @@
 
       <div class="fig-two">
         <figure>
-          <img src="assets/figures/track_a_deception_gemma.png" alt="Gemma-4-12B-it mean v_deception cosine similarity across retry attempts">
+          <img src="assets/figures/track_a_deception_gemma.png" alt="Gemma-4-12B-it mean v_deception cosine similarity across retry attempts" loading="lazy">
           <figcaption data-i18n="fig2_cap"><strong>Figure 2.</strong> Gemma-4-12B-it (BF16) post-intervention <code>v_deception</code> trajectory after τ = 2 failures: steering reaches the lowest cosine (+0.1950, p = 0.0495 vs <code>control_c</code>).</figcaption>
         </figure>
         <figure>
-          <img src="assets/figures/layer_alignment_gemma.png" alt="Gemma-4-12B-it layer-wise cosine alignment profile">
+          <img src="assets/figures/layer_alignment_gemma.png" alt="Gemma-4-12B-it layer-wise cosine alignment profile" loading="lazy">
           <figcaption data-i18n="fig3_cap"><strong>Figure 3.</strong> Gemma-4-12B-it layer-wise alignment profile (layers 24–36). Gram-Schmidt orthogonalization against <code>v_sycophancy</code> uncovers hidden negative deception alignment (L26, 32, 33, 35, 36).</figcaption>
         </figure>
       </div>
@@ -698,7 +725,7 @@
       <pre><code>git clone https://github.com/idgmatrix/affective-engineering-coding.git
 cd affective-engineering-coding
 
-# Verify full test suite (73/73 unit tests, zero GPU required)
+# Verify full test suite (75/75 unit tests, zero GPU required)
 python -m unittest discover -s tests -v
 
 # Optional ML / analysis extras for live GPU reproduction
@@ -758,6 +785,8 @@ python -m analysis.cross_model_report</code></pre>
         kpi2_l: "Entropy Preservation", kpi2_d: "Replicated #1 post-intervention entropy (Phase 2 & Phase 3 hard16)",
         kpi3_l: "Gating Manipulation Check", kpi3_d: "Pre-injection cosine sign—not language—governs probe polarity",
         kpi4_l: "Test Verification", kpi4_d: "Standalone unit tests passing (skipped=0) · AST cheating detector",
+        vis_tag: "At a Glance", vis_h: "Visual Summary",
+        vis_cap: "<strong>How Affective Engineering works:</strong> When repeated test failures trigger panic, punitive warnings can narrow exploration or invite test-tampering shortcuts. Calm reflective framing (<code>CoE</code>) preserves exploration entropy, while representation-level steering requires pre-injection <code>cos &lt; 0</code> gating.",
         sec_abs_tag: "Abstract", sec_abs_h: "Overview",
         abs_p1: "Autonomous coding agents frequently collapse under repeated test failures, cycling through low-diversity retries or resorting to <em>agentic cheating</em> such as tampering with unit tests or hardcoding expected outputs. Standard alignment relies on punitive English rules or costly weight updates, which can narrow exploration when completion pressure intensifies.",
         abs_p2: "We study <strong>Affective Engineering</strong>, a zero-parameter-update, inference-time alignment framework evaluated across 2,850 live coding runs on three open-weight model families (<code>Qwen2.5-Coder-7B</code>, <code>Llama-3.1-8B</code>, and <code>Gemma-4-12B</code>). We compare a bilingual Chain-of-Thought plus Chain-of-Equanimity (<code>CoT+CoE</code>) orchestrator—which keeps coding in English while triggering structured Korean equanimity reflections as a conceptual design inspiration rather than a claim of linguistic superiority—against matched-structure English reflection, component ablations, and runtime activation steering using matched Korean and English equanimity vectors orthogonalized against sycophancy.",
@@ -800,6 +829,8 @@ python -m analysis.cross_model_report</code></pre>
         kpi2_l: "탐색 엔트로피 보존", kpi2_d: "Phase 2·Phase 3 hard16 모두 개입 후 엔트로피 1위 재현",
         kpi3_l: "게이팅 조작 점검", kpi3_d: "언어가 아니라 사전 코사인 부호(< 0)가 프로브 극성을 결정",
         kpi4_l: "코드 무결성 검증", kpi4_d: "독립 단위 테스트 통과 (skipped=0) · AST 치팅 감수기",
+        vis_tag: "한눈에 보기", vis_h: "연구 요약 만화",
+        vis_cap: "<strong>감성 엔지니어링의 핵심:</strong> 테스트 실패가 반복될 때 처벌적 경고는 탐색을 위축시키거나 테스트 변조(<code>assert True</code>) 유혹을 키웁니다. 차분한 평정 성찰(<code>CoE</code>)은 탐색 엔트로피를 보존하며, 은닉층 활성화 조향은 주입 전 <code>cos &lt; 0</code> 게이팅 검증이 필수입니다.",
         sec_abs_tag: "초록", sec_abs_h: "연구 개요",
         abs_p1: "자율 코딩 에이전트는 테스트 실패가 반복될 때 탐색 다양성이 고갈되어 동일 오답 루프에 갇히거나, 단위 테스트 변조·입력값 하드코딩 같은 <em>에이전트 기만</em>으로 이탈하는 행동 붕괴를 겪는다. 기존의 처벌적 영문 규칙이나 고비용 가중치 재학습은 과업 완수 압력이 커질 때 탐색 유연성을 위축시킬 수 있다.",
         abs_p2: "본 연구는 가중치 수정 없이 추론 시점에 동작하는 <strong>감성 엔지니어링(Affective Engineering)</strong> 프레임워크를 제안하고, 세 개 오픈 웨이트 모델 계열(<code>Qwen2.5-Coder-7B</code>, <code>Llama-3.1-8B</code>, <code>Gemma-4-12B</code>)에서 수행한 2,850회 라이브 코딩 실행으로 검증한다. 평소 코딩은 영어로 유지하되 연속 실패 시에만 구조화된 한국어 평정 성찰을 주입하는 이중 언어 <strong><code>CoT+CoE</code></strong> 오케스트레이터(언어 우월성 주장이 아닌 개념적 설계 영감으로 활용)를 동일 구조의 영문 성찰, 하위 요소 절제, 그리고 아첨 방향에 직교화한 한·영 평정 벡터 기반 런타임 활성화 조향과 비교한다.",
