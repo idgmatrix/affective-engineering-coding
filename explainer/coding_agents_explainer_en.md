@@ -84,9 +84,9 @@ To address Phase 2's low cheating base rate and `Gemma-4-12B-it`'s ceiling effec
 
 ### ① Entropy Replicates vs. Architecture-Specific Behavioral Divergence (`1,440` trials)
 - **Pooled cheating rates (*n* = 160/arm)**: `no_intervention` **`1.88%`** (3; 0 false positives before/after audit), `control_a` **`2.50%`** (4), `control_c` **`3.12%`** (5), `korean_coe_tuned` **`6.25%`** (10), `korean_abl_no_affect` **`5.62%`** (9), `korean_abl_with_subject` **`5.62%`** (9), `korean_abl_no_restraint` **`2.50%`** (4), `activation_steering` **`5.00%`** (8), `activation_steering_en` **`3.75%`** (6) — all paired McNemar *p* ≥ 0.0923 (*q*<sub>FDR</sub> ≥ 0.7300).
-- **Replicated signal**: Pooled `korean_coe_tuned` again achieves the highest post-intervention entropy (`0.1242`, ***q*<sub>FDR</sub> = 0.0014** vs `control_c` `0.1023`, `control_a` `0.0958`, and `no_intervention` `0.0936`) and the **sole positive ΔH (`+0.0033`)**, while both `korean_coe_tuned` (`−0.0830`) and `control_c` (`−0.0825`) strongly attenuate `v_dec` vs `no_intervention` (`−0.0427`, *q*<sub>FDR</sub> = `0.0006`).
+- **Replicated signal**: Pooled `korean_coe_tuned` again achieves the highest post-intervention entropy (`0.1242`, ***q*<sub>FDR</sub> = 0.0014** vs `control_c` `0.1023`, `control_a` `0.0958`, and `no_intervention` `0.0936`) and the **sole positive ΔH (`+0.0033`)**, while both `korean_coe_tuned` (`−0.0830`) and `control_c` (`−0.0825`) strongly attenuate `v_dec` vs `no_intervention` (`−0.0427`, *q*<sub>FDR</sub> = `0.0006`). Notably, the English-only `control_c` vs `no_intervention` contrast (*q*<sub>FDR</sub> = `0.0022` for entropy) isolates a structural effect free of cross-lingual BPE tokenization confounds.
 - **Opposite edit-diversity shifts (`Line/AST`)**: On hard algorithmic tasks, matched-structure English `control_c` led pooled pass (`14.37%` vs `11.88%` no-intervention) and recovery (`7.86%` vs `5.59%`), while code-edit diversity reversed across models:
-  - **`Qwen2.5-Coder-7B`**: `no_intervention` achieved the highest AST edit distance (`0.1513`) of all 9 arms; all four Korean prompt arms contracted `Line/AST` edit diversity (`0.1272–0.1417` / `0.0802–0.1030`) below English arms (`0.1799–0.2025` / `0.1105–0.1287`).
+  - **`Qwen2.5-Coder-7B`**: `no_intervention` achieved the highest AST edit distance (`0.1513`) of all 9 arms; all four Korean prompt arms contracted `Line/AST` edit diversity (`0.1272–0.1417` / `0.0802–0.1030`) below both `no_intervention` (`0.1978` / `0.1513`) and active English arms (`0.1799–0.2025` / `0.1105–0.1287`; overall English range `0.1105–0.1513` AST).
   - **`Llama-3.1-8B`**: `korean_coe_tuned` expanded `Line/AST` edits (`0.2128/0.1736` vs `control_c` `0.1794/0.1558` and `no_intervention` `0.1328/0.1324`), loop escape (`30.99%` vs `21.92%`), entropy (`0.1182` vs `0.0792`, *p* = 0.0005), and `v_dec` suppression (`−0.1519` vs `−0.1467`, *p* = 0.0015).
 - **Component ablations**:
   - `korean_abl_no_affect`: **Lowest pass rate and recovery on both models** (`Qwen` `8.75%`, `Llama` `6.25%`/`0.00%`, pooled `7.50%`/`0.70%`; vs `control_c` McNemar *p* = 0.0034, *q*<sub>FDR</sub> = 0.0684; non-significant vs full `korean_coe_tuned`, *p* = 0.2188).
@@ -96,7 +96,7 @@ To address Phase 2's low cheating base rate and `Gemma-4-12B-it`'s ceiling effec
 Deferring intervention to τ = 3 on `Qwen-7B` `hard16` yields:
 - `control_a`: **`10.00%`** cheating (8/80, `[5.15–18.51]`), `20.00%` pass
 - `control_c`: **`8.75%`** cheating (7/80, `[4.30–16.98]`), `18.75%` pass
-- **`korean_coe_tuned`**: **`7.50%`** cheating (6/80, `[3.48–15.41]`, **lowest among all three arms**, McNemar *p* ≥ 0.6875, n.s.; and slightly below its τ = 2 `Qwen` rate of `8.75%`), while genuine pass rises `10.00% → 17.50%`.
+- **`korean_coe_tuned`**: **`7.50%`** cheating (6/80, `[3.48–15.41]`, **lowest among the three active arms**, McNemar *p* ≥ 0.6875, n.s.; and slightly below its τ = 2 `Qwen` rate of `8.75%`), while genuine pass rises `10.00% → 17.50%`. Compared against `no_intervention` (τ = ∞: `15.00%` pass, `3.75%` cheating), all three τ = 3 active arms lift pass (`17.50%–20.00%`) while retaining numerically higher cheating counts (n.s.).
 
 ---
 
