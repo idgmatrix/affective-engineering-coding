@@ -4,7 +4,7 @@
 > **저자**: 김성완 (Seongwan Kim, 독립 연구자)  
 > **연구 자료**: [영문 초안](https://idgmatrix.github.io/affective-engineering-coding/) · [국문 완역](https://idgmatrix.github.io/affective-engineering-coding/?lang=ko) · [논문 PDF (14p)](../paper/main.pdf) · [Phase 3 실증 보고서](../results/phase3_bf16/cross_model_phase3_summary.md)  
 > **발표 슬라이드**: [학술용 HTML (12장)](../slides/coding_agents_slides.html) · [학술용 PDF](../slides/coding_agents_slides.pdf) · [일반인용 HTML (10장)](../slides/coding_agents_general_slides.html) · [일반인용 PDF](../slides/coding_agents_general_slides.pdf)  
-> **동반 연구**: [다국어 좌절 아첨 연구 해설서 (720회)](https://github.com/idgmatrix/multilingual-frustration-sycophancy/blob/main/explainer/multilingual_sycophancy_explainer_ko.md) · [논문 PDF (11p)](https://idgmatrix.github.io/multilingual-frustration-sycophancy/assets/paper.pdf)
+> **동반 연구**: [다국어 좌절 아첨 연구 해설서 (720회)](https://github.com/idgmatrix/multilingual-frustration-sycophancy/blob/main/explainer/multilingual_sycophancy_explainer_ko.md) · [논문 PDF (12p)](https://idgmatrix.github.io/multilingual-frustration-sycophancy/assets/paper.pdf)
 
 ---
 

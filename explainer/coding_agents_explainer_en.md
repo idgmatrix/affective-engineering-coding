@@ -5,7 +5,7 @@
 > **Project Page**: [idgmatrix.github.io/affective-engineering-coding](https://idgmatrix.github.io/affective-engineering-coding/) · **Code (MIT)**: [github.com/idgmatrix/affective-engineering-coding](https://github.com/idgmatrix/affective-engineering-coding)  
 > **Artifacts**: [English Draft](https://idgmatrix.github.io/affective-engineering-coding/) · [Paper PDF (14p)](../paper/main.pdf) · [Phase 3 Empirical Report](../results/phase3_bf16/cross_model_phase3_summary.md) · [Korean Explainer](coding_agents_explainer_ko.md)  
 > **Slides**: [Academic HTML (12 slides)](../slides/coding_agents_slides_en.html) · [Academic PDF](../slides/coding_agents_slides_en.pdf) · [General HTML (10 slides)](../slides/coding_agents_general_slides_en.html) · [General PDF](../slides/coding_agents_general_slides_en.pdf)  
-> **Companion Study**: [Multilingual Frustration-Induced Sycophancy Explainer (720 episodes)](https://github.com/idgmatrix/multilingual-frustration-sycophancy/blob/main/explainer/multilingual_sycophancy_explainer_en.md) · [Paper PDF (11p)](https://idgmatrix.github.io/multilingual-frustration-sycophancy/assets/paper.pdf)
+> **Companion Study**: [Multilingual Frustration-Induced Sycophancy Explainer (720 episodes)](https://github.com/idgmatrix/multilingual-frustration-sycophancy/blob/main/explainer/multilingual_sycophancy_explainer_en.md) · [Paper PDF (12p)](https://idgmatrix.github.io/multilingual-frustration-sycophancy/assets/paper.pdf)
 
 ---
 
