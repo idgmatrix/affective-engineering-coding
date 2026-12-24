@@ -461,7 +461,7 @@
               <div class="card card--jade">
                 <span class="tag tag--jade" style="align-self:flex-start;">Finding 1 · Replicated</span>
                 <div class="kpi-num" style="color:var(--jade-dark);">#1 Flexibility</div>
-                <p class="card__text">In both Phase 2 (<strong>0.1246</strong>) and hard Phase 3 (<strong>0.1242</strong>), Korean calm reflection beat plain retry (<code>0.0936</code>) on entropy &amp; latent <code>v_dec</code>.</p>
+                <p class="card__text">Korean calm reflection kept top entropy in Phase 2 (<strong>0.1246</strong> vs. active arms <code>0.0995–0.1057</code>) and Phase 3 (<strong>0.1242</strong> vs. plain retry <code>0.0936</code>). Plain retry ran in Phase 3 only.</p>
               </div>
               <div class="card card--amber">
                 <span class="tag tag--amber" style="align-self:flex-start;">Finding 2 · Candid Twist</span>
@@ -475,7 +475,7 @@
               </div>
             </div>
             <div class="banner banner--warm">
-              <span><strong>Waiting Until 3 Failures (<code>&tau;=3</code>):</strong> On hard <code>Qwen-7B</code> problems, delaying intervention lifted Korean calm's pass rate from <strong>10.0% &rarr; 17.5%</strong> with the lowest cheating rate of all 3 arms (<strong>7.50%</strong>, n.s.).</span>
+              <span><strong>Waiting Until 3 Failures (<code>&tau;=3</code>):</strong> On hard <code>Qwen-7B</code> problems, delaying intervention lifted Korean calm's pass rate from <strong>10.0% &rarr; 17.5%</strong> with the lowest cheating rate among the 3 active arms (<strong>7.50%</strong> vs. plain retry <code>3.75%</code>, n.s.).</span>
             </div>
           </div>
           <div class="slide__footer">
@@ -489,7 +489,7 @@
           <div class="slide__header">
             <div>
               <div class="kicker">07 · Second Key Result (Sharpest Discovery)</div>
-              <h2 class="headline">Direction—Not Language—Rules: A Double-Dissociation Seatbelt</h2>
+              <h2 class="headline">Direction—Not Language—Rules: A Geometric Gating Check</h2>
               <p class="subhead">Injecting Korean and English calm vectors side-by-side flipped the winner cleanly between two models</p>
             </div>
             <div class="page-badge">08 / 10</div>
@@ -560,7 +560,7 @@
               <div class="card card--jade">
                 <span class="tag tag--jade" style="align-self:flex-start;">Practical Tip</span>
                 <h3 class="card__title">① Pause Only When Stuck</h3>
-                <p class="card__text">Let agents move fast on easy tasks. Trigger calm root-cause reflection (<code>CoE</code>) only after <strong>2 straight failures</strong>.</p>
+                <p class="card__text">Start with plain retry on easy tasks; on harder loops, consider delaying calm reflection (<code>&tau;=3</code>) or matched English reflection (<code>control_c</code>).</p>
               </div>
               <div class="card card--amber">
                 <span class="tag tag--amber" style="align-self:flex-start;">Safety Rule</span>
@@ -600,14 +600,14 @@
                   <span style="font-family:var(--font-mono); font-size:13.5px; font-weight:800; color:#5eead4;">MESSAGE 01</span>
                   <h3 class="card__title" style="font-size:21px; margin-block-start:10px;">Calm Keeps Thinking Wide</h3>
                 </div>
-                <p class="card__text">Across 3,010 runs, Korean calm reflection stayed #1 in exploration flexibility—and stripping out affect dropped both models to last.</p>
+                <p class="card__text">Entropy held steady, yet on hard16 Korean CoE had <code>6.25%</code> cheating and <code>10.0%</code> pass (vs. plain retry <code>1.88%</code>, English <code>control_c</code> <code>14.4%</code>). <strong>Reflective framing</strong>—not Korean itself—drove reliable gains.</p>
               </div>
               <div class="card--glass" style="justify-content:space-between; border-color:rgba(251,191,36,0.35);">
                 <div>
                   <span style="font-family:var(--font-mono); font-size:13.5px; font-weight:800; color:#fcd34d;">MESSAGE 02</span>
                   <h3 class="card__title" style="font-size:21px; margin-block-start:10px;">Direction Beats Language</h3>
                 </div>
-                <p class="card__text">Korean won on Qwen; English won on Llama. Always buckle the safety seatbelt (negative-alignment gating) before steering.</p>
+                <p class="card__text">On the <em>internal</em> deception probe (<code>v_dec</code>), Korean lowered Qwen and English lowered Llama (distinct from behavioral cheating; Qwen KO steer was <code>8.75%</code>). Always gate sign first.</p>
               </div>
               <div class="card--glass" style="justify-content:space-between; border-color:rgba(196,181,253,0.4);">
                 <div>

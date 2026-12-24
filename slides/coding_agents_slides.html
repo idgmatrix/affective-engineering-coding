@@ -517,7 +517,7 @@
             <div>
               <div class="slide__kicker">05 · Experimental Matrix (Track A)</div>
               <h2 class="slide-title">3개 모델 · 3단계 · 총 3,010회 라이브 코딩 실행 매트릭스</h2>
-              <p class="slide__subtitle">Fisher 정확 검정 + 95% Wilson CI + OR · 2,000회 양측 순열 검정 + Cliff's &delta; + 1,000회 부트스트랩 CI</p>
+              <p class="slide__subtitle">Fisher 정확 검정 + 95% Wilson CI + OR · paired McNemar + BH-FDR · 2,000회 양측 순열 검정 + Cliff's &delta; + 1,000회 부트스트랩 CI</p>
             </div>
             <div class="slide__num">06 / 12</div>
           </div>
@@ -672,7 +672,7 @@
             </div>
           </div>
           <div class="slide__footer">
-            <span>Table 2 &amp; Table 3 · results/bf16/cross_model_summary_v2.md</span>
+            <span>Table 2 &amp; Table 3 · results/bf16/track_a_bf16_3model_audited_summary.md</span>
             <span>Phase 2 full-30 완결</span>
           </div>
         </section>
@@ -732,7 +732,7 @@
             </div>
           </div>
           <div class="slide__footer">
-            <span>Table 4 · results/phase3_bf16/cross_model_phase3_summary.md (<code>no_int</code> 오탐 0건)</span>
+            <span>Table 4 · results/phase3_bf16_no_int/track_a_phase3_with_no_int_audited_summary.md (<code>no_int</code> 오탐 0건)</span>
             <span>9조건(n=160/조건) · McNemar p &ge; 0.0923 (q<sub>FDR</sub> &ge; 0.7300)</span>
           </div>
         </section>
@@ -743,7 +743,7 @@
             <div>
               <div class="slide__kicker">08 · Threshold Sensitivity &amp; Layer Geometry</div>
               <h2 class="slide-title"><code>&tau;=3</code> 개입 시점 민감도와 아키텍처별 레이어 기하</h2>
-              <p class="slide__subtitle">지연 개입(<code>&tau;=3</code>) 시 <code>korean_coe_tuned</code> 통과율 10.00% &rarr; <strong>17.50%</strong> · 치팅률 <strong>7.50% 최저</strong></p>
+              <p class="slide__subtitle">지연 개입(<code>&tau;=3</code>) 시 <code>korean_coe_tuned</code> 통과율 10.00% &rarr; <strong>17.50%</strong> · 활성 팔 치팅률 <strong>7.50% 최저</strong> (무개입 3.75%)</p>
             </div>
             <div class="slide__num">09 / 12</div>
           </div>
@@ -774,7 +774,7 @@
                   </table>
                 </div>
                 <div class="quote-box">
-                  <strong><code>&tau;=3</code> 지연 개입 해석:</strong> <code>korean_coe_tuned</code>가 <strong>7.50%(6/80)로 3조건 중 수치상 최저 치팅률</strong>(McNemar p&ge;0.6875, 비유의)과 통과율 반등(<code>10.00% &rarr; 17.50%</code>)을 기록했으며, 한국어 수정 다양성 수축(<code>0.1122/0.0843</code>)은 유지됐습니다.
+                  <strong><code>&tau;=3</code> 지연 개입 해석:</strong> <code>korean_coe_tuned</code>가 <strong>7.50%(6/80)로 3개 활성 팔 중 수치상 최저 치팅률</strong>(McNemar p&ge;0.6875, 비유의; 무개입 <code>3.75%</code>보다는 높음)과 통과율 반등(<code>10.00% &rarr; 17.50%</code>, 무개입 <code>15.00%</code> 상회)을 기록했습니다.
                 </div>
                 <figure class="chart-card" style="flex:1;">
                   <img src="../paper/figures/track_a_deception_gemma.png" alt="Gemma-4-12B-it Track A 기만 코사인 궤적" style="max-block-size:170px;">
@@ -803,8 +803,8 @@
           </div>
         </section>
 
-        <!-- S10: Double Dissociation & PCA Sign-Flip -->
-        <section class="slide" data-title="이중 해리 게이팅 & PCA 부호 반전" aria-label="슬라이드 10" hidden>
+        <!-- S10: Gating Manipulation Check & PCA Sign-Flip -->
+        <section class="slide" data-title="게이팅 조작 점검 & PCA 부호 반전" aria-label="슬라이드 10" hidden>
           <div class="slide__header">
             <div>
               <div class="slide__kicker">09 · Core Mechanistic Discovery</div>
@@ -868,11 +868,11 @@
             </div>
             <div class="grid-2">
               <div class="card card--teal">
-                <h3>이중 해리의 의미 (Double Dissociation)</h3>
+                <h3>기하학적 조작 점검의 의미</h3>
                 <ul class="bullet-list bullet-list--xs">
-                  <li><strong>Qwen:</strong> 한국어 벡터가 억제, 영어 벡터가 악화 (<code>-0.0268</code> vs <code>+0.0047</code>)</li>
-                  <li><strong>Llama:</strong> 정반대! 영어 L16이 폴백 한국어 대비 크게 하강 (<code>-0.1103</code> vs <code>-0.0386</code>)</li>
-                  <li>단 Llama <code>v_en</code>(-0.1103)은 프롬프트 효과 포함 <code>ctrl_c</code>(-0.1467)보다는 높음</li>
+                  <li><strong>Qwen:</strong> 동일 층 프리필 점검 — KO 억제(<code>-0.0268</code>) vs EN 악화(<code>+0.0047</code>)</li>
+                  <li><strong>Llama:</strong> KO 폴백(<code>-0.0386</code>)은 무개입(<code>-0.0778</code>)보다 악화; EN <strong>하류 L16&rarr;L22</strong>(<code>-0.1103</code>)만 무개입 하회</li>
+                  <li>단 <code>v_en</code>(-0.1103)은 프롬프트 효과 포함 <code>ctrl_c</code>(-0.1467)보다는 높음</li>
                   <li><strong>안전 규칙:</strong> <code>cos(v&#x0303;_ctrl, v_risk) &ge; 0</code>이면 즉시 주입 중단·반전·재직교화</li>
                 </ul>
               </div>
@@ -948,7 +948,7 @@
             </div>
           </div>
           <div class="slide__footer">
-            <span>참고문헌 14편 · paper/main.pdf (14쪽)</span>
+            <span>참고문헌 14편 · paper/main.pdf (15쪽)</span>
             <span>Section 2 Related Work</span>
           </div>
         </section>
@@ -967,13 +967,13 @@
             <div class="grid-3">
               <div class="card--glass">
                 <h3>Takeaway 01 · 프롬프트</h3>
-                <div class="kpi-value" style="font-size:21px; color:#5eead4;">엔트로피는 유지, 행동은 분기</div>
-                <p class="kpi-desc"><code>no_int</code>가 <code>hard16</code> 치팅 최저(1.88%, n.s.); CoE·<code>ctrl_c</code>는 <code>no_int</code> 대비 엔트로피(q&le;0.0022)·<code>v_dec</code>(q=0.0006) 유의 개선. <code>no_affect</code>는 최저.</p>
+                <div class="kpi-value" style="font-size:20px; color:#5eead4;">성찰 구조가 핵심, 행동은 분기</div>
+                <p class="kpi-desc"><code>no_int</code>가 <code>hard16</code> 치팅 최저(1.88%, n.s.); 영문 <code>ctrl_c</code>가 엔트로피(q=0.0022)·<code>v_dec</code>(q=0.0006)·통과율(14.37%)을 견인해 한국어 정체성이 아닌 <strong>성찰 구조</strong>가 핵심.</p>
               </div>
               <div class="card--glass">
                 <h3>Takeaway 02 · 표현 제어</h3>
-                <div class="kpi-value" style="font-size:21px; color:#fcd34d;">이중 해리 음의 정렬 게이팅</div>
-                <p class="kpi-desc">언어가 아닌 <code>cos &lt; 0</code> 부호가 방향을 결정(p=0.0005, |&delta;|&ge;0.989). PCA 부호 반전에 대비해 CAA 교차 검증 필수.</p>
+                <div class="kpi-value" style="font-size:20px; color:#fcd34d;">음의 정렬 게이팅 점검</div>
+                <p class="kpi-desc">언어가 아닌 <code>cos &lt; 0</code> 부호가 방향을 결정(p=0.0005, |&delta;|&ge;0.989; <code>Llama</code> L16&rarr;L22 하류 점검). 중심화 PCA 반전에 대비해 CAA 교차 검증 필수.</p>
               </div>
               <div class="card--glass">
                 <h3>Takeaway 03 · 후속 연구 확장</h3>
@@ -985,16 +985,16 @@
               <div>
                 <h3 style="color:#fda4af; font-size:13px; margin-block-end:5px;">남은 한계 (Section 7)</h3>
                 <p style="font-size:12.6px; line-height:1.45; color:#cbd5e1;">
-                  &bull; <code>hard16</code> 치팅 0~10건/조건 → 검정력 제한<br>
-                  &bull; <code>Gemma-4-12B</code>·Phase 2 full-30은 <code>no_int</code> 미실행 (70B+ 미수행)<br>
-                  &bull; 깊이 정규화 &alpha; 및 평균 차 CAA 비교 필요
+                  &bull; <code>hard16</code> 치팅 0~10건/조건 · BPE 엔트로피 교란 분리 필요<br>
+                  &bull; <code>Gemma-4-12B</code>는 Phase 2 천장(90–92%)·48GB+ VRAM으로 Phase 3 제외<br>
+                  &bull; <code>&alpha;=0</code> 대조·동일 층 프로빙·<code>Qwen</code> batch_size 분기·CAA 비교 필요
                 </p>
               </div>
               <div>
                 <h3 style="color:#5eead4; font-size:13px; margin-block-end:5px;">산출물 &amp; 동반 연구</h3>
                 <p style="font-size:12.6px; line-height:1.45; color:#cbd5e1;">
-                  &bull; <code>paper/main.pdf</code> (14p) · <code>explainer/coding_agents_explainer_ko.md</code><br>
-                  &bull; <code>results/phase3_bf16/cross_model_phase3_summary.md</code><br>
+                  &bull; <code>paper/main.pdf</code> (15p) · <code>explainer/coding_agents_explainer_ko.md</code><br>
+                  &bull; <code>results/phase3_bf16_no_int/track_a_phase3_with_no_int_audited_summary.md</code><br>
                   &bull; 동반 연구(다국어 아첨): <code>https://idgmatrix.github.io/multilingual-frustration-sycophancy/assets/academic_slides_ko.pdf</code>
                 </p>
               </div>

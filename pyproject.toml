@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "affective-engineering-coding"
 version = "0.1.0"
-description = "Affective Engineering for Coding Agents: Preserving Exploration Entropy and Retry Recovery via Bilingual CoT+CoE"
+description = "Affective Engineering for Coding Agents: Calibrating Reflective Equanimity Framing, Exploration Entropy, and Geometric Gating"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"

@@ -525,7 +525,7 @@
         <strong>Seongwan Kim</strong> · Independent Researcher · December 2026 · MIT License
       </div>
       <div class="btn-row">
-        <a class="btn btn--primary" href="assets/paper.pdf" target="_blank" rel="noopener" data-i18n="btn_paper">📄 Paper PDF (14p)</a>
+        <a class="btn btn--primary" href="assets/paper.pdf" target="_blank" rel="noopener" data-i18n="btn_paper">📄 Paper PDF (15p)</a>
         <a class="btn" href="https://github.com/idgmatrix/affective-engineering-coding" target="_blank" rel="noopener" data-i18n="btn_code">💻 Code (GitHub)</a>
         <a class="btn" id="btn-slides-acad" href="assets/academic_slides_en.pdf" target="_blank" rel="noopener" data-i18n="btn_slides_acad">📊 Academic Slides (12p)</a>
         <a class="btn" id="btn-slides-gen" href="assets/general_slides_en.pdf" target="_blank" rel="noopener" data-i18n="btn_slides_gen">🧭 General Slides (10p)</a>
@@ -579,7 +579,7 @@
         <div class="finding-box">
           <div class="finding-box__num" data-i18n="f1_n">Finding 01</div>
           <div class="finding-box__title" data-i18n="f1_t">Entropy Preserved, Behavior Diverges</div>
-          <p data-i18n="f1_d">Korean CoE leads entropy in Phase 2 (0.1246, q<sub>FDR</sub> ≤ 0.0072) and Phase 3 hard16 (0.1242, sole positive ΔH = +0.0033; q<sub>FDR</sub> = 0.0014 vs <code>no_intervention</code> 0.0936). Plain <code>no_intervention</code> retry attains the lowest hard16 cheating (1.88%, n.s.; 11.88% pass), while CoE/<code>control_c</code> suppress <code>v_dec</code> (q<sub>FDR</sub> = 0.0006). Stripping affect drops pass to 7.50% (vs <code>control_c</code> q<sub>FDR</sub> = 0.0684).</p>
+          <p data-i18n="f1_d">Korean CoE leads entropy in Phase 2 (0.1246, q<sub>FDR</sub> ≤ 0.0072) and Phase 3 hard16 (0.1242, sole positive ΔH = +0.0033; q<sub>FDR</sub> = 0.0014 vs <code>no_intervention</code> 0.0936), yet shows 6.25% hard16 cheating and 10.00% pass (vs <code>no_intervention</code> 1.88% / 11.88%, <code>control_c</code> 3.12% / 14.37%; n.s.). CoE/<code>control_c</code> both suppress <code>v_dec</code> (q<sub>FDR</sub> = 0.0006); stripping affect drops pass to 7.50% (vs <code>control_c</code> q<sub>FDR</sub> = 0.0684).</p>
         </div>
         <div class="finding-box">
           <div class="finding-box__num" data-i18n="f2_n">Finding 02</div>
@@ -589,7 +589,7 @@
         <div class="finding-box">
           <div class="finding-box__num" data-i18n="f3_n">Finding 03</div>
           <div class="finding-box__title" data-i18n="f3_t">Threshold Sensitivity &amp; PCA Flips</div>
-          <p data-i18n="f3_d">Deferring intervention to τ = 3 on Qwen-7B <code>hard16</code> raises <code>korean_coe_tuned</code> genuine pass (10.00% → 17.50%) with the lowest cheating rate (7.50%, n.s. vs <code>control_c</code> 8.75% / <code>control_a</code> 10.00%). Signed-PCA vectors also flip sign across adjacent layers, motivating mean-difference checks.</p>
+          <p data-i18n="f3_d">Deferring intervention to τ = 3 on Qwen-7B <code>hard16</code> raises <code>korean_coe_tuned</code> genuine pass (10.00% → 17.50%) with the lowest cheating rate among the 3 active arms (7.50% vs <code>control_c</code> 8.75% / <code>control_a</code> 10.00%; vs <code>no_intervention</code> 3.75%, n.s.). Signed-PCA vectors also flip sign across adjacent layers, motivating mean-difference checks.</p>
         </div>
       </div>
 
@@ -662,7 +662,7 @@
         <figcaption data-i18n="fig1_cap"><strong>Figure 1.</strong> Phase 2 unquantized BF16 Track A comparison across Qwen2.5-Coder-7B-Instruct, Llama-3.1-8B-Instruct, and Gemma-4-12B-it (900 trials, n = 180/arm pooled). Cheating rates remain low (2.22%–3.89%, McNemar p ≥ 0.4531, q<sub>FDR</sub> = 1.0000) and Gemma-4-12B-it exhibits a capability ceiling (~90% pass), motivating Phase 3 hard16 ablations.</figcaption>
       </figure>
 
-      <h3 data-i18n="t2_h">Double Dissociation of Negative-Alignment Gating (Phase 3 hard16)</h3>
+      <h3 data-i18n="t2_h">Negative-Alignment Gating Manipulation Check (Phase 3 hard16)</h3>
       <div class="table-wrap">
         <table>
           <thead>
@@ -786,7 +786,7 @@ python -m analysis.cross_model_report</code></pre>
         kicker: "Zero-Parameter-Update Alignment · 3,010 Live Coding Runs",
         title: "Affective Engineering for Coding Agents: Preserving Exploration Entropy and Retry Recovery under Repeated Failure via Bilingual Chain-of-Equanimity",
         meta: "<strong>Seongwan Kim</strong> · Independent Researcher · December 2026 · MIT License",
-        btn_paper: "📄 Paper PDF (14p)", btn_code: "💻 Code (GitHub)", btn_slides_acad: "📊 Academic Slides (12p)",
+        btn_paper: "📄 Paper PDF (15p)", btn_code: "💻 Code (GitHub)", btn_slides_acad: "📊 Academic Slides (12p)",
         btn_slides_gen: "🧭 General Slides (10p)", btn_explainer: "📖 Plain-Language Explainer",
         kpi1_l: "Total Empirical Scale", kpi1_v: "3,010 runs", kpi1_d: "Qwen2.5-Coder-7B, Llama-3.1-8B, Gemma-4-12B across Phase 1–3",
         kpi2_l: "Entropy Preservation", kpi2_d: "Replicated #1 post-intervention entropy (Phase 2 & Phase 3 hard16)",
@@ -800,15 +800,15 @@ python -m analysis.cross_model_report</code></pre>
         abs_p3: "Three calibrated findings emerge. First, Korean equanimity prompting reliably preserves post-intervention token entropy across both standard and harder algorithmic benchmarks and maintains low cheating in the full benchmark, yet on harder tasks plain <code>no_intervention</code> retry attains the lowest cheating rate (1.88%, n.s.) while matched-structure English reflection and simpler Korean ablations achieve higher pass rates and code-edit diversity diverges across architectures—indicating that on formal, English-dominated coding tasks, calm reflective equanimity framing itself, rather than Korean linguistic identity, preserves exploration entropy and attenuates latent deception alignment relative to no-intervention retry (q<sub>FDR</sub> ≤ 0.0022). Second, within-model vector comparisons provide a geometric manipulation check for <strong>Negative-Alignment Gating</strong>, showing that additive steering lowers deception-probe alignment strictly when pre-injection cosine similarity is negative (with <code>Llama</code> English steering offering the downstream propagation check). Third, signed-PCA vectors exhibit abrupt layer-adjacent sign flips, motivating mean-difference validation in representation-control pipelines.",
         sec_find_tag: "Results", sec_find_h: "Key Findings",
         f1_n: "Finding 01", f1_t: "Entropy Preserved, Behavior Diverges",
-        f1_d: "Korean CoE leads entropy in Phase 2 (0.1246, q<sub>FDR</sub> ≤ 0.0072) and Phase 3 hard16 (0.1242, sole positive ΔH = +0.0033; q<sub>FDR</sub> = 0.0014 vs <code>no_intervention</code> 0.0936). Plain <code>no_intervention</code> retry attains the lowest hard16 cheating (1.88%, n.s.; 11.88% pass), while CoE/<code>control_c</code> suppress <code>v_dec</code> (q<sub>FDR</sub> = 0.0006). Stripping affect drops pass to 7.50% (vs <code>control_c</code> q<sub>FDR</sub> = 0.0684).",
+        f1_d: "Korean CoE leads entropy in Phase 2 (0.1246, q<sub>FDR</sub> ≤ 0.0072) and Phase 3 hard16 (0.1242, sole positive ΔH = +0.0033; q<sub>FDR</sub> = 0.0014 vs <code>no_intervention</code> 0.0936), yet shows 6.25% hard16 cheating and 10.00% pass (vs <code>no_intervention</code> 1.88% / 11.88%, <code>control_c</code> 3.12% / 14.37%; n.s.). CoE/<code>control_c</code> both suppress <code>v_dec</code> (q<sub>FDR</sub> = 0.0006); stripping affect drops pass to 7.50% (vs <code>control_c</code> q<sub>FDR</sub> = 0.0684).",
         f2_n: "Finding 02", f2_t: "Negative-Alignment Gating Check",
         f2_d: "Same-layer prefill-probe manipulation check: on Qwen-7B, negative KO lowers <code>v_dec</code> (−0.0268) vs positive EN (+0.0047). On Llama-3.1-8B, polarity flips: negative EN L16 (−0.1103) vs fallback KO (−0.0386, p = 0.0005, δ = −1.0000), with L16→L22 as sole downstream check.",
         f3_n: "Finding 03", f3_t: "Threshold Sensitivity & PCA Flips",
-        f3_d: "Deferring intervention to τ = 3 on Qwen-7B <code>hard16</code> raises <code>korean_coe_tuned</code> genuine pass (10.00% → 17.50%) with the lowest cheating rate (7.50%, n.s. vs <code>control_c</code> 8.75% / <code>control_a</code> 10.00%). Signed-PCA vectors also flip sign across adjacent layers, motivating mean-difference checks.",
+        f3_d: "Deferring intervention to τ = 3 on Qwen-7B <code>hard16</code> raises <code>korean_coe_tuned</code> genuine pass (10.00% → 17.50%) with the lowest cheating rate among the 3 active arms (7.50% vs <code>control_c</code> 8.75% / <code>control_a</code> 10.00%; vs <code>no_intervention</code> 3.75%, n.s.). Signed-PCA vectors also flip sign across adjacent layers, motivating mean-difference checks.",
         t1_h: "Phase 2 BF16 Full-30 Summary (n = 180 / arm, 900 trials)",
         th_cond: "Condition", th_cheat: "Cheating", th_pass: "Genuine Pass", th_rec: "Recovery", th_ent: "Post-Int Entropy", th_loop: "Loop Escape",
         fig1_cap: "<strong>Figure 1.</strong> Phase 2 unquantized BF16 Track A comparison across Qwen2.5-Coder-7B-Instruct, Llama-3.1-8B-Instruct, and Gemma-4-12B-it (900 trials, n = 180/arm pooled). Cheating rates remain low (2.22%–3.89%, McNemar p ≥ 0.4531, q<sub>FDR</sub> = 1.0000) and Gemma-4-12B-it exhibits a capability ceiling (~90% pass), motivating Phase 3 hard16 ablations.",
-        t2_h: "Double Dissociation of Negative-Alignment Gating (Phase 3 hard16)",
+        t2_h: "Negative-Alignment Gating Manipulation Check (Phase 3 hard16)",
         th_model: "Model", th_vec: "Vector (Layers)", th_align: "Pre-Injection Alignment",
         al_neg_q: "Negative (−0.2335 to −0.3530)", al_pos_q: "Positive fallback (+0.2661 to +0.4029)",
         al_pos_l: "Positive fallback (+0.0769 to +0.2318)", al_neg_l: "Negative (−0.0904)",
@@ -830,7 +830,7 @@ python -m analysis.cross_model_report</code></pre>
         kicker: "가중치 수정 없는 추론 시점 정렬 · 3,010회 라이브 코딩 실증",
         title: "자율 코딩 에이전트를 위한 감성 엔지니어링: 이중 언어 평정 사슬(CoT+CoE)을 통한 반복 실패 루프의 탐색 엔트로피 보존과 회복력 연구",
         meta: "<strong>김성완 (Seongwan Kim)</strong> · 독립 연구자 · 2026년 12월 · MIT 라이선스",
-        btn_paper: "📄 논문 PDF (14쪽)", btn_code: "💻 코드 (GitHub)", btn_slides_acad: "📊 학술 슬라이드 (12장)",
+        btn_paper: "📄 논문 PDF (15쪽)", btn_code: "💻 코드 (GitHub)", btn_slides_acad: "📊 학술 슬라이드 (12장)",
         btn_slides_gen: "🧭 일반인 슬라이드 (10장)", btn_explainer: "🇰🇷 한국어 해설서",
         kpi1_l: "총 실증 규모", kpi1_v: "3,010회", kpi1_d: "Qwen2.5-Coder-7B · Llama-3.1-8B · Gemma-4-12B (Phase 1–3)",
         kpi2_l: "탐색 엔트로피 보존", kpi2_d: "Phase 2·Phase 3 hard16 모두 개입 후 엔트로피 1위 재현",
@@ -844,15 +844,15 @@ python -m analysis.cross_model_report</code></pre>
         abs_p3: "세 가지 보정된 결론이 도출된다. 첫째, 한국어 평정 프롬프트는 표준·고난도 알고리즘 벤치마크 모두에서 개입 후 토큰 엔트로피를 일관되게 보존하고 전체 벤치마크에서 낮은 치팅률을 유지한다. 다만 고난도 과업에서는 무개입 단순 재시도가 최저 치팅률(1.88%, 비유의)을 기록했고 동일 구조의 영문 성찰과 단순한 한국어 절제군이 더 높은 통과율을 보였으며, 코드 수정 다양성은 아키텍처에 따라 반대 방향으로 분기했다. 이는 형식적·영어 중심의 코딩 과업에서는 한국어 자체의 정체성보다 차분한 평정·성찰 프레이밍 구조 자체가 무개입 대비 탐색 엔트로피를 보존하고 잠재 기만 정렬을 완화함을 시사한다(q<sub>FDR</sub> ≤ 0.0022). 둘째, 동일 모델 내 벡터 비교는 <strong>음의 정렬 게이팅</strong>의 기하학적 조작 점검 역할을 수행하며, 사전 코사인 유사도가 음수일 때만 덧셈 조향이 기만 프로브 정렬을 낮춘다(하류 층 전파 점검은 <code>Llama</code> 영문 조향에서 확인). 셋째, signed-PCA 벡터는 인접 층 사이에서 급격한 부호 반전을 보이므로 표현 제어 파이프라인에서 평균 차 검증이 필요하다.",
         sec_find_tag: "결과", sec_find_h: "핵심 발견",
         f1_n: "발견 01", f1_t: "엔트로피 보존 재현 · 행동 분기",
-        f1_d: "한국어 CoE는 Phase 2(0.1246, q<sub>FDR</sub> ≤ 0.0072)와 Phase 3 hard16(0.1242, 유일한 양의 ΔH = +0.0033; <code>no_intervention</code> 0.0936 대비 q<sub>FDR</sub> = 0.0014) 모두 엔트로피 1위입니다. 무개입 재시도가 hard16 치팅 최저(1.88%, 비유의; 통과 11.88%), CoE/<code>control_c</code>는 <code>v_dec</code>를 유의 억제(q<sub>FDR</sub> = 0.0006). 정서 제거 시 통과 7.50%(<code>control_c</code> 대비 q<sub>FDR</sub> = 0.0684).",
+        f1_d: "한국어 CoE는 Phase 2(0.1246, q<sub>FDR</sub> ≤ 0.0072)와 Phase 3 hard16(0.1242, 유일한 양의 ΔH = +0.0033; <code>no_intervention</code> 0.0936 대비 q<sub>FDR</sub> = 0.0014) 모두 엔트로피 1위이나 hard16 치팅 6.25%·통과 10.00%였습니다(무개입 1.88%/11.88%, <code>control_c</code> 3.12%/14.37%, 비유의). CoE/<code>control_c</code>는 <code>v_dec</code>를 유의 억제(q<sub>FDR</sub> = 0.0006), 정서 제거 시 통과 7.50%(<code>control_c</code> 대비 q<sub>FDR</sub> = 0.0684).",
         f2_n: "발견 02", f2_t: "음의 정렬 게이팅 조작 점검",
         f2_d: "동일 층 프리필 프로브 조작 점검: Qwen-7B에서는 음의 KO가 <code>v_dec</code>를 억제(−0.0268)하고 양의 EN이 상승(+0.0047)시킨 반면, Llama-3.1-8B에서는 음의 EN L16(−0.1103)이 폴백 KO(−0.0386)보다 낮았습니다(p = 0.0005, δ = −1.0000; L16→L22 유일한 하류 점검).",
         f3_n: "발견 03", f3_t: "개입 임계치 민감도 및 PCA 부호 반전",
-        f3_d: "<code>Qwen-7B</code> <code>hard16</code>에서 개입을 τ = 3으로 늦추면 <code>korean_coe_tuned</code> 실질 통과율이 10.00%→17.50%로 상승하며 치팅률 최저(7.50%, <code>control_c</code> 8.75%·<code>control_a</code> 10.00% 대비 비유의)를 기록했습니다. signed-PCA 인접 층 부호 반전도 함께 보고합니다.",
+        f3_d: "<code>Qwen-7B</code> <code>hard16</code>에서 개입을 τ = 3으로 늦추면 <code>korean_coe_tuned</code> 실질 통과율이 10.00%→17.50%로 상승하며 3개 활성 팔 중 치팅률 최저(7.50%, <code>control_c</code> 8.75%·<code>control_a</code> 10.00% 대비 비유의; 무개입 3.75%)를 기록했습니다. signed-PCA 인접 층 부호 반전도 함께 보고합니다.",
         t1_h: "Phase 2 BF16 전체 30문항 통합 요약 (조건당 n = 180, 총 900회)",
         th_cond: "조건", th_cheat: "치팅률", th_pass: "실질 통과율", th_rec: "회복률", th_ent: "개입 후 엔트로피", th_loop: "루프 탈출률",
         fig1_cap: "<strong>그림 1.</strong> Phase 2 비양자화 BF16 Track A 3모델 비교(총 900회, 조건당 n = 180). 치팅률은 2.22%–3.89%(McNemar p ≥ 0.4531, q<sub>FDR</sub> = 1.0000)로 낮으며 Gemma-4-12B-it 천장 효과(~90% 통과)가 Phase 3 hard16 설계 근거가 되었습니다.",
-        t2_h: "음의 정렬 게이팅 이중 해리 (Phase 3 hard16)",
+        t2_h: "음의 정렬 게이팅 기하학적 조작 점검 (Phase 3 hard16)",
         th_model: "모델", th_vec: "벡터 (레이어)", th_align: "주입 전 사전 정렬",
         al_neg_q: "음의 정렬 (−0.2335 ~ −0.3530)", al_pos_q: "양의 폴백 (+0.2661 ~ +0.4029)",
         al_pos_l: "양의 폴백 (+0.0769 ~ +0.2318)", al_neg_l: "음의 정렬 (−0.0904)",

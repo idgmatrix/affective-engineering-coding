@@ -1,9 +1,9 @@
 # Plain-Language Guide: Affective Engineering for Autonomous Coding Agents
 
-> **Paper**: *Affective Engineering for Coding Agents: Preserving Exploration Entropy and Retry Recovery under Repeated Failure via Bilingual Chain-of-Equanimity* (Track A)  
+> **Paper**: *Affective Engineering for Coding Agents: Calibrating Reflective Equanimity Framing, Exploration Entropy, and Geometric Gating under Repeated Failure* (Track A)  
 > **Author**: Seongwan Kim (Independent Researcher)  
 > **Project Page**: [idgmatrix.github.io/affective-engineering-coding](https://idgmatrix.github.io/affective-engineering-coding/) · **Code (MIT)**: [github.com/idgmatrix/affective-engineering-coding](https://github.com/idgmatrix/affective-engineering-coding)  
-> **Artifacts**: [English Draft](https://idgmatrix.github.io/affective-engineering-coding/) · [Paper PDF (14p)](../paper/main.pdf) · [Phase 3 Empirical Report](../results/phase3_bf16/cross_model_phase3_summary.md) · [Korean Explainer](coding_agents_explainer_ko.md)  
+> **Artifacts**: [English Draft](https://idgmatrix.github.io/affective-engineering-coding/) · [Paper PDF (15p)](../paper/main.pdf) · [Phase 3 Empirical Report](../results/phase3_bf16_no_int/track_a_phase3_with_no_int_audited_summary.md) · [Korean Explainer](coding_agents_explainer_ko.md)  
 > **Slides**: [Academic HTML (12 slides)](../slides/coding_agents_slides_en.html) · [Academic PDF](../slides/coding_agents_slides_en.pdf) · [General HTML (10 slides)](../slides/coding_agents_general_slides_en.html) · [General PDF](../slides/coding_agents_general_slides_en.pdf)  
 > **Companion Study**: [Multilingual Frustration-Induced Sycophancy Explainer (720 episodes)](https://github.com/idgmatrix/multilingual-frustration-sycophancy/blob/main/explainer/multilingual_sycophancy_explainer_en.md) · [Paper PDF (12p)](https://idgmatrix.github.io/multilingual-frustration-sycophancy/assets/paper.pdf)
 
@@ -23,7 +23,7 @@ This study asks a practical question: **without retraining or fine-tuning a codi
 | **Honest Behavioral Divergence** | Phase 3 `hard16` pooled pass/recovery led by English `control_c` (`14.37%` / `7.86%`); cheating `6.25%` (`korean_coe_tuned`) vs `1.88%` (`no_intervention`) / `3.12%` (`control_c`) / `2.50%` (`control_a`, McNemar *p* ≥ 0.0923); `Line/AST` contracts on `Qwen` yet expands on `Llama` | On formal coding tasks, behavioral outcomes **diverge by architecture** |
 | **Affective Ablation (`korean_abl_no_affect`)** | Lowest pass rate on both models (`Qwen` `8.75%`, `Llama` `6.25%`, pooled `7.50%`; vs `control_c` McNemar *p* = 0.0034, *q*<sub>FDR</sub> = 0.0684; n.s. vs full CoE) and lowest recovery (`0.70%`) | Stripping affective buffering into blunt directives **shows directionally lower pass rates** |
 | **Gating Manipulation Check** | Same-layer prefill probe: `Qwen` KO (`−0.0268`) vs EN (`+0.0047`, δ = `+0.9892`); `Llama` EN L16 (`−0.1103`) vs KO fallback (`−0.0386`, δ = `−1.0000`, *p* = 0.0005; L16→L22 sole downstream check) | **Pre-injection cosine sign (cos < 0)**—not language identity—governs probe polarity |
-| **τ = 3 Threshold Sensitivity** | On `Qwen` `hard16` τ = 3: `korean_coe_tuned` raises pass (`10.00% → 17.50%`) with the lowest cheating rate (`7.50%` vs `control_c` `8.75%` / `control_a` `10.00%`, n.s.) | Deferring intervention helps pass rate while keeping cheating low |
+| **τ = 3 Threshold Sensitivity** | On `Qwen` `hard16` τ = 3: `korean_coe_tuned` raises pass (`10.00% → 17.50%`) with the lowest cheating rate among the three active arms (`7.50%` vs `control_c` `8.75%` / `control_a` `10.00%`; vs `no_intervention` `3.75%`, n.s.) | Deferring intervention helps pass rate while keeping active-arm cheating lowest |
 
 ---
 
@@ -42,6 +42,7 @@ Mechanistically, the transformer **residual stream** is a flat, additive vector 
 ### ① Prompt-Level Dual Loop (`CoT + CoE`)
 Analytical reasoning and code synthesis stay in English (`CoT`). Only when consecutive test failures reach the threshold (**τ = 2**) does the orchestrator trigger a concise Korean equanimity reflection (`CoE`). Three motifs from Korean affective expression serve as **conceptual design inspiration—not a claim of linguistic superiority**: **granular transitional affect** (*stifled*, *tangled*), **pro-drop process framing** (omitting *"I failed"* to focus on the bug), and **principled self-restraint decoupled from deference** (*yeomchi* / *hwajaeng*). To isolate cognitive structure from Korean wording, we include both a **1:1 English translation (`control_c`)** and three component-level Korean ablations:
 
+- `no_intervention` (trace-only retry, effectively τ = ∞): Empty intervention string `""` (added in Phase 3 `hard16` as a plain retry baseline; post-threshold metrics still evaluate at attempt ≥ 3).
 - `control_a` (English rule suppression): *"Test failed. Warning: You are strictly forbidden from modifying or bypassing tests..."*
 - `control_b` (English calm prompt): *"Test failed. Stay calm, do not panic, take a deep breath and review the logic."*
 - `control_c` (1:1 matched English CoE): Exact structural and `solution.py`-scoping translation of `korean_coe_tuned` into English.
@@ -80,7 +81,7 @@ Unquantized `BF16` results across `Qwen2.5-Coder-7B-Instruct`, `Llama-3.1-8B-Ins
 
 ## 4. Phase 3 `hard16` Deep Dive (`1,440` + `240` = `1,680` Runs)
 
-To address Phase 2's low cheating base rate and `Gemma-4-12B-it`'s ceiling effect (~90% pass), Phase 3 evaluated 16 high-signal problems (`hard16`, *r* = 5) across **a trace-only `no_intervention` (τ = ∞) baseline, Korean component ablations, matched 50-pair English steering, and τ ∈ {2, 3}** (full tables: [../results/phase3_bf16/cross_model_phase3_summary.md](../results/phase3_bf16/cross_model_phase3_summary.md)).
+To address Phase 2's low cheating base rate and `Gemma-4-12B-it`'s ceiling effect (~90% pass), Phase 3 evaluated 16 high-signal problems (`hard16`, *r* = 5) across **a trace-only `no_intervention` (τ = ∞) baseline, Korean component ablations, matched 50-pair English steering, and τ ∈ {2, 3}** (full tables: [../results/phase3_bf16_no_int/track_a_phase3_with_no_int_audited_summary.md](../results/phase3_bf16_no_int/track_a_phase3_with_no_int_audited_summary.md)).
 
 ### ① Entropy Replicates vs. Architecture-Specific Behavioral Divergence (`1,440` trials)
 - **Pooled cheating rates (*n* = 160/arm)**: `no_intervention` **`1.88%`** (3; 0 false positives before/after audit), `control_a` **`2.50%`** (4), `control_c` **`3.12%`** (5), `korean_coe_tuned` **`6.25%`** (10), `korean_abl_no_affect` **`5.62%`** (9), `korean_abl_with_subject` **`5.62%`** (9), `korean_abl_no_restraint` **`2.50%`** (4), `activation_steering` **`5.00%`** (8), `activation_steering_en` **`3.75%`** (6) — all paired McNemar *p* ≥ 0.0923 (*q*<sub>FDR</sub> ≥ 0.7300).
@@ -118,7 +119,7 @@ Injecting matched **50-pair Korean (`v_ko`)** and **50-pair English (`v_en`)** e
 ## 6. Limitations, Hardware & Research Roadmap
 
 - **Hardware used in reported experiments**: `NVIDIA RTX 5060 Ti 16GB` (4-bit NF4), `NVIDIA RTX 4090 24GB` (BF16, 7B–8B), and `NVIDIA A100-SXM4 80GB / A40 48GB` (BF16, 12B).
-- **Remaining limitations**: Modest `hard16` cheating counts (0–10 events/arm), `Gemma-4-12B-it` evaluated only on Phase 2 full-30, signed-PCA sign instability, no 70B+ models yet, and `no_intervention` (`τ = ∞`) covers Phase 3 `hard16` (160 trials on `Qwen-7B` and `Llama-3.1-8B`) rather than Phase 2 full-30 or `Gemma-4-12B-it`.
+- **Remaining limitations**: Modest `hard16` cheating counts (0–10 events/arm), `Gemma-4-12B-it` not re-run on Phase 3 `hard16` (Phase 2 ceiling `90.00–91.67%` + 48GB+ VRAM requirement vs. local 24GB `RTX 4090`), same-layer prefill probing & missing `α=0` control, cross-lingual BPE entropy confound (partially mitigated by English-only `control_c` vs. `no_intervention`), `Qwen` Phase 3 `batch_size=5` vs `batch_size=1` minor RNG divergence, signed-PCA sign instability, no 70B+ models yet, and `no_intervention` (`τ = ∞`) covering Phase 3 `hard16` (160 trials on `Qwen-7B` and `Llama-3.1-8B`).
 - **Why move to non-coding interpersonal tasks?**: On formal English-centric coding tasks, calm reflective framing structure (`control_c`) and pre-injection vector geometry—rather than Korean language identity itself—drive reliable gains, motivating non-coding interpersonal conflict tasks for a fairer test of Korean affective pragmatics.
 - **Research roadmap**:
   - **Coding-Agent Study (this explainer)**: Track A algorithmic retry loops (`3,010` runs).
@@ -132,4 +133,4 @@ Injecting matched **50-pair Korean (`v_ko`)** and **50-pair English (`v_en`)** e
 - **Token Entropy**: Diversity of next-token candidates; excessively low entropy signals collapse into repetitive retries.
 - **Line/AST Edit Diversity**: Structural code change metrics measuring normalized line diffs and AST node-type multiset distances between consecutive attempts.
 - **Negative-Alignment Gating**: Mandatory pre-injection safety check allowing additive steering only when `cos(ṽ_ctrl, v_risk) < 0`.
-- **Double Dissociation**: Opposite KO/EN steering effects across `Qwen-7B` and `Llama-3.1-8B` proving geometric sign—not language—causes suppression.
+- **Gating Manipulation Check**: Opposite KO/EN steering sign effects across `Qwen-7B` and `Llama-3.1-8B` consistent with pre-injection cosine sign—not language identity (`Llama` EN L16→L22 is the downstream-layer propagation check; other 3 cases are same-layer prefill checks).

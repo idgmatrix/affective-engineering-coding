@@ -461,7 +461,7 @@
               <div class="card card--jade">
                 <span class="tag tag--jade" style="align-self:flex-start;">발견 1 · 일관되게 재현</span>
                 <div class="kpi-num" style="color:var(--jade-dark);">사고 유연성 1위</div>
-                <p class="card__text">Phase 2(<strong>0.1246</strong>)와 고난도 Phase 3(<strong>0.1242</strong>) 모두 무개입(<code>0.0936</code>) 대비 엔트로피와 잠재 기만 억제(<code>v_dec</code>)를 유의하게 유지했습니다.</p>
+                <p class="card__text">Phase 2(<strong>0.1246</strong>, 활성 팔 <code>0.0995–0.1057</code> 대비)와 고난도 Phase 3(<strong>0.1242</strong>, 무개입 <code>0.0936</code> 대비) 모두 엔트로피를 유의하게 유지했습니다. (<code>no_intervention</code>은 Phase 3에만 적용)</p>
               </div>
               <div class="card card--amber">
                 <span class="tag tag--amber" style="align-self:flex-start;">발견 2 · 솔직한 반전</span>
@@ -475,7 +475,7 @@
               </div>
             </div>
             <div class="banner banner--warm">
-              <span><strong>3번 실패 뒤 개입(<code>&tau;=3</code>)의 균형:</strong> <code>Qwen-7B</code> 고난도 문제에서 개입 시점을 늦추자 한국어 평정의 통과율이 <strong>10.0% &rarr; 17.5%</strong>로 올랐고, 치팅률도 <strong>7.50%</strong>로 3조건 중 가장 낮았습니다(통계적 유의차 없음).</span>
+              <span><strong>3번 실패 뒤 개입(<code>&tau;=3</code>)의 균형:</strong> <code>Qwen-7B</code> 고난도 문제에서 개입 시점을 늦추자 한국어 평정의 통과율이 <strong>10.0% &rarr; 17.5%</strong>로 올랐고, 치팅률도 <strong>7.50%</strong>로 3개 활성 팔 중 가장 낮았습니다(단, 무개입 <code>3.75%</code>보다는 높으며 통계적 유의차 없음).</span>
             </div>
           </div>
           <div class="slide__footer">
@@ -489,7 +489,7 @@
           <div class="slide__header">
             <div>
               <div class="kicker">07 · 두 번째 핵심 결과 (가장 확실한 발견)</div>
-              <h2 class="headline">'언어'가 아니라 '신호 방향'이 결정한다 — 안전벨트의 이중 증명</h2>
+              <h2 class="headline">'언어'가 아니라 '신호 방향'이 결정한다 — 기하학적 게이팅 점검</h2>
               <p class="subhead">같은 AI 안에 한국어 신호와 영어 신호를 나란히 넣어 보니, 두 모델에서 결과가 정반대로 뒤집혔습니다</p>
             </div>
             <div class="page-badge">08 / 10</div>
@@ -560,7 +560,7 @@
               <div class="card card--jade">
                 <span class="tag tag--jade" style="align-self:flex-start;">실전 코딩 팁</span>
                 <h3 class="card__title">① 막힐 때만 반성 개입</h3>
-                <p class="card__text">쉬운 문제는 빠르게 풀게 두고, <strong>2번 연속 실패했을 때만</strong> 혼내기 대신 차분한 원인 점검(<code>CoE</code>)을 넣는 것이 가장 실용적입니다.</p>
+                <p class="card__text">쉬운 문제는 그냥 재시도(무개입)하게 두고, <strong>고난도에서는 3번 연속 실패 뒤(<code>&tau;=3</code>)</strong> 영문 매칭 성찰(<code>control_c</code>)이나 차분한 원인 점검(<code>CoE</code>)을 넣는 것이 균형적입니다.</p>
               </div>
               <div class="card card--amber">
                 <span class="tag tag--amber" style="align-self:flex-start;">안전 규약</span>
@@ -600,14 +600,14 @@
                   <span style="font-family:var(--font-mono); font-size:14px; font-weight:800; color:#5eead4;">MESSAGE 01</span>
                   <h3 class="card__title" style="font-size:22px; margin-block-start:10px;">평정심은 사고의 폭을 지킨다</h3>
                 </div>
-                <p class="card__text">3,010회 실험 내내 한국어 평정은 탐색 유연성(엔트로피) 1위를 유지했고, 감정을 빼자 성능이 최하위로 떨어졌습니다.</p>
+                <p class="card__text">엔트로피 보존은 재현됐지만, 고난도 <code>hard16</code> 치팅(<code>6.25%</code>)과 통과율(<code>10.0%</code>)에선 무개입(<code>1.88%</code>)·영문 <code>control_c</code>(<code>14.4%</code>)가 앞섰습니다. 즉 한국어 자체보다 <strong>차분한 성찰 구조</strong>가 핵심입니다.</p>
               </div>
               <div class="card--glass" style="justify-content:space-between; border-color:rgba(251,191,36,0.35);">
                 <div>
                   <span style="font-family:var(--font-mono); font-size:14px; font-weight:800; color:#fcd34d;">MESSAGE 02</span>
                   <h3 class="card__title" style="font-size:22px; margin-block-start:10px;">언어가 아닌 방향이 결정한다</h3>
                 </div>
-                <p class="card__text">Qwen에선 한국어, Llama에선 영어가 꼼수를 눌렀습니다. AI 뇌 조종 전엔 반드시 안전벨트(음의 정렬 게이팅)가 필수입니다.</p>
+                <p class="card__text">내부 기만 프로브(<code>v_dec</code>)에선 Qwen 한국어·Llama 영어가 낮췄습니다(행동 치팅과 별개; Qwen KO 조향 <code>8.75%</code>). 주입 전 음의 정렬 게이팅이 필수입니다.</p>
               </div>
               <div class="card--glass" style="justify-content:space-between; border-color:rgba(196,181,253,0.4);">
                 <div>
